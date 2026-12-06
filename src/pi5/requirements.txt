@@ -1,7 +1,10 @@
 # Raspberry Pi 5 (Raspberry Pi OS 64-bit) - Python packages used by src/pi5
 # Install inside the project virtual environment (never with sudo pip).
-# TODO: pin the exact versions installed on the car (`pip freeze` on the Pi).
-donkeycar[pi]        # camera part, tub writer, KerasLinear pilot (pulls TensorFlow)
+# Known versions: the competition models were saved with Keras 2.15 / TensorFlow 2.15 (read from the
+# .h5 metadata), so the car must run TensorFlow 2.15.x. The other versions installed on the car are
+# still TODO (`pip freeze` on the Pi).
+tensorflow==2.15.*   # must match the Keras version stored in the .h5 models
+donkeycar[pi]        # camera part, tub writer, KerasLinear pilot
 dynamixel-sdk        # DYNAMIXEL Protocol 2.0 over the U2D2
 pyserial             # USB CDC link to the Pico 2 sensor hub
 opencv-python        # image resize, HSV tools

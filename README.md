@@ -373,7 +373,9 @@ ToF directly on a beam rather than on a cantilever.
 | Rear (drive) wheels | LEGO tyre **62.4 × 20 mm** | size moulded on the tyre |
 | Front (steered) wheels | LEGO tyre **30.4 × 14 mm** | size moulded on the tyre |
 | Mass | **≈ 0.9 kg** (est.) | sum of the parts, table below |
-| Construction | LEGO Technic; parts list / Studio file **TODO** in [`models/`](models) | |
+| Construction | LEGO Technic; identified parts in [`models/parts-identified.csv`](models/parts-identified.csv), Studio file **TODO** | |
+
+<p align="center"><img src="docs/assets/figures/vehicle_dimensions.png" width="900" alt="Dimensioned side and top view"></p>
 
 **How we estimated the size.** We could not measure the car before this update, so we used
 parts of known size in the photos as rulers: the 25.4 mm wide Adafruit ToF boards and the
@@ -487,6 +489,21 @@ converters to the loads are **TODO** (H5).
 </td>
 </tr>
 </table>
+
+**What is confirmed and what is not.** The power tree above is drawn from the photos and the code.
+This table separates what we have seen on the car from what still needs a multimeter:
+
+| Connection or value | Status | Evidence |
+|---|---|---|
+| 3 × Molicel INR18650-P30B in one 3-cell holder | confirmed | cell labels in `battery.jpg` |
+| Cells in series (3S, 10.8 V nominal) | inferred | standard wiring of a 3-cell holder; check with a voltmeter (should read 9–12.6 V) |
+| Two adjustable CC/CV buck converters with V/A displays | confirmed | `top.jpg`, `power.jpg` |
+| Converter A → Pi 5, converter B → DYNAMIXEL bus | design intent | separate rails described in §5.2; which physical module feeds which load: **TODO** |
+| Set voltage and current limit of each converter | **TODO** | read from the displays |
+| Main switch and fuse | **TODO** | not visible in the photos |
+| Pico 2 and its sensors powered from the Pi's USB port | confirmed | single USB link Pi ↔ Pico (§5.5); sensors on the Pico 3V3 rail: **TODO** (H8) |
+| U2D2 carries data only, no motor power | confirmed | ROBOTIS e-Manual |
+| Typical and peak current of the Pi rail and of each XL330 | **TODO** (M1) | converter display; XL330 `Present Current` register |
 
 **Design budget (datasheet worst case) and measured values.**
 
@@ -814,10 +831,20 @@ their spread exceeds 6°. If both sides pass, the one with more samples wins. If
 the old offset is kept, so a bad measurement can never make the heading worse.
 
 **Current use.** In `AFI_CUP_ORun_V02.py` the two calls are present but commented out. The
-parking approach now squares the car against the rear wall instead (reverse until B < 15 cm).
-The reason for disabling them is to be confirmed by the team (S4 in
-[`open-items.md`](docs/open-items.md)). The function stays in the library and is re-enabled by
-removing one `#`.
+parking approach now squares the car against the rear wall instead (reverse until B < 45 cm, then
+B < 15 cm). Why V02 no longer needs them, reconstructed from the V01 → V02 code change:
+
+1. **The wall does the job mechanically.** V01 needed an exact absolute heading before the parking
+   turns. V02 measures every post-lap heading relative to `PARK_ANGLE` and then backs the car up to
+   the rear wall, which squares it physically. A heading error left after three laps no longer
+   reaches the parking manoeuvre.
+2. **Time.** Each call stops the car for up to 2 s (`timeout = 2.0`), up to 4 s per round.
+3. **Failure mode.** The calibration reads the side pair near the parking section, where the 20 cm
+   parking element and pillars can stand next to the wall. A reading that hits the element is
+   rejected by the 6° spread check, so the call then costs time and changes nothing.
+
+The function stays in the library and is re-enabled by removing one `#`; M5 (§8.3) will show how
+large the correction would be on the BNO085.
 
 ### 6.6 Parallel parking
 
@@ -840,8 +867,8 @@ a steering spike.
 | Version | Gate condition | Problem found on the car |
 |---|---|---|
 | dual-ToF geometric | distance from $\tfrac{R_1+R_2}{2}\cos\theta$ within window | at large body angles the cos-correction compressed real 40–60 cm readings into the target window → false triggers |
-| V04 (`gyro_wall_distance_run`) | reference ToF within ±5 cm **and** heading within ±5° | heading condition dropped in V05 (reason **TODO**, S4) |
-| **V05 (current)** | reference ToF within ±5 cm for 3 consecutive frames | in use |
+| V04 (`gyro_wall_distance_run`) | reference ToF within ±5 cm **and** heading within ±5° | the wall controller itself turns the heading target away from the lane by up to ±22° to correct the wall distance (gain 2.5°/cm for a 2–8 cm error). Any wall error above 2 cm therefore puts the heading outside ±5°, the gate stays shut, and the car can pass the parking element without stopping |
+| **V05 (current)** | reference ToF within ±5 cm for 3 consecutive frames | in use. The distance window alone already implies a small heading error, and the 3-frame rule replaces the heading check as the noise filter |
 
 </details>
 
@@ -993,12 +1020,20 @@ The throttle is almost always at full command, because the speed is limited at r
 (`max_speed`), not by the driver. The 23,677 frames of Nov 22 were recorded through the colour
 processor, so the CNN also learns from repainted pillars.
 
-**Competition models** (published as GitHub Release assets, not stored in git):
+**Competition models.** Each network is a ≈ 9.9 MB Keras `.h5` file (saved with Keras 2.15 /
+TensorFlow 2.15, read from the file metadata). They are not stored in git; they are attached to the
+release [`models-v3.2`](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/releases/tag/models-v3.2).
 
-| Challenge | CW | CCW |
-|---|---|---|
-| Open | `TransferFcwmypilot.h5` | `PR_fccw.h5` |
-| Obstacle | `ocw_color_all.h5` | `occw_color_all.h5` |
+| Challenge | Dir. | File | Download | Path on the car |
+|---|---|---|---|---|
+| Open | CW | `TransferFcwmypilot.h5` | [release asset](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/releases/download/models-v3.2/TransferFcwmypilot.h5) (SHA-256 `30f6a592…3e1c3`) | `~/Top WRO FE 2026/Models/` |
+| Open | CCW | `PR_fccw.h5` | upload pending (copy from the car) | `~/Top WRO FE 2026/Models/` |
+| Obstacle | CW | `ocw_color_all.h5` | upload pending (copy from the car) | `~/PR_Models/` |
+| Obstacle | CCW | `occw_color_all.h5` | upload pending (copy from the car) | `~/PR_Models/` |
+
+The three pending files exist only on the car's Pi. They are added to the same release with
+`gh release upload models-v3.2 PR_fccw.h5 ocw_color_all.h5 occw_color_all.h5`. The paths are set by
+`MODEL_PATH_CW` / `MODEL_PATH_CCW` at the top of `AFI_CUP_V05.py` and `AFI_CUP_V05f.py`.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1015,24 +1050,71 @@ flowchart LR
     T -- failure --> J[journal entry<br>+ fix] --> U
 ```
 
+### 8.1 Offline, replay and bench results
+
 | Stage | Tool | Result |
 |---|---|---|
-| Unit tests (no hardware) | `python -B -m unittest discover -s recording_color_swap/tests` | **42 / 42 pass** (2026-12-05, dev repo; 9 run standalone here) |
+| Unit tests (no hardware) | `python -B -m unittest discover -s recording_color_swap/tests` | **42 / 42 pass in this repository** (2026-12-06; Python 3.9.6, NumPy 2.0.2, OpenCV 5.1.0, macOS). The reference implementation the tests compare against is included in `src/pi5/competition/Temp_test_01/` |
 | Pillar classifier, grouped 5-fold × 3 seeds | `train_new_models.py` (dev repo) | red **100.0 %**, green **97.4 %** three-class |
 | Pillar classifier, time split (first half → second half) | same | red **98.98 %**, green **97.86 %** |
 | Colour processing, held-out last 28 % of the Nov 22 captures | `fusion_calibration_20261127.json` | **38 / 44** correct actions; 15 / 15 standard pillars kept |
 | Parking-board protection replay | `parking_board_evaluation_20261129.json` | board repainted **0 / 126** frames (was 96); held-out 0 / 39 |
-| Processing time (workstation, not Pi) | 476 frames | mean 18.9 ms, p95 27.2 ms per 320 × 240 frame; Pi value **TODO** (M3) |
-| Sensor hub stream, ToF rates | [`pico_hub_test.py`](src/pi5/tools/pico_hub_test.py) + `stats` | **TODO** (M2) |
-| DYNAMIXEL health and recovery | [`dxl_recover_test.py`](src/pi5/tools/dxl_recover_test.py) | used before every session; results **TODO** |
+| DYNAMIXEL health and recovery | [`dxl_recover_test.py`](src/pi5/tools/dxl_recover_test.py) | used before every session |
 | Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | centre 2016; wheel angle at ±1 **TODO** (H4) |
-| Open / Obstacle runs | run scripts + test log | success rate over N runs, lap times, parking: **TODO** (M4) |
 
-The AI loop logs its measured frequency and work time on the car (`[ai_run PERF]` lines), the Pico
-reports ToF rates (`# STATS`) and every wall calibration prints its correction
-(`[gyro_wall_cal]`). [`tools/measure/parse_run_logs.py`](tools/measure/parse_run_logs.py) turns
-saved run logs into `docs/data/run_measurements.json`, a figure and a table for this section
-(procedure in [`open-items.md`](docs/open-items.md#measurements-car)).
+All rows above are offline or bench results. None of them is a track result; those are in §8.2.
+
+### 8.2 Track tests: plan and per-run log
+
+Every track run gets one row in [`docs/data/run_log.csv`](docs/data/run_log.csv), filled in right
+after the run: date, challenge, direction, layout, program, model, colour swap on/off, laps, time,
+parked, Surprise passes and the failure cause. The plan has 30 runs: 5 per direction for the Open
+Challenge, 5 per direction for the Obstacle Challenge, and 5 per direction with a Surprise pillar
+and `color_swap=True`. The layouts are drawn before the session, as the referees do.
+
+**Pass criteria.** A run counts as a success when the car completes 3 laps inside the 3-minute limit
+and, in the Obstacle Challenge, ends fully inside the parking lot. A Surprise pillar counts as
+passed when the car passes it on the side of its **original** colour.
+
+```bash
+python3 tools/measure/run_log_summary.py     # prints this table from the CSV and draws a chart
+```
+
+| Challenge | Dir. | Colour swap | Runs done / planned | Success | Mean time | Parked | Surprise passes | Failure causes |
+|---|---|---|---|---|---|---|---|---|
+| Open | CW | off | 0 / 5 | - | - | - | - | - |
+| Open | CCW | off | 0 / 5 | - | - | - | - | - |
+| Obstacle | CW | off | 0 / 5 | - | - | - | - | - |
+| Obstacle | CCW | off | 0 / 5 | - | - | - | - | - |
+| Obstacle | CW | on | 0 / 5 | - | - | - | - | - |
+| Obstacle | CCW | on | 0 / 5 | - | - | - | - | - |
+
+**Status (2026-12-06).** The logged series has not been driven yet, so the table shows the plan and
+no results. We do not fill in numbers we have not measured. The evidence of complete runs so far
+is the two videos in §3: one Open run (video 1:06, recorded 2026-11-08) and one Obstacle run with
+parking (practice run, video 2:45, recorded 2026-11-12, before the colour processing and ORun V02).
+
+### 8.3 What colour processing costs on the Pi
+
+The Surprise Rule stage runs on every camera frame, so its cost on the **Pi 5** decides whether it
+can stay on. The AI loop targets 15 Hz, a budget of 66.7 ms per frame for camera read, colour
+processing, CNN inference and motor commands together.
+
+| Measurement | Workstation (measured) | Pi 5, `color_swap=False` | Pi 5, `color_swap=True` | Source on the car |
+|---|---|---|---|---|
+| AI loop rate | not applicable | **TODO** (M3) | **TODO** (M3) | `[ai_run PERF] actual=… Hz` |
+| Work time per frame (avg / max) | not applicable | **TODO** | **TODO** | `[ai_run PERF] avg_work / max_work` |
+| Colour processing per 320 × 240 frame | mean 18.9 ms, p95 27.2 ms (476 frames) | 0 (stage off) | **TODO** | difference of the two work times |
+| ToF refresh rate per sensor | model 3.7 Hz (§5.5) | **TODO** (M2) | **TODO** (M2) | Pico `stats` → `# STATS` |
+| Heading correction per wall calibration | not applicable | **TODO** (M5) | **TODO** (M5) | `[gyro_wall_cal] OK … offset a° -> b°` |
+
+The workstation and the Pi values are kept in separate columns on purpose: a laptop CPU is several
+times faster than the Pi 5, so the 18.9 ms must not be read as the Pi cost. One run with each setting
+on the same layout gives all Pi values; [`tools/measure/parse_run_logs.py`](tools/measure/parse_run_logs.py)
+extracts them from the saved console output (procedure in
+[`open-items.md`](docs/open-items.md#measurements-car)). **Proposed decision rule:** if the Pi loop with
+`color_swap=True` stays at or above 12 Hz, the stage stays on; below that, the CNN input is reduced
+or the stage runs only in the sections where a Surprise pillar can stand.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1129,9 +1211,11 @@ mpremote cp src/pico2/*.py :
 mpremote reset
 python3 src/pi5/tools/pico_hub_test.py        # check the 20 Hz stream (no motors)
 
-# Offline check of the Surprise Rule image path (no hardware)
+# Offline check of the Surprise Rule image path (no hardware, any computer)
 cd src/pi5/competition
-python -B -m unittest recording_color_swap/tests/test_ai_run_color_swap.py -v
+python3 -m venv /tmp/wro-test && source /tmp/wro-test/bin/activate
+pip install "numpy==2.0.2" "opencv-python-headless==5.1.0.95"
+python -B -m unittest discover -s recording_color_swap/tests      # expect: Ran 42 tests ... OK
 ```
 
 **Run.** Place the car, start the script and confirm the direction on the Sense HAT joystick:
@@ -1146,9 +1230,10 @@ python3 AFI_CUP_ORun_V02.py    # Obstacle Challenge   (motors move)
 > Lift the wheels off the table before any test that moves the motors. The model paths at the top
 > of `AFI_CUP_V05.py` / `AFI_CUP_V05f.py` must point to the downloaded `.h5` files.
 
-**Versioning.** Releases follow the competition milestones and are listed in
-[`CHANGELOG.md`](CHANGELOG.md). The trained models are attached to the GitHub Release of the same
-version.
+**Versioning.** Software versions are listed in [`CHANGELOG.md`](CHANGELOG.md). The trained models of
+v3.2 are attached to the release
+[`models-v3.2`](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/releases/tag/models-v3.2)
+(table in §7).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

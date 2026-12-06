@@ -14,35 +14,91 @@ from style import (AQUA, BLUE, INK, INK2, MUTED, ORANGE, PANEL, RULE, SURFACE, V
 
 
 # --------------------------------------------------------------------------
-def system_topology():
-    fig, ax = canvas(132, 74, "System hardware topology",
-                     "Signal paths of the 2026 vehicle. Interfaces, addresses and rates come from src/.")
-    box(ax, 0, 52, 26, 13, "BNO085 IMU", ["UART-RVC, 115200 baud", "Pico GP0 / GP1", "continuous yaw"], "sensor")
-    box(ax, 0, 31, 26, 17, "6 × ToF distance", ["F: VL53L4CX", "R1 R2 B L2 L1: VL53L4CD", "I2C1 400 kHz, 0x2A–0x2F",
-                                                 "XSHUT GP16–GP21"], "sensor")
-    box(ax, 0, 14, 26, 13, "TCS34725 colour", ["I2C0 100 kHz @ 0x29", "Pico GP4 / GP5", "LED on GP6"], "sensor")
-    box(ax, 34, 30, 28, 21, "Raspberry Pi Pico 2", ["RP2350 · MicroPython", "core 0: USB, IMU, colour", "core 1: ToF round-robin",
-                                                     "20 Hz labelled frames"], "compute")
-    box(ax, 34, 8, 28, 16, "Power distribution", ["battery → 2 × adjustable buck", "converter (CC/CV, V/A display)", "→ 5 V rails: Pi 5 · DXL bus", "(voltages / currents: TODO)"], "power", dashed=True, line_size=7.6)
-    box(ax, 70, 28, 30, 25, "Raspberry Pi 5", ["DonkeyCar CNN @ 15 Hz", "UnifiedRobotIO @ 20 Hz", "motion primitives @ 20 Hz",
-                                                "Python 3 · venv"], "compute", title_size=11)
-    box(ax, 70, 59, 30, 13, "Camera (CSI)", ["LoveRPi 5 MP · 170° wide-angle", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor")
-    box(ax, 70, 8, 30, 12, "Sense HAT", ["joystick: CW/CCW confirm", "8 × 8 LED: status"], "ui")
-    box(ax, 108, 35, 24, 11, "ROBOTIS U2D2", ["USB ↔ TTL, 57600 bps"], "actuator")
-    box(ax, 108, 55, 24, 15, "XL330-M288-T  ID 1", ["drive · velocity mode", "1 : 3 to the wheels", "odometry 4096 /rev"], "actuator")
-    box(ax, 108, 12, 24, 15, "XL330-M288-T  ID 2", ["steering · position mode", "centre 2016, ±40°"], "actuator")
+THUMBS = {  # block -> (image, optional crop box in pixels); photos with a caption bar are cropped above it
+    "bno": ("docs/assets/components/bno085.jpg", None),
+    "tof": ("docs/assets/photos/tof_installed.jpg", (60, 560, 980, 1180)),
+    "tcs": ("docs/assets/photos/color_sensor.jpg", None),
+    "pico": ("docs/assets/components/raspberry_pi_pico.jpg", None),
+    "power": ("docs/assets/photos/battery.jpg", (330, 520, 1060, 1250)),
+    "pi5": ("docs/assets/components/raspberry_pi_5.jpg", None),
+    "cam": ("docs/assets/components/camera_module.jpg", None),
+    "hat": ("docs/assets/photos/sense_hat_installed.jpg", (300, 520, 1000, 1080)),
+    "u2d2": ("docs/assets/components/u2d2.jpg", None),
+    "id1": ("docs/assets/components/dynamixel_xl330.jpg", (125, 160, 675, 710)),
+    "id2": ("docs/assets/components/dynamixel_xl330_side.jpg", None),
+}
 
-    for y0, y1 in ((58.5, 46), (39.5, 40.5), (20.5, 35)):
-        arrow(ax, (26, y0), (34, y1), color=AQUA)
-    arrow(ax, (62, 40.5), (70, 40.5), "USB CDC", both=True, color=BLUE)
-    arrow(ax, (85, 59), (85, 53), "CSI", color=AQUA, label_offset=(4.5, -1.2))
-    arrow(ax, (62, 21), (70, 29), "5 V", color=YELLOW, label_offset=(-2.2, 0.2))
-    arrow(ax, (85, 20), (85, 28), "40-pin header", both=True, color=VIOLET, label_offset=(7.5, -1.2))
-    arrow(ax, (100, 40.5), (108, 40.5), "USB", color=ORANGE)
-    arrow(ax, (120, 46), (120, 55), "TTL bus", both=True, color=ORANGE, label_offset=(5, -1.2))
-    arrow(ax, (120, 35), (120, 27), "Protocol 2.0", both=True, color=ORANGE, label_offset=(6.5, -1.2))
-    legend_roles(ax, 0, 1, ["compute", "sensor", "actuator", "ui", "power"],
+
+def _thumb(key, px=360):
+    """Square thumbnail (numpy array) of a component picture; caption bars are cut off."""
+    import numpy as np
+    from PIL import Image
+    from style import REPO
+    path, crop = THUMBS[key]
+    im = Image.open(REPO / path).convert("RGB")
+    if crop is None and path.startswith("docs/assets/photos/"):
+        crop = (0, 0, im.width, im.height - 92)            # drop the dark caption bar
+    if crop:
+        im = im.crop(crop)
+    side = min(im.size)
+    l, t = (im.width - side) // 2, (im.height - side) // 2
+    im = im.crop((l, t, l + side, t + side)).resize((px, px), Image.LANCZOS)
+    return np.asarray(im)
+
+
+def photo_box(ax, x, y, w, h, title, lines, role, key, dashed=False):
+    """Block with the part's picture on the left and its title and details on the right."""
+    from matplotlib.patches import FancyBboxPatch as FB
+    from style import ROLE
+    edge, fill = ROLE[role]
+    ax.add_patch(FB((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.2", linewidth=1.6,
+                    edgecolor=edge, facecolor=fill, linestyle="--" if dashed else "-", zorder=2))
+    s = min(h - 2.4, 0.46 * w)
+    ix, iy = x + 1.2, y + (h - s) / 2
+    ax.imshow(_thumb(key), extent=(ix, ix + s, iy, iy + s), zorder=3, interpolation="lanczos")
+    ax.add_patch(Rectangle((ix, iy), s, s, fill=False, edgecolor=edge, linewidth=0.8, zorder=4))
+    tx = ix + s + 1.6
+    n = len(lines)
+    top = y + h / 2 + (n * 1.6) / 2 + 0.9
+    ax.text(tx, top, title, ha="left", va="top", fontsize=9.4, fontweight="bold", color=INK, zorder=4)
+    for i, ln in enumerate(lines):
+        ax.text(tx, top - 2.3 - i * 1.65, ln, ha="left", va="top", fontsize=7.4, color=INK2, zorder=4)
+
+
+def system_topology():
+    W = 4 * 46 + 3 * 10
+    fig, ax = canvas(W, 92, "System hardware topology",
+                     "Signal paths of the 2026 vehicle with a picture of each part. "
+                     "Interfaces, addresses and rates come from src/.")
+    c1, c2, c3, c4, w = 0, 56, 112, 168, 46
+    photo_box(ax, c1, 68, w, 18, "BNO085 IMU", ["UART-RVC, 115200 baud", "Pico GP0 / GP1", "continuous yaw"], "sensor", "bno")
+    photo_box(ax, c1, 40, w, 24, "6 × ToF distance", ["F: VL53L4CX", "R1 R2 B L2 L1:", "VL53L4CD", "I2C1 400 kHz", "0x2A–0x2F",
+                                                     "XSHUT GP16–21"], "sensor", "tof")
+    photo_box(ax, c1, 16, w, 18, "TCS34725 colour", ["I2C0 100 kHz @ 0x29", "Pico GP4 / GP5", "LED on GP6"], "sensor", "tcs")
+    photo_box(ax, c2, 40, w, 26, "Pi Pico 2", ["RP2350 · MicroPython", "core 0: USB, IMU,", "colour", "core 1: ToF", "round-robin",
+                                              "20 Hz frames"], "compute", "pico")
+    photo_box(ax, c2, 6, w, 24, "Power distribution", ["3 × 18650 (3S)", "→ 2 × buck converter", "→ 5 V: Pi 5 · DXL bus",
+                                                       "(assignment: TODO)"], "power", "power", dashed=True)
+    photo_box(ax, c3, 70, w, 18, "Camera (CSI)", ["LoveRPi 5 MP · 170°", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor", "cam")
+    photo_box(ax, c3, 36, w, 28, "Raspberry Pi 5", ["DonkeyCar CNN", "@ 15 Hz", "UnifiedRobotIO", "@ 20 Hz", "motion primitives",
+                                                   "@ 20 Hz", "Python 3 · venv"], "compute", "pi5")
+    photo_box(ax, c3, 6, w, 20, "Sense HAT", ["joystick:", "CW/CCW confirm", "8 × 8 LED: status"], "ui", "hat")
+    photo_box(ax, c4, 68, w, 20, "XL330 ID 1", ["drive · velocity", "1 : 3 to the wheels", "odometry 4096 /rev"], "actuator", "id1")
+    photo_box(ax, c4, 41, w, 18, "ROBOTIS U2D2", ["USB ↔ TTL", "57600 bps", "Protocol 2.0"], "actuator", "u2d2")
+    photo_box(ax, c4, 12, w, 20, "XL330 ID 2", ["steering · position", "centre 2016, ±40°"], "actuator", "id2")
+    arrow(ax, (c1 + w, 77), (c2, 60), color=AQUA)
+    arrow(ax, (c1 + w, 52), (c2, 53), color=AQUA)
+    arrow(ax, (c1 + w, 25), (c2, 45), color=AQUA)
+    arrow(ax, (c2 + w, 53), (c3, 53), "USB CDC", both=True, color=BLUE)
+    arrow(ax, (c3 + w / 2, 70), (c3 + w / 2, 64), "CSI", color=AQUA, label_offset=(4, -1.6))
+    arrow(ax, (c2 + w, 22), (c3, 38), "5 V", color=YELLOW, label_offset=(-3, 0.2))
+    arrow(ax, (c3 + w / 2, 26), (c3 + w / 2, 36), "40-pin header", both=True, color=VIOLET, label_offset=(8.5, -1.2))
+    arrow(ax, (c3 + w, 50), (c4, 50), "USB", color=ORANGE)
+    arrow(ax, (c4 + w / 2, 59), (c4 + w / 2, 68), "TTL bus", both=True, color=ORANGE, label_offset=(6, -1.2))
+    arrow(ax, (c4 + w / 2, 41), (c4 + w / 2, 32), "Protocol 2.0", both=True, color=ORANGE, label_offset=(7.5, -1.2))
+    legend_roles(ax, 0, -1, ["compute", "sensor", "actuator", "ui", "power"],
                  ["compute", "sensing", "actuation", "user interface", "power"])
+    ax.set_ylim(-2, 92)
     save(fig, "system_topology")
 
 

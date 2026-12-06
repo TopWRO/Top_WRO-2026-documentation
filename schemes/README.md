@@ -6,7 +6,8 @@ mode. SVG files are vector and can be zoomed without loss.
 
 | Diagram | PNG | SVG | Content |
 |---|---|---|---|
-| System topology | [png](system_topology.png) | [svg](system_topology.svg) | every board, sensor and actuator with its interface |
+| System topology | [png](system_topology.png) | [svg](system_topology.svg) | every board, sensor and actuator with its interface and a picture of the part |
+| Vehicle dimensions | [png](vehicle_dimensions.png) | [svg](vehicle_dimensions.svg) | dimensioned side and top view (photo estimates) |
 | Power distribution | [png](power_tree.png) | [svg](power_tree.svg) | battery → buck converters → 5 V rails; worst-case motor current |
 | Pico 2 wiring / pinout | [png](pico_wiring_pinout.png) | [svg](pico_wiring_pinout.svg) | every used Pico pin, ToF addresses and XSHUT lines |
 | Sensor layout and FoV | [png](sensor_layout_fov.png) | [svg](sensor_layout_fov.svg) | ToF positions and roles (schematic, not to scale) |

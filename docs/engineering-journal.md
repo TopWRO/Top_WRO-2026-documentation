@@ -76,7 +76,9 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
   frames, rejects sides with σ > 6°, and leaves the offset unchanged on failure.
 - **Use.** Called twice in `AFI_CUP_ORun.py` V01, at −1170° and −1080° (CCW). In
   `AFI_CUP_ORun_V02.py` (Nov 27) both calls are commented out and the car squares itself against
-  the rear wall instead (reverse until B < 15 cm). Reason not recorded: **TODO** (open item S4).
+  the rear wall instead (reverse until B < 15 cm). Reason (reconstructed from the code, README §6.5):
+  the rear wall squares the car physically, each call costs up to 2 s, and near the parking element
+  the calibration is often rejected anyway.
 - **Asymmetric scale.** Separately, the raw heading is scaled by 1.00 (CW) / 1.01 (CCW)
   (`gyro_offset_cw`, `gyro_offset_ccw`).
 
@@ -164,7 +166,8 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
 ## 3. Open issues
 
 - Live track tests of the colour processing and of ORun V02 (success rates, lap times): **TODO** M4.
-- Reason for disabling the wall calibration in V02 and for dropping the heading gate in V05: S4.
+- Reasons for disabling the wall calibration in V02 and for dropping the heading gate in V05 are
+  reconstructed from the code (README §6.5 and §6.6); the team still has to confirm them (S4).
 - The TCS34725 floor-colour data is streamed but not yet used.
 - Measured results (power, ToF rates, AI loop rate on the Pi) still need to be recorded; see
   [`open-items.md`](open-items.md).

@@ -92,15 +92,20 @@ On our car the Obstacle models live in `~/PR_Models/` and the Open CW model in
 
 ## Trained models
 
-The four competition networks are published as **GitHub Release assets** (≈ 9.9 MB each)
-and are not committed to git:
+The four competition networks (≈ 9.9 MB each, Keras 2.15 / TensorFlow 2.15) are not committed to
+git. They belong to the release
+[`models-v3.2`](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/releases/tag/models-v3.2):
 
-| Challenge | Direction | File | Loaded by |
-|---|---|---|---|
-| Open | CW | `TransferFcwmypilot.h5` | `AFI_CUP_V05f.py` |
-| Open | CCW | `PR_fccw.h5` | `AFI_CUP_V05f.py` |
-| Obstacle | CW | `ocw_color_all.h5` | `AFI_CUP_V05.py` |
-| Obstacle | CCW | `occw_color_all.h5` | `AFI_CUP_V05.py` |
+| Challenge | Direction | File | Loaded by | Download | Path on the car |
+|---|---|---|---|---|---|
+| Open | CW | `TransferFcwmypilot.h5` | `AFI_CUP_V05f.py` | [release asset](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/releases/download/models-v3.2/TransferFcwmypilot.h5), SHA-256 `30f6a592d04206314aaf6a3ce61b1074e5f769706ef6ad056715216510a3e1c3` | `~/Top WRO FE 2026/Models/` |
+| Open | CCW | `PR_fccw.h5` | `AFI_CUP_V05f.py` | upload pending | `~/Top WRO FE 2026/Models/` |
+| Obstacle | CW | `ocw_color_all.h5` | `AFI_CUP_V05.py` | upload pending | `~/PR_Models/` |
+| Obstacle | CCW | `occw_color_all.h5` | `AFI_CUP_V05.py` | upload pending | `~/PR_Models/` |
+
+The three pending files are stored only on the car's Pi. To publish them:
+`gh release upload models-v3.2 PR_fccw.h5 ocw_color_all.h5 occw_color_all.h5 -R TopWRO/TopScholarEngineers_WRO-2026-documentation`.
+Check a download with `shasum -a 256 <file>`.
 
 Earlier models (`ocw11mypilot.h5`, `occw10mypilot.h5`, `TransferFccwmypilot.h5`) were used
 until November 2026.

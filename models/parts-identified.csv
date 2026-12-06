@@ -1,0 +1,11 @@
+part,lego_marking_or_type,quantity,where,confidence
+Tyre 62.4 x 20 S,size moulded on the tyre,2,rear (drive) wheels,read from photo
+Wheel hub for 62.4 tyre (light grey),standard Technic hub,2,rear wheels,seen in photo
+Tyre 30.4 x 14,size moulded on the tyre,2,front (steered) wheels,read from photo
+Wheel hub for 30.4 tyre (light grey),standard Technic hub,2,front wheels,seen in photo
+Technic differential with bevel gears,open differential,1,rear axle,seen in bottom.jpg
+Technic open frame 5 x 7 (dark turquoise),frame around the differential,1,rear axle,seen in bottom.jpg
+Technic open frame (black),servo and sensor frames,at least 3,steering servo / front bumper / camera,seen in photos
+Technic liftarms (beams) 3 to 15 holes,white / grey / lime / black,many,frame,count TODO
+Technic pins (blue friction / red / black) and axles,,many,frame,count TODO
+Rubber band,,1,camera mast bracing,seen in photos

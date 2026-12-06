@@ -12,7 +12,7 @@ Status legend: **done** · **partly** known · **open**
 
 | # | Item | Status | Used in |
 |---|---|:---:|---|
-| H1 | Chassis: LEGO Technic (seen in photos). Still needed: parts list or Studio/LDraw file | partly | README §4.4, `models/` |
+| H1 | Chassis: LEGO Technic. Parts identified from the photos in `models/parts-identified.csv`, dimensioned drawing in README §4.4. Still needed: full parts list or Studio file | partly | README §4.4, `models/` |
 | H2 | Rear wheel D = 62.4 mm and front 30.4 mm (sizes moulded on the LEGO tyres). Estimated from photos: ≈ 230 × 120 × 200 mm, wheelbase ≈ 110 mm, track ≈ 95 / 90 mm, mass ≈ 0.9 kg (sum of parts). Still needed: ruler and scale values | partly | README §4.1–4.4, gear-ratio figure (`D_WHEEL` in `tools/figures/engineering.py`) |
 | H3 | Rear differential: **yes** (underside photo). Still needed: gear teeth of the 1 : 3 stage | partly | README §4.2, drivetrain photo |
 | H4 | Linkage: horn, drop link and one transverse tie rod, parallel steering (underside photo). Still needed: real wheel angle at ±1 | partly | README §4.3 |
@@ -67,7 +67,7 @@ Markdown table for README §8. Run the Obstacle script once with `color_swap=Tru
 | # | Item | Status |
 |---|---|:---:|
 | S1 | Pi-side serial adapter for the labelled Pico frames | done 2026-11-01 |
-| S2 | Pin the installed package versions (`pip freeze` on the Pi) in `src/pi5/requirements.txt` | open |
-| S3 | Publish the four competition `.h5` files (`ocw_color_all`, `occw_color_all`, `TransferFcwmypilot`, `PR_fccw`) as a GitHub Release | open |
-| S4 | Reasons: heading condition removed from the parking gate (V04 → V05); wall calibration commented out in ORun V02 | open |
+| S2 | TensorFlow 2.15 pinned from the model metadata; test environment pinned (NumPy 2.0.2, OpenCV 5.1.0). Still needed: `pip freeze` on the Pi | partly |
+| S3 | Release `models-v3.2` created with `TransferFcwmypilot.h5`. Still needed: upload `PR_fccw`, `ocw_color_all`, `occw_color_all` from the car | partly |
+| S4 | Reasons reconstructed from the code (README §6.5, §6.6): heading gate blocked by the ±22° wall correction; wall calibration replaced by squaring against the rear wall. Team to confirm | partly |
 | S5 | Live test of `ai_run(color_swap=True)` on the mat; decide participation in the Surprise task | open |

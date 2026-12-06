@@ -279,3 +279,74 @@ def power_tree():
 
 
 ALL = [gear_ratio_tradeoff, pillar_classifier, parking_board_eval, parking_geometry, power_tree]
+
+
+# --------------------------------------------------------------------------
+def vehicle_dimensions():
+    """Dimensioned side and top view. All lengths in mm; values are photo ESTIMATES
+    (README 4.4) except the tyre sizes, which are moulded on the LEGO tyres."""
+    from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
+    L, Wd, H = 230, 120, 200                 # overall (est.)
+    xf, xr = 78, 188                         # front / rear axle from the front tip (wheelbase 110)
+    Rr, Rf = 62.4 / 2, 30.4 / 2
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.4, 4.9), gridspec_kw=dict(width_ratios=[1.05, 1]))
+
+    def dim(ax, p, q, text, off=(0, 0), color=INK2, rot=0):
+        ax.annotate("", p, q, arrowprops=dict(arrowstyle="<|-|>", color=color, lw=1.0, shrinkA=0, shrinkB=0))
+        ax.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], text, ha="center", va="center",
+                fontsize=8, color=color, rotation=rot, bbox=dict(boxstyle="round,pad=0.15", fc=SURFACE, ec="none"))
+
+    # ---- side view (front on the left) --------------------------------------
+    a = a1
+    a.add_patch(FancyBboxPatch((30, 18), 195, 112, boxstyle="round,pad=0,rounding_size=4",
+                               fc=tint(BLUE, 0.18), ec=BLUE, lw=1.4))
+    a.text(150, 108, "electronics deck\nPi 5 · Pico 2 · converters", ha="center", fontsize=7.5, color=INK2)
+    a.add_patch(Rectangle((38, 130), 7, 52, fc=tint(MUTED, 0.3), ec=MUTED, lw=1))            # camera mast
+    cam = Rectangle((0, 168), 44, 22, angle=-30, rotation_point=(22, 179), fc=tint(AQUA, 0.25), ec=AQUA, lw=1.4)
+    a.add_patch(cam)
+    a.text(52, 186, "camera, lens ≈ 160 mm\ntilted ≈ 30° down", fontsize=7.4, color=AQUA)
+    for x, r in ((xf, Rf), (xr, Rr)):
+        a.add_patch(Circle((x, r), r, fc="#1b1f24", ec=INK2, lw=1.4))
+        a.add_patch(Circle((x, r), r * 0.45, fc=tint(MUTED, 0.4), ec="none"))
+    for x, lab in ((62, "L1"), (210, "L2")):
+        a.add_patch(Rectangle((x - 9, 62), 18, 12, fc=tint(YELLOW, 0.3), ec=YELLOW, lw=1.2))
+        a.text(x, 80, lab, ha="center", fontsize=8, color=YELLOW, fontweight="bold")
+    a.axhline(0, color=RULE, lw=1.2)
+    dim(a, (0, -14), (L, -14), f"length ≈ {L}", (0, 0))
+    dim(a, (xf, -30), (xr, -30), "wheelbase ≈ 110", (0, 0))
+    dim(a, (240, 0), (240, H), f"height ≈ {H}", (0, 0), rot=90)
+    dim(a, (62, -2), (62, 62), "", color=YELLOW)
+    a.text(66, 38, "≈ 68", fontsize=7.6, color=YELLOW)
+    dim(a, (62, 88), (210, 88), "side ToF spacing 148 (code)", (0, 0), color=YELLOW)
+    a.text(xr, -48, "rear tyre 62.4 × 20", ha="center", fontsize=7.6, color=INK2)
+    a.text(xf, -48, "front tyre 30.4 × 14", ha="center", fontsize=7.6, color=INK2)
+    a.set_xlim(-8, 262); a.set_ylim(-58, 215); a.set_aspect("equal"); a.axis("off")
+    a.set_title("Side view (front on the left)", loc="left", fontsize=10.5)
+
+    # ---- top view (front on the left) ---------------------------------------
+    a = a2
+    a.add_patch(FancyBboxPatch((30, -50), 195, 100, boxstyle="round,pad=0,rounding_size=4",
+                               fc=tint(BLUE, 0.18), ec=BLUE, lw=1.4))
+    a.add_patch(Rectangle((0, -22), 40, 44, fc="none", ec=AQUA, lw=1.2, ls="--"))
+    a.text(12, 28, "camera (above)", ha="left", va="bottom", fontsize=7.4, color=AQUA)
+    for x, t, w in ((xf, 90, 14), (xr, 95, 20)):
+        for s in (-1, 1):
+            a.add_patch(Rectangle((x - (Rf if x == xf else Rr), s * t / 2 - w / 2), 2 * (Rf if x == xf else Rr), w,
+                                  fc="#1b1f24", ec=INK2, lw=1.2))
+    for x, lab, s in ((62, "L1", 1), (210, "L2", 1), (62, "R1", -1), (210, "R2", -1)):
+        a.add_patch(Rectangle((x - 9, s * 58 - 3), 18, 6, fc=tint(YELLOW, 0.3), ec=YELLOW, lw=1))
+        a.text(x, s * 70, lab, ha="center", va="center", fontsize=7.6, color=YELLOW, fontweight="bold")
+    a.add_patch(Rectangle((26, -9), 6, 18, fc=tint(YELLOW, 0.3), ec=YELLOW, lw=1)); a.text(36, -16, "F", fontsize=7.6, color=YELLOW)
+    a.add_patch(Rectangle((224, -9), 6, 18, fc=tint(YELLOW, 0.3), ec=YELLOW, lw=1)); a.text(233, -3, "B", fontsize=7.6, color=YELLOW)
+    dim(a, (250, -Wd / 2), (250, Wd / 2), f"width ≈ {Wd}", rot=90)
+    dim(a, (xr - 45, -47.5), (xr - 45, 47.5), "rear track ≈ 95", rot=90)
+    dim(a, (xf + 28, -45), (xf + 28, 45), "front track ≈ 90", rot=90)
+    a.set_xlim(-8, 262); a.set_ylim(-85, 85); a.set_aspect("equal"); a.axis("off")
+    a.set_title("Top view (front on the left)", loc="left", fontsize=10.5)
+    fig.suptitle("Vehicle dimensions [mm]: photo estimates (±10 mm) except tyre sizes; limits 300 × 200 × 300 mm",
+                 x=0.02, ha="left", fontsize=12, fontweight="bold")
+    fig.tight_layout()
+    save(fig, "vehicle_dimensions")
+
+
+ALL.append(vehicle_dimensions)

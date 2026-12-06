@@ -11,9 +11,11 @@ digital model**.
 | File | Content | Status |
 |---|---|---|
 | `chassis.io` | BrickLink Studio model of the full chassis (open with Studio 2.0) | **TODO** |
+| [`parts-identified.csv`](parts-identified.csv) | parts we can identify in the photos (tyres, hubs, differential, frames) | partial |
 | `parts-list.csv` | element ID, colour, quantity (exported from Studio) | **TODO** |
 | `sensor-mounts.md` | how each ToF breakout and the camera are fixed to the beams (M2.5 screws / pins) | **TODO** |
 
-Until these files are added, the layout is documented by the six vehicle photos, the labelled
+Until these files are added, the layout is documented by the dimensioned drawing
+[`vehicle_dimensions`](../schemes/vehicle_dimensions.png), the six vehicle photos, the labelled
 detail crops in [`docs/assets/photos/`](../docs/assets/photos) and the schematic
 [`sensor_layout_fov`](../schemes/sensor_layout_fov.png) diagram.

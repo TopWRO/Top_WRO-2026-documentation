@@ -43,11 +43,12 @@ decision.
 
 ```bash
 cd src/pi5/competition
-python -B -m unittest recording_color_swap/tests/test_ai_run_color_swap.py -v   # 9 tests, standalone
+python3 -m venv /tmp/wro-test && source /tmp/wro-test/bin/activate
+pip install "numpy==2.0.2" "opencv-python-headless==5.1.0.95"
+python -B -m unittest discover -s recording_color_swap/tests      # 42 tests, no hardware
 ```
 
-`test_recording_color_swap.py` also compares against the experiment reference
-implementation in the development repository (`Temp_test_01/bidirectional_area_model/`),
-which is not copied here. In the development repository, all 42 tests passed on
-2026-12-05 (`python -B -m unittest discover -s recording_color_swap/tests`, Python 3.9,
-OpenCV 4, macOS, no hardware).
+`test_recording_color_swap.py` compares the new recorder against the experiment reference
+implementation `Temp_test_01/bidirectional_area_model/green_red_live_area_model_320x240.py`,
+copied unchanged from the development repository (commit `807a0ea`). All 42 tests passed in this
+repository on 2026-12-06 (Python 3.9.6, NumPy 2.0.2, OpenCV 5.1.0, macOS).
