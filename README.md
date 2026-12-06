@@ -137,6 +137,7 @@ be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 <table align="center">
   <tr>
     <td align="center"><img src="t-photos/zhengyi.jpg" height="300" alt="Zhengyi Jin with the 2026 car"><br><sub>Zhengyi Jin with the 2026 car</sub></td>
+    <td align="center"><img src="t-photos/hanyu.jpg" height="300" alt="Hanyu Liu"><br><sub>Hanyu Liu</sub></td>
     <td align="center"><img src="t-photos/ruling_2.jpg" height="300" alt="Ruling Liu at the competition"><br><sub>Ruling Liu at the competition</sub></td>
     <td align="center"><img src="t-photos/ruling_1.jpg" height="300" alt="Ruling Liu"><br><sub>Ruling Liu</sub></td>
   </tr>

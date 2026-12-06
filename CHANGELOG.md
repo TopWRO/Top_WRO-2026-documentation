@@ -45,7 +45,7 @@ Pi 4, RC motor + ESC, RC servo via PCA9685, WT901 gyroscope, DonkeyCar CNN.
 
 | Date | Change |
 |---|---|
-| 2026-12-06 | Team section: member photos of Ruling Liu added; team photo and fun photo removed |
+| 2026-12-06 | Team section: member photos of Hanyu Liu and Ruling Liu added; team photo and fun photo removed |
 | 2026-12-06 | New vehicle photos (six views, underside, two overviews, installed parts); labelled part photos under the hardware diagram; team update (Hanyu Liu replaces Zhenshen Yi); battery corrected to 3 × 18650 Li-ion (3S); wheel sizes from the tyre markings; size, mass and sensor heights estimated from the photos; differential and steering linkage documented |
 | 2026-12-06 | Performance videos added (Open and Obstacle) |
 | 2026-12-05 | Synced `src/` to the v3.2 code (AST-verified); added the Surprise Rule (§6.8), systems-engineering (§9), power budget, sensor-placement and gear-ratio analysis; all figures regenerated in a dark theme; detail photos cut from the real vehicle photos; dataset statistics extended to 265,305 frames; test workflow and results; this changelog |
