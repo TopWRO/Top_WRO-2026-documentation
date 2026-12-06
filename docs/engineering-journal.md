@@ -18,7 +18,8 @@ time, the entry says so; we do not reconstruct reasons after the fact.
 | Distance | 1 × ToF | 4 × VL53L0X (front / right / back / left) |
 | Driving | DonkeyCar CNN | DonkeyCar CNN + gyro / ToF scripted parking |
 
-Source: [Top_WRO-2025-documentation](https://github.com/TopWRO/Top_WRO-2025-documentation).
+Source: our 2025 README, preserved in the history of the submitted repository
+([`f9b9023`](https://github.com/TopWRO/TopScholarEngineers_WRO-2026-documentation/tree/f9b9023)).
 We won Nationals with V1.0. V2.0 traded speed for stability.
 
 ## 2. Decision log, 2026 season
@@ -73,7 +74,9 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
 - **Decision.** `calibrate_gyro_from_side_wall(wall_angle)` measures the body-to-wall angle
   with a side pair and corrects a global software offset. It uses the median of up to 20
   frames, rejects sides with σ > 6°, and leaves the offset unchanged on failure.
-- **Use.** Called twice in the Obstacle run, at −1170° and −1080° (CCW).
+- **Use.** Called twice in `AFI_CUP_ORun.py` V01, at −1170° and −1080° (CCW). In
+  `AFI_CUP_ORun_V02.py` (Nov 27) both calls are commented out and the car squares itself against
+  the rear wall instead (reverse until B < 15 cm). Reason not recorded: **TODO** (open item S4).
 - **Asymmetric scale.** Separately, the raw heading is scaled by 1.00 (CW) / 1.01 (CCW)
   (`gyro_offset_cw`, `gyro_offset_ccw`).
 
@@ -87,7 +90,7 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
 ### D8: Separate CW / CCW models and a run-time throttle limiter
 - **Decision.** Four networks (Open / Obstacle × CW / CCW), selected by the start-line
   direction detection. The model's throttle output is multiplied by `max_speed`
-  (0.70 Open, 0.35 Obstacle) instead of re-recording data at a different speed.
+  (0.35 Obstacle; Open 0.70 until Nov 29, now 0.50) instead of re-recording data at a different speed.
 - **Evidence.** The steering distributions of the 203,732 recorded frames are mirror images
   between CW and CCW (README §7).
 
@@ -97,10 +100,71 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
   mirror of CCW.
 - **Why.** Tuning between runs touches a ~150-line file instead of a ~2900-line one.
 
+### D10: Fix the Pi ↔ Pico protocol mismatch with labelled fields (Nov 1)
+- **Problem.** While writing this documentation (Oct 31) we found that the Pi still parsed the
+  old 7-field CSV and sent `reset gyro`, while the restructured firmware sent labelled frames and
+  accepted only `reset`. Every frame was rejected, so the gyro was never zeroed.
+- **Options.** (a) revert the firmware to CSV; (b) parse labelled fields on the Pi.
+- **Decision.** (b): parse by field name, drop frames until `# OK reset` arrives, map `-1`/`-2`
+  to `-1`, keep the last angle on `degree=nan`.
+- **Second bug found by the same test.** The Pi negated the yaw although the new firmware
+  already reports CW as positive, so in CW runs `ai_run` never reached its stop angle. The negation
+  was removed (`ef4831b`).
+- **Lesson.** A silent format mismatch costs more than a loud one. The protocol now has labels and
+  an acknowledged reset.
+
+### D11: Re-record the Open data and lower the Open speed limit (Nov 1 – Nov 29)
+- **Evidence.** 12,262 new Open frames on Nov 1 (`data_pr_F*`), plus 25,634 Obstacle frames on
+  Nov 1 and Nov 8.
+- **Decision.** New CCW Open model `PR_fccw.h5`; Open AI limiter 0.70 → 0.50; start delay after the
+  gyro reset 4 s → 0.5 s (a shorter wait is possible now that the reset is acknowledged; the reason was not written down).
+
+### D12: Surprise Rule: repaint, don't retrain (Nov 9 – Nov 22)
+- **Problem.** One pillar is swapped to the opposite colour at 50 or 150 mm height and must be
+  passed by its original colour. The CNN follows the visible colour.
+- **Options.** (a) retrain the CNN with special pillars; (b) detect the pillar and switch to a
+  scripted manoeuvre; (c) repaint special pillars in their original colour before the CNN.
+- **Decision.** (c). It keeps the CNN unchanged, can be tested offline on photos, and can be turned
+  off with one argument (`color_swap=False`) if we decide not to take part.
+- **Iterations.**
+  1. Nov 12: base-row → top-row look-up table proposed; aspect ratio alone rejected because a
+     diagonal view makes a pillar up to 1.41× wider.
+  2. Nov 15: 640×480 red-only prototype (area fraction + rotated-box ratio) → re-done at
+     320×240 because the model input is derived from 320×240 and the pixel thresholds did not
+     transfer.
+  3. Nov 15: 238 photos, both colours. Grouped 5-fold CV: aspect ratios only 85.0 / 81.7 %,
+     area + core average-edge ratio 93.2 / 92.9 %, **area + rotated ratio 100.0 / 97.4 %** (red /
+     green). Chosen: RBF-SVM, margin 0.15 as the "keep original" zone.
+  4. Nov 15: edge clipping flipped decisions at the image border → 5-frame confirmation that only
+     authorises *edge protection*; per-frame decisions stay immediate.
+  5. Nov 22: processor integrated into `ai_run` and into recorder N03; 23,677 frames recorded
+     through it.
+  6. Nov 27: fused calibration (212 old + 153 new targets); green gets the normalised bottom row
+     with ±8 px jitter against camera pitch. Replay 132 → 137 / 153 correct actions.
+- **Evidence.** `docs/data/pillar_evaluation.json`, README §6.8 and §8.
+
+### D13: Protect the magenta parking board (Nov 29)
+- **Problem.** The magenta parking-lot elements look reddish to the red-pillar detector. In the
+  Nov 27 version, 96 of 126 parking frames had the board repainted green, which would tell the
+  CNN there is a green pillar.
+- **Decision.** Mask the board before detection and again after edge filling, using its blue/red
+  ratio. Board components measured 0.43–0.60, red pillars 0.13–0.32.
+- **Validation.** First 80 frames for tuning, next 10 excluded, last 39 held out. Board repainted
+  0 / 126 (held-out 0 / 39), mixed scenes 0 / 29, pillar decisions changed: 0.
+- **Remaining issue.** Off-board false recolouring (orange floor lines) in 59 / 129 frames.
+
+### D14: ORun V02, one constant for the parking geometry (Nov 27)
+- **Problem.** Tuning the parking sequence meant editing about 15 heading targets by hand, with
+  a sign flip for CW.
+- **Decision.** `PARK_ANGLE` (1080); every target after the laps is `±(PARK_ANGLE + k)`. The AI
+  hands over 25° early (`stop_delta = PARK_ANGLE − 25`) and the approach squares the car against the
+  rear wall (B < 45 cm, then B < 15 cm).
+- **Also.** `gyro_run` in the Obstacle build became PI (kp 0.01 → 0.05, ki 0 → 0.01) on Nov 29.
+
 ## 3. Open issues
 
-- The Pi parser still expects the legacy 7-field frame and sends `reset gyro`. The adapter is
-  documented in [`software.md`](software.md#23-compatibility-note-the-pi-parser-needs-an-adapter).
+- Live track tests of the colour processing and of ORun V02 (success rates, lap times): **TODO** M4.
+- Reason for disabling the wall calibration in V02 and for dropping the heading gate in V05: S4.
 - The TCS34725 floor-colour data is streamed but not yet used.
-- Measured results (success rates, power, ToF rates) still need to be recorded; see
+- Measured results (power, ToF rates, AI loop rate on the Pi) still need to be recorded; see
   [`open-items.md`](open-items.md).

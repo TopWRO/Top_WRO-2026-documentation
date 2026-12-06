@@ -5,53 +5,53 @@
   "min": -1.0,
   "max": 1.0
  },
- "total_records": 203732,
+ "total_records": 265305,
  "groups": {
   "Obstacle CCW": {
-   "records": 92708,
-   "tubs": 29,
+   "records": 115146,
+   "tubs": 37,
    "angle_hist": [
-    2513,
+    2816,
     0,
-    1045,
+    1221,
     0,
-    1745,
+    2049,
     0,
-    3027,
+    3605,
     0,
-    5224,
+    6095,
     0,
-    3543,
+    4338,
     0,
-    5733,
+    7253,
     0,
-    5221,
+    6938,
     0,
-    1662,
-    0,
-    0,
-    0,
-    54213,
+    2245,
     0,
     0,
     0,
-    1674,
+    67854,
     0,
-    2355,
     0,
-    1986,
     0,
-    1034,
+    2098,
     0,
-    914,
+    2949,
     0,
-    364,
+    2319,
     0,
-    92,
+    1245,
     0,
-    171,
+    1076,
     0,
-    192
+    450,
+    0,
+    117,
+    0,
+    199,
+    0,
+    279
    ],
    "throttle_hist": [
     2,
@@ -70,7 +70,7 @@
     0,
     3,
     0,
-    3,
+    4,
     0,
     0,
     0,
@@ -78,70 +78,70 @@
     0,
     0,
     0,
-    124,
+    163,
     0,
-    186,
+    231,
     0,
-    346,
+    455,
     0,
-    345,
+    534,
     0,
-    713,
+    993,
     0,
-    1053,
+    1317,
     0,
-    3036,
+    4086,
     0,
-    10865,
+    12552,
     0,
-    76023
+    94797
    ]
   },
   "Obstacle CW": {
-   "records": 90528,
-   "tubs": 28,
+   "records": 117401,
+   "tubs": 37,
    "angle_hist": [
-    814,
+    841,
     0,
-    356,
+    382,
     0,
-    383,
+    404,
     0,
-    456,
+    500,
     0,
-    950,
+    1118,
     0,
-    1056,
+    1199,
     0,
-    2319,
+    2800,
     0,
-    3270,
+    4233,
     0,
-    957,
-    0,
-    0,
-    0,
-    53706,
+    1324,
     0,
     0,
     0,
-    2104,
+    69519,
     0,
-    3447,
     0,
-    3856,
     0,
-    3335,
+    3144,
     0,
-    4315,
+    4918,
     0,
-    3094,
+    5393,
     0,
-    1067,
+    4368,
     0,
-    1599,
+    5783,
     0,
-    3444
+    3982,
+    0,
+    1492,
+    0,
+    2022,
+    0,
+    3979
    ],
    "throttle_hist": [
     0,
@@ -158,72 +158,72 @@
     0,
     0,
     0,
-    0,
-    0,
     1,
     0,
+    2,
     0,
     0,
     0,
     0,
     0,
     0,
-    72,
     0,
-    78,
+    118,
     0,
-    185,
+    97,
     0,
-    259,
+    230,
     0,
-    513,
+    300,
     0,
-    1499,
+    683,
     0,
-    3651,
+    1566,
     0,
-    8879,
+    4569,
     0,
-    75390
+    11127,
+    0,
+    98707
    ]
   },
   "Open CCW": {
-   "records": 8640,
-   "tubs": 3,
+   "records": 14895,
+   "tubs": 5,
    "angle_hist": [
-    21,
+    23,
+    0,
+    9,
+    0,
+    56,
+    0,
+    290,
+    0,
+    906,
+    0,
+    617,
+    0,
+    886,
+    0,
+    751,
+    0,
+    297,
     0,
     0,
     0,
-    32,
-    0,
-    137,
-    0,
-    593,
-    0,
-    470,
-    0,
-    513,
-    0,
-    448,
-    0,
-    142,
+    10832,
     0,
     0,
     0,
-    6188,
+    79,
     0,
+    90,
     0,
+    34,
     0,
-    27,
+    24,
     0,
-    39,
-    0,
-    13,
-    0,
-    17,
-    0,
-    0,
+    1,
     0,
     0,
     0,
@@ -258,28 +258,28 @@
     0,
     0,
     0,
-    3,
+    6,
+    0,
+    5,
     0,
     4,
     0,
-    2,
+    14,
     0,
-    8,
+    27,
     0,
-    25,
+    57,
     0,
-    45,
+    287,
     0,
-    273,
+    1166,
     0,
-    1139,
-    0,
-    7141
+    13329
    ]
   },
   "Open CW": {
-   "records": 8650,
-   "tubs": 3,
+   "records": 14657,
+   "tubs": 5,
    "angle_hist": [
     0,
     0,
@@ -287,41 +287,41 @@
     0,
     3,
     0,
-    1,
+    2,
     0,
-    13,
+    15,
     0,
-    22,
+    23,
     0,
-    75,
+    84,
     0,
-    143,
+    176,
     0,
-    50,
-    0,
-    0,
-    0,
-    6181,
+    81,
     0,
     0,
     0,
-    280,
+    10681,
     0,
-    508,
     0,
-    615,
     0,
-    256,
+    437,
     0,
-    276,
+    784,
     0,
-    126,
+    869,
     0,
-    26,
+    519,
     0,
-    43,
+    510,
     0,
-    31
+    297,
+    0,
+    70,
+    0,
+    72,
+    0,
+    33
    ],
    "throttle_hist": [
     0,
@@ -340,6 +340,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -347,24 +348,23 @@
     0,
     0,
     0,
+    7,
     0,
-    5,
+    10,
     0,
-    5,
+    12,
     0,
-    5,
+    36,
     0,
-    26,
+    34,
     0,
-    25,
+    48,
     0,
-    44,
+    47,
     0,
-    19,
+    43,
     0,
-    16,
-    0,
-    8505
+    14419
    ]
   },
   "Unlabelled CW": {
@@ -479,264 +479,466 @@
    "Obstacle CCW": 27313,
    "Obstacle CW": 19828,
    "Unlabelled CW": 3206
+  },
+  "2026-11-01": {
+   "Open CCW": 6255,
+   "Open CW": 6007,
+   "Obstacle CCW": 6762,
+   "Obstacle CW": 6338
+  },
+  "2026-11-08": {
+   "Obstacle CCW": 5682,
+   "Obstacle CW": 6852
+  },
+  "2026-11-22": {
+   "Obstacle CCW": 9994,
+   "Obstacle CW": 13683
+  }
+ },
+ "by_batch": {
+  "summer": {
+   "Obstacle CW": 90528,
+   "Open CCW": 8640,
+   "Open CW": 8650,
+   "Obstacle CCW": 92708,
+   "Unlabelled CW": 3206
+  },
+  "nov-pr": {
+   "Open CCW": 6255,
+   "Open CW": 6007,
+   "Obstacle CCW": 12444,
+   "Obstacle CW": 13190
+  },
+  "colour": {
+   "Obstacle CCW": 9994,
+   "Obstacle CW": 13683
   }
  },
  "tubs": {
   "data_Ocw07": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 4869
   },
   "data_TSP_Fccw001": {
    "group": "Open CCW",
+   "batch": "summer",
    "records": 3505
   },
   "data_TSP_Fccw01": {
    "group": "Open CCW",
+   "batch": "summer",
    "records": 2151
   },
   "data_TSP_Fccw02": {
    "group": "Open CCW",
+   "batch": "summer",
    "records": 2984
   },
   "data_TSP_Fcw001": {
    "group": "Open CW",
+   "batch": "summer",
    "records": 3522
   },
   "data_TSP_Fcw01": {
    "group": "Open CW",
+   "batch": "summer",
    "records": 3052
   },
   "data_TSP_Fcw02": {
    "group": "Open CW",
+   "batch": "summer",
    "records": 2076
   },
   "data_TSP_Occw001": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 2388
   },
   "data_TSP_Occw002": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3719
   },
   "data_TSP_Occw003": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3004
   },
   "data_TSP_Occw004": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 2368
   },
   "data_TSP_Occw005": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3990
   },
   "data_TSP_Occw007": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 2693
   },
   "data_TSP_Occw008": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3020
   },
   "data_TSP_Occw009": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 2690
   },
   "data_TSP_Occw01": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3891
   },
   "data_TSP_Occw02": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3913
   },
   "data_TSP_Occw03": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3000
   },
   "data_TSP_Occw04": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 2631
   },
   "data_TSP_Occw05": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3112
   },
   "data_TSP_Occw06": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3244
   },
   "data_TSP_Occw07": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3208
   },
   "data_TSP_Occw08": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3047
   },
   "data_TSP_Occw09": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3492
   },
   "data_TSP_Occw10": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3350
   },
   "data_TSP_Occw11": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3216
   },
   "data_TSP_Occw12": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3184
   },
   "data_TSP_Occw13": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3205
   },
   "data_TSP_Occw14": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3764
   },
   "data_TSP_Occw15": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3214
   },
   "data_TSP_Occw16": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3389
   },
   "data_TSP_Occw17": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3027
   },
   "data_TSP_Occw18": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3069
   },
   "data_TSP_Occw19": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3351
   },
   "data_TSP_Occw20": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3088
   },
   "data_TSP_Ocw001": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2119
   },
   "data_TSP_Ocw002": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 1905
   },
   "data_TSP_Ocw003": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 1848
   },
   "data_TSP_Ocw004": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2746
   },
   "data_TSP_Ocw005": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3590
   },
   "data_TSP_Ocw006": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3161
   },
   "data_TSP_Ocw007": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 1472
   },
   "data_TSP_Ocw009": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2987
   },
   "data_TSP_Ocw01": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 4482
   },
   "data_TSP_Ocw02": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2512
   },
   "data_TSP_Ocw03": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2572
   },
   "data_TSP_Ocw04": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 2513
   },
   "data_TSP_Ocw05": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 6231
   },
   "data_TSP_Ocw06": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 4508
   },
   "data_TSP_Ocw08": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3181
   },
   "data_TSP_Ocw09": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 4455
   },
   "data_TSP_Ocw10": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3149
   },
   "data_TSP_Ocw11": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3375
   },
   "data_TSP_Ocw12": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3574
   },
   "data_TSP_Ocw13": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3311
   },
   "data_TSP_Ocw14": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3090
   },
   "data_TSP_Ocw15": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3103
   },
   "data_TSP_Ocw16": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3000
   },
   "data_TSP_Ocw17": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3022
   },
   "data_TSP_Ocw18": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3028
   },
   "data_TSP_Ocw19": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3257
   },
   "data_TSP_Ocw20": {
    "group": "Obstacle CW",
+   "batch": "summer",
    "records": 3468
   },
   "data_TSP_cw008": {
    "group": "Unlabelled CW",
+   "batch": "summer",
    "records": 3206
+  },
+  "data_pr_Fccw01": {
+   "group": "Open CCW",
+   "batch": "nov-pr",
+   "records": 2161
+  },
+  "data_pr_Fccw02": {
+   "group": "Open CCW",
+   "batch": "nov-pr",
+   "records": 4094
+  },
+  "data_pr_Fcw01": {
+   "group": "Open CW",
+   "batch": "nov-pr",
+   "records": 2798
+  },
+  "data_pr_Fcw02": {
+   "group": "Open CW",
+   "batch": "nov-pr",
+   "records": 3209
+  },
+  "data_pr_Occw01": {
+   "group": "Obstacle CCW",
+   "batch": "nov-pr",
+   "records": 2500
+  },
+  "data_pr_Occw02": {
+   "group": "Obstacle CCW",
+   "batch": "nov-pr",
+   "records": 4262
+  },
+  "data_pr_Occw04": {
+   "group": "Obstacle CCW",
+   "batch": "nov-pr",
+   "records": 2567
+  },
+  "data_pr_Occw3": {
+   "group": "Obstacle CCW",
+   "batch": "nov-pr",
+   "records": 3115
+  },
+  "data_pr_Ocw01": {
+   "group": "Obstacle CW",
+   "batch": "nov-pr",
+   "records": 6338
+  },
+  "data_pr_Ocw03": {
+   "group": "Obstacle CW",
+   "batch": "nov-pr",
+   "records": 3609
+  },
+  "data_pr_Ocw04": {
+   "group": "Obstacle CW",
+   "batch": "nov-pr",
+   "records": 3243
   },
   "data_tsp_occw006": {
    "group": "Obstacle CCW",
+   "batch": "summer",
    "records": 3441
+  },
+  "occwcolordata01": {
+   "group": "Obstacle CCW",
+   "batch": "colour",
+   "records": 3402
+  },
+  "occwcolordata02": {
+   "group": "Obstacle CCW",
+   "batch": "colour",
+   "records": 2201
+  },
+  "occwcolordata03": {
+   "group": "Obstacle CCW",
+   "batch": "colour",
+   "records": 2345
+  },
+  "occwcolordata04": {
+   "group": "Obstacle CCW",
+   "batch": "colour",
+   "records": 2046
+  },
+  "ocwcolordata01": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2063
+  },
+  "ocwcolordata02": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2300
+  },
+  "ocwcolordata03": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2987
+  },
+  "ocwcolordata04": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2046
+  },
+  "ocwcolordata05": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2228
+  },
+  "ocwcolordata06": {
+   "group": "Obstacle CW",
+   "batch": "colour",
+   "records": 2059
   }
  }
 }

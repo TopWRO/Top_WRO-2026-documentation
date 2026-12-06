@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>A behaviour-cloning self-driving car with a deterministic sensor-fusion safety net</b><br>
-  Raspberry Pi 5 · Raspberry Pi Pico 2 · 2 × DYNAMIXEL XL330 · 6 × ToF · BNO085 · DonkeyCar CNN
+  Raspberry Pi 5 · Raspberry Pi Pico 2 · 2 × DYNAMIXEL XL330 · 6 × ToF · BNO085 · DonkeyCar CNN · height-aware pillar colour processing
 </p>
 
 <p align="center">
@@ -13,7 +13,8 @@
   <img src="https://img.shields.io/badge/Pico%202-MicroPython-2b2b2b?logo=micropython&logoColor=white" alt="Pico 2 MicroPython">
   <img src="https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/DonkeyCar-Keras%20CNN-ff6f00?logo=tensorflow&logoColor=white" alt="DonkeyCar / TensorFlow">
-  <img src="https://img.shields.io/badge/actuators-DYNAMIXEL%20XL330-0b0b0b" alt="DYNAMIXEL XL330">
+  <img src="https://img.shields.io/badge/OpenCV-RBF--SVM%20pillar%20heights-5c3ee8?logo=opencv&logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/unit%20tests-42%20passing-1baf7a" alt="42 unit tests passing">
   <img src="https://img.shields.io/badge/license-MIT-1baf7a" alt="MIT license">
 </p>
 
@@ -22,20 +23,21 @@
   <a href="#3-vehicle-and-videos">Vehicle</a> ·
   <a href="#4-mobility-management">Mobility</a> ·
   <a href="#5-power-and-sense-management">Power &amp; Sense</a> ·
-  <a href="#6-obstacle-management">Obstacle Management</a> ·
-  <a href="#7-training-pipeline">Training</a> ·
-  <a href="#9-engineering-journal">Journal</a> ·
-  <a href="#10-build-and-reproduce">Build</a>
+  <a href="#6-obstacle-management">Obstacles</a> ·
+  <a href="#68-surprise-rule-height-aware-pillar-colour-processing">Surprise Rule</a> ·
+  <a href="#8-testing-and-validation">Testing</a> ·
+  <a href="#9-systems-engineering-constraints-trade-offs-and-risks">Systems</a> ·
+  <a href="#11-build-and-reproduce">Build</a>
 </p>
 
-<p align="center"><img src="v-photos/front.jpg" width="640" alt="Vehicle front view"></p>
+<p align="center"><img src="v-photos/front.jpg" width="560" alt="Vehicle front view"></p>
 
 > [!NOTE]
-> **Documentation status (2026-10-31).** All code, diagrams and data charts in this repository
-> come from our actual source code and recorded data. Items marked **TODO** (vehicle photos,
-> chassis dimensions, power system, test results) are waiting for measurements on the
-> physical car. We do not publish estimated numbers. The full list is in
-> [`docs/open-items.md`](docs/open-items.md).
+> **Documentation status (2026-12-05).** Every diagram and chart in this repository is generated
+> from our source code, recorded training data, calibration files or git history by the scripts in
+> [`tools/figures/`](tools/figures). Values we could not measure yet are marked **TODO**. Values we
+> derived indirectly are marked **est.** together with the method. The list of missing items is
+> [`docs/open-items.md`](docs/open-items.md); the version history is [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -44,30 +46,36 @@
 1. [Overview](#1-overview)
 2. [Team](#2-team)
 3. [Vehicle and Videos](#3-vehicle-and-videos)
-4. [Mobility Management](#4-mobility-management)
-   [4.1 Drive](#41-drive) · [4.2 Steering](#42-steering) · [4.3 Chassis](#43-chassis) · [4.4 Motor control and odometry](#44-motor-control-and-odometry)
-5. [Power and Sense Management](#5-power-and-sense-management)
-   [5.1 Architecture](#51-system-architecture) · [5.2 Sensors](#52-sensors) · [5.3 Sensor hub](#53-pico-2-sensor-hub) · [5.4 Wiring](#54-wiring) · [5.5 Power](#55-power-budget)
-6. [Obstacle Management](#6-obstacle-management)
-   [6.1 Strategy](#61-strategy) · [6.2 Open Challenge](#62-open-challenge) · [6.3 Obstacle Challenge](#63-obstacle-challenge) · [6.4 Wall following](#64-wall-following-cascade-control) · [6.5 Heading re-calibration](#65-heading-re-calibration-against-a-wall) · [6.6 Parking](#66-parallel-parking) · [6.7 AI pilot](#67-ai-pilot)
+4. [Mobility Management](#4-mobility-management):
+   [4.1 Design constraints](#41-design-constraints) · [4.2 Drive](#42-drive-and-gear-ratio) · [4.3 Steering](#43-steering) · [4.4 Chassis](#44-chassis-and-mechanical-iterations) · [4.5 Odometry](#45-motor-control-and-odometry)
+5. [Power and Sense Management](#5-power-and-sense-management):
+   [5.1 Architecture](#51-system-architecture) · [5.2 Power](#52-power-distribution-and-budget) · [5.3 Sensor selection](#53-sensor-selection-and-trade-offs) · [5.4 Placement](#54-sensor-placement-from-the-field-geometry) · [5.5 Sensor hub](#55-pico-2-sensor-hub) · [5.6 Wiring](#56-wiring) · [5.7 Calibration](#57-calibration-methods) · [5.8 Noise and failure handling](#58-noise-interference-and-failure-handling)
+6. [Obstacle Management](#6-obstacle-management):
+   [6.1 Strategy](#61-strategy) · [6.2 Open](#62-open-challenge) · [6.3 Obstacle](#63-obstacle-challenge) · [6.4 Wall following](#64-wall-following-cascade-control) · [6.5 Heading re-calibration](#65-heading-re-calibration-against-a-wall) · [6.6 Parking](#66-parallel-parking) · [6.7 AI pilot](#67-ai-pilot) · [6.8 Surprise Rule](#68-surprise-rule-height-aware-pillar-colour-processing) · [6.9 Edge cases](#69-edge-cases)
 7. [Training Pipeline](#7-training-pipeline)
 8. [Testing and Validation](#8-testing-and-validation)
-9. [Engineering Journal](#9-engineering-journal)
-10. [Build and Reproduce](#10-build-and-reproduce)
-11. [Repository Structure](#11-repository-structure)
-12. [Lessons Learned and Next Steps](#12-lessons-learned-and-next-steps)
-13. [License and Acknowledgements](#13-license-and-acknowledgements)
+9. [Systems Engineering: constraints, trade-offs and risks](#9-systems-engineering-constraints-trade-offs-and-risks)
+10. [Engineering Journal](#10-engineering-journal)
+11. [Build and Reproduce](#11-build-and-reproduce)
+12. [Repository Structure](#12-repository-structure)
+13. [Lessons Learned and Next Steps](#13-lessons-learned-and-next-steps)
+14. [License and Acknowledgements](#14-license-and-acknowledgements)
 
 ---
 
 ## 1. Overview
 
 Our vehicle combines two kinds of control. A **convolutional neural network**, trained by
-behaviour cloning on more than 200,000 human-driven frames, drives the laps: it handles
-the randomised walls and the red and green pillars, which are hard to describe with
-hand-written rules. **Deterministic, sensor-based primitives** take over wherever precision
-matters more than adaptability: leaving the parking lot, counting laps, re-zeroing the
-heading against a wall, following the wall and parallel parking.
+behaviour cloning on **265,305 human-driven frames**, drives the laps. It handles the randomised
+walls and the red and green pillars, which are hard to describe with hand-written rules.
+**Deterministic, sensor-based primitives** take over wherever precision matters more than
+adaptability: leaving the parking lot, counting laps, re-zeroing the heading against a wall,
+following the wall and parallel parking.
+
+For the **2026 Surprise Rule** (one pillar is replaced by a 50 mm or 150 mm pillar of the
+opposite colour), an image stage runs *in front of* the network. It measures each pillar's
+height from its shape in the image and repaints a non-standard pillar in its **original**
+colour, so the network keeps seeing the situation it was trained for.
 
 <table>
 <tr>
@@ -79,28 +87,31 @@ heading against a wall, following the wall and parallel parking.
 |---|---|
 | Main computer | Raspberry Pi 5 (Python 3, DonkeyCar) |
 | Sensor co-processor | Raspberry Pi Pico 2 (RP2350, MicroPython, dual-core) |
-| Drive | DYNAMIXEL XL330-M288-T, velocity mode, 1 : 3 gear-up |
-| Steering | DYNAMIXEL XL330-M288-T, position mode, ±40° |
-| Vision | CSI camera, 320 × 240 → 160 × 120, locked exposure |
+| Drive | DYNAMIXEL XL330-M288-T, velocity mode, 1 : 3 gear-up, rear wheels |
+| Steering | DYNAMIXEL XL330-M288-T, position mode, ±40°, front wheels |
+| Chassis | LEGO Technic beams, pins and axles |
+| Vision | IMX219 8 MP, 175° wide-angle (CSI), 320 × 240 → 160 × 120, locked exposure |
 | Distance | 6 × ToF (1 × VL53L4CX, 5 × VL53L4CD) |
 | Heading | BNO085 (UART-RVC), unwrapped continuous yaw |
 | Floor colour | TCS34725 with LED |
-| Size / mass | **TODO** measure |
+| Power | 2 × 7.4 V LiPo (2S) → 2 × adjustable CC/CV buck converter → 5 V |
+| Size / mass | **TODO** measure (limits: 300 × 200 × 300 mm, 1.5 kg) |
 
 </td>
 <td width="50%" valign="top">
 
-**What is new in 2026** (compared with our [2025 World Finals car](https://github.com/TopWRO/Top_WRO-2025-documentation))
+**What is new in 2026** (compared with our [2025 World Finals car](#10-engineering-journal))
 
-| 2025 | 2026 |
+| 2025 (V2.0) | 2026 (V3) |
 |---|---|
-| LEGO motors on a Build HAT | **DYNAMIXEL XL330** smart servos over one TTL bus |
+| LEGO motors on a Build HAT | **DYNAMIXEL XL330** smart servos on one TTL bus |
 | Sensors read by the Pi | **Pico 2 sensor hub**, dual-core, 20 Hz stream |
-| 4 × VL53L0X | **6 × VL53L4CD/CX**, with paired side sensors |
+| 4 × VL53L0X | **6 × VL53L4CD/CX**, paired side sensors |
 | Sense HAT gyro + ZUPT | **BNO085** + wall-based heading re-calibration |
 | Many threads per port | **one I/O thread** owns every port |
 | Monolithic scripts | **core library + short run scripts** |
-| ~200k training frames | **203,732 frames**, separate CW/CCW models |
+| ~200k frames | **265,305 frames** in 85 tubs, separate CW/CCW models |
+| colour = colour | **height-aware colour processing** (Surprise Rule) |
 
 </td>
 </tr>
@@ -112,20 +123,23 @@ heading against a wall, following the wall and parallel parking.
 
 ## 2. Team
 
-<p align="center"><img src="t-photos/official.jpg" width="640" alt="Official team photo"></p>
+<p align="center"><img src="t-photos/official.jpg" width="620" alt="Team photo at the WRO 2025 International Final, Singapore"><br>
+<sub>Our team at the WRO 2025 International Final, Singapore (26 Nov 2025).</sub></p>
 
-| Member | Role |
-|---|---|
-| **TODO** | **TODO** |
-| **TODO** | **TODO** |
-| **TODO** | **TODO** |
-| **TODO** (coach) | **TODO** |
+| Member | School | Focus in the project |
+|---|---|---|
+| **Zhengyi Jin** | Chino Hills High School | AI pilot, autonomous-driving algorithms, Python |
+| **Zhenshen Yi** | Ruben S. Ayala High School | OpenCV vision, Raspberry Pi control, Python / C++ |
+| **Ruling Liu** | Mt. San Antonio College | programming, testing and calibration, strategy |
+| **Fei Guo** (coach) | | robotics coach (WRO Robot Mission and Future Engineers) |
 
-Team *Top Scholar Engineers* (GitHub organisation **TopWRO**). In the 2025 season we won the
-**US National Championship (July 2025)** and competed at the **WRO World Finals in Singapore
-(November 2025)**. That season is documented in
-[Top_WRO-2025-documentation](https://github.com/TopWRO/Top_WRO-2025-documentation). The
-fun photo required by the rules is [`t-photos/funny.jpg`](t-photos/funny.jpg).
+Team *Top Scholar Engineers* (GitHub organisation **TopWRO**), Chino Hills, California, USA. In
+the 2025 season we won the **US National Championship (July 2025)** and competed at the **WRO
+International Final in Singapore (November 2025)**. In 2026 we competed at the **Chicago
+Affiliate Cup (August 2026)**, which is where the `AFI_CUP_*` file names come from, and
+qualified as part of the USA delegation (US Engineering League) for the **WRO International
+Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**. The fun photo required by the rules
+is [`t-photos/funny.jpg`](t-photos/funny.jpg) (**TODO**).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -135,12 +149,12 @@ fun photo required by the rules is [`t-photos/funny.jpg`](t-photos/funny.jpg).
   <tr>
     <td align="center"><b>Front</b><br><img src="v-photos/front.jpg" width="280"></td>
     <td align="center"><b>Back</b><br><img src="v-photos/back.jpg" width="280"></td>
-    <td align="center"><b>Top</b><br><img src="v-photos/top.jpg" width="280"></td>
+    <td align="center"><b>Top</b> (front points right)<br><img src="v-photos/top.jpg" width="280"></td>
   </tr>
   <tr>
     <td align="center"><b>Left</b><br><img src="v-photos/left.jpg" width="280"></td>
     <td align="center"><b>Right</b><br><img src="v-photos/right.jpg" width="280"></td>
-    <td align="center"><b>Bottom</b><br><img src="v-photos/bottom.jpg" width="280"></td>
+    <td align="center"><b>Bottom</b> (<b>TODO</b>)<br><img src="v-photos/bottom.jpg" width="280"></td>
   </tr>
 </table>
 
@@ -153,103 +167,156 @@ fun photo required by the rules is [`t-photos/funny.jpg`](t-photos/funny.jpg).
 
 ## 4. Mobility Management
 
-### 4.1 Drive
+### 4.1 Design constraints
+
+Every mobility decision below is checked against these limits:
+
+| Constraint | Value | Source | Consequence for the design |
+|---|---|---|---|
+| Vehicle size | ≤ 300 × 200 mm, ≤ 300 mm high | rules 11.1 | a narrow car leaves room in the 600 mm corridor and in the 200 mm wide parking lot |
+| Vehicle mass | ≤ 1.5 kg | rules 11.2 | worst case used for the force budget in §4.2 |
+| Round time | 3 min for 3 laps | rules | needs ≥ 0.16 m/s average speed (§4.2) |
+| Corridor width | 1000 mm or 600 mm (± 100 mm) | rules | steering lock and turning radius, side-ToF range |
+| Parking lot | 200 mm wide, 1.5 × car length long | rules | short car = short lot; parking needs centimetre accuracy |
+| Reverse driving | needed for parking | task | drive motor must work in both directions with the same accuracy |
+| Supply | one 5 V rail per subsystem | §5.2 | both motors must run at 5 V |
+
+### 4.2 Drive and gear ratio
 
 <table>
 <tr>
-<td width="260" align="center"><img src="docs/assets/components/dynamixel_xl330.jpg" width="240" alt="DYNAMIXEL XL330"></td>
+<td width="240" align="center"><img src="docs/assets/components/dynamixel_xl330.jpg" width="220" alt="DYNAMIXEL XL330"></td>
 <td>
 
 **ROBOTIS DYNAMIXEL XL330-M288-T, ID 1, velocity mode**
 
-- Operating voltage 3.7 to 6.0 V (5.0 V recommended); 288.35 : 1 gearhead
+- 5.0 V: no-load speed **103 rpm**, stall torque **0.52 N·m** at 1.47 A; 288.35 : 1 gearhead; 18 g
 - 12-bit contactless absolute encoder, 4096 counts per revolution, multi-turn position
 - TTL half-duplex bus, DYNAMIXEL Protocol 2.0, 57,600 bps on our car
 - Velocity commands in units of 0.229 rpm; the software caps the target at 100 rpm
-- Reports a hardware-error register (overload, overheating, voltage, encoder)
+- Hardware-error register (overload, overheating, voltage, encoder)
 - [e-Manual](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/)
 
 </td>
 </tr>
 </table>
 
-**Why we chose it.** In 2025 we drove with LEGO motors through a Build HAT. Moving to
-DYNAMIXEL gives us four things. First, *closed-loop velocity control inside the motor*, so
-the commanded speed holds when the battery voltage or the load changes. Second, an
-*absolute multi-turn encoder* that we use as odometry. Third, *one shared bus* for drive and
-steering. Fourth, *self-diagnosis*: our start-up routine reads the Hardware Error Status
-register and reboots and reconfigures a faulted motor before the run. The trade-off is
-torque: the XL330 is a small servo, so the drive is geared **up** 1 : 3, with one motor
-revolution giving three wheel revolutions.
+**Why we chose it instead of LEGO motors (2025).** Moving to DYNAMIXEL gives us four things.
+First, *closed-loop velocity control inside the motor*, so the commanded speed holds when the
+battery voltage or the load changes. Second, an *absolute multi-turn encoder* that we use as
+odometry. Third, *one shared bus* for drive and steering. Fourth, *self-diagnosis*: our start-up
+routine reads the Hardware Error Status register, then reboots and reconfigures a faulted motor
+before the run. The cost is torque, so the drive is geared **up** 1 : 3: one motor revolution
+gives three wheel revolutions.
 
-**From command to wheel speed.** A throttle command $v_{cmd}\in[-1,1]$ is converted in
-`UnifiedRobotIO._write_throttle_immediate()`:
+**Torque and speed reasoning: why 1 : 3.**
+
+<p align="center"><img src="docs/assets/figures/gear_ratio_tradeoff.png" width="900" alt="Gear ratio trade-off"></p>
+
+The calculation uses the datasheet values at 5 V and a rear-wheel diameter of
+**D ≈ 62 mm (est.)**. We obtained D by scaling v-photos/left.jpg with the 25.4 mm VL53L4CD
+breakout boards as a ruler; the caliper value is **TODO** (H2).
 
 ```math
-n_\text{motor} = v_\text{cmd}\cdot 100\ \text{rpm},\qquad
-\text{GoalVelocity} = \left\lfloor \frac{n_\text{motor}}{0.229\ \text{rpm}} \right\rfloor ,\qquad
-n_\text{wheel} = 3\,n_\text{motor},\qquad
-v_\text{ground} = \frac{\pi D\,n_\text{wheel}}{60}
+n_\text{wheel} = G\,n_\text{motor},\qquad
+v = \frac{\pi D\,n_\text{wheel}}{60},\qquad
+T_\text{wheel} = \frac{T_\text{motor}}{G},\qquad
+F = \frac{2\,T_\text{wheel}}{D}
 ```
 
-Here $D$ is the wheel diameter (**TODO** measure). The AI limits its own throttle to
-$0.35\cdot v_{cmd}$ in the Obstacle Challenge and $0.70\cdot v_{cmd}$ in the Open Challenge.
-That corresponds to 35 and 70 rpm at the motor.
+| Gear-up $G$ | $v$ at the Obstacle AI limit (35 rpm motor) | $v$ at the software cap (100 rpm) | stall force $F$ |
+|---|---|---|---|
+| 1 : 1 | 0.11 m/s too slow (below 0.16 m/s) | 0.32 m/s | 16.8 N |
+| 1 : 2 | 0.23 m/s | 0.65 m/s | 8.4 N |
+| **1 : 3 (ours)** | **0.34 m/s** | **0.97 m/s** | **5.6 N** |
+| 1 : 4 | 0.45 m/s | 1.30 m/s | 4.2 N |
 
-### 4.2 Steering
+- **Speed requirement.** Three laps on the narrow-corridor centre line are 3 × 9.6 m = 28.8 m.
+  In 180 s that needs **≥ 0.16 m/s on average**, before unparking, parking and slow corners. The
+  Obstacle build limits the CNN to 35 % of full throttle, so at 1 : 1 the car could
+  not finish in time. 1 : 3 gives about 2× speed margin at the same throttle.
+- **Force requirement.** The worst-case car (1.5 kg, rule limit) needs about 0.44 N against
+  rolling resistance (assumed $c_{rr}$ = 0.03) plus 1.5 N to accelerate at 1 m/s², about 1.9 N
+  in total. At 1 : 3 the stall force is 5.6 N, so even this worst case uses only about 35 % of
+  stall torque (≈ 2.9× margin). 1 : 4 would leave a 2.2× margin and push the continuous load
+  towards 50 % of stall, where small servos heat up quickly. **1 : 3 doubles the speed margin while
+  keeping almost a 3× force margin**, the best balance of the two.
+- **Speed cap.** The software caps the motor at 100 rpm (below the 103 rpm no-load speed). In
+  velocity mode the motor can then still hold its target speed under load.
 
-**DYNAMIXEL XL330-M288-T, ID 2, position mode.** It turns the front wheels through a
-linkage (**TODO**: linkage type, Ackermann or parallel, and the measured wheel angle at full
-command). The software maps a steering command $u\in[-1,1]$ to a goal position:
+### 4.3 Steering
+
+**DYNAMIXEL XL330-M288-T, ID 2, position mode.** It turns the small front wheels (rear-wheel
+drive, front-wheel steering). The software maps a steering command $u\in[-1,1]$ to a goal
+position:
 
 ```math
 \delta = 40^\circ\cdot \mathrm{clip}\!\left(1.1\,u,\,-1,\,1\right),\qquad
 p_\text{goal} = 2016 + \delta\cdot\frac{4096}{360^\circ}
 ```
 
-`2016` is the calibrated straight-ahead position (`DXL_STEER_CENTER_POS`) and `1.1` is the
-global steering gain `ANGLE_OFFSET`. A goal position is only re-sent when it changes, which
-keeps the shared bus free for odometry reads. For a bicycle model with wheelbase $L$, the
-turning radius is $R = L/\tan\delta$ (**TODO**: insert the measured $L$ and the minimum radius).
+`2016` is the calibrated straight-ahead position (`DXL_STEER_CENTER_POS`, §5.7) and `1.1` is the
+global steering gain `ANGLE_OFFSET`. A goal position is only re-sent when it changes, which keeps
+the shared bus free for odometry reads. The linkage type and the measured wheel angle at full
+command are **TODO** (H4). For a bicycle model with wheelbase $L$ the turning radius is
+$R = L/\tan\delta_\text{wheel}$.
 
-<p align="center"><img src="docs/assets/photos/steering.jpg" width="420" alt="Steering detail"></p>
+**Why a position-mode servo for steering?** A position servo holds the commanded angle against
+the self-centring force of the tyres without any software loop. Our 2025 LEGO steering needed
+two control modes, `run_to_position` for small angles and constant speed for large ones, and
+quantised the angle to 10° steps. The XL330 resolves 0.088° per count.
 
-### 4.3 Chassis
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/photos/steering.jpg" width="420" alt="Steered front axle"></td>
+    <td align="center"><img src="docs/assets/photos/drivetrain.jpg" width="320" alt="Rear drive wheel"></td>
+  </tr>
+</table>
+
+### 4.4 Chassis and mechanical iterations
+
+The chassis is built from **LEGO Technic** beams, pins and axles, as in 2025. LEGO lets us
+move a sensor mount or the battery in minutes during testing. It is less rigid than a printed
+or cut plate, so we brace the frame with cross beams under the electronics deck and mount every
+ToF directly on a beam rather than on a cantilever.
 
 | Dimension | Value |
 |---|---|
 | Length × width × height | **TODO** |
 | Wheelbase / track | **TODO** |
+| Rear (drive) wheel diameter | ≈ 62 mm (**est.**, see §4.2) |
 | Mass | **TODO** |
-| Construction | **TODO** (LEGO Technic / 3D-printed parts; CAD in [`models/`](models)) |
+| Construction | LEGO Technic; parts list / Studio file **TODO** in [`models/`](models) |
 
-<p align="center"><img src="docs/assets/figures/sensor_layout_fov.png" width="620" alt="Sensor layout and field of view"></p>
+**Layout (left photo, front on the left).** Small front wheels steered by ID 2. Large rear
+wheels driven by ID 1. Raspberry Pi 5 and the Pico 2 in the middle deck, the two buck converters
+on the top deck, the camera on a mast above the front, side ToF pairs on the lowest beam row and
+the front ToF centred on the bumper.
 
-The sensor layout follows directly from the algorithms. A **side pair** on each side (R1/R2
-and L1/L2, 14.8 cm apart) measures the wall *angle* as well as the distance. **Front and
-rear** sensors (F, B) give stopping distances for forward and reverse manoeuvres.
+**How the mechanics changed, and why.**
 
-<table>
-  <tr>
-    <td align="center"><b>Drivetrain</b><br><img src="docs/assets/photos/drivetrain.jpg" width="280"></td>
-    <td align="center"><b>Side ToF pair</b><br><img src="docs/assets/photos/tof_side_pair.jpg" width="280"></td>
-    <td align="center"><b>Camera mount</b><br><img src="docs/assets/photos/camera_mount.jpg" width="280"></td>
-  </tr>
-</table>
+| Version | Drive | Steering | What we learned on the track | Change made |
+|---|---|---|---|---|
+| V1.0 (Jul 2025, US Nationals) | 1 RC brushed motor + ESC, open-loop PWM | RC servo via PCA9685 | inconsistent steering angles; no reverse for parking; crashes at 50–70 % throttle | closed-loop motors, reverse driving |
+| V2.0 (Nov 2025, Singapore) | 2 LEGO motors, Build HAT, 25–40 % throttle | LEGO motor, 10° steps, two control modes | stable but slow; quantised steering; motors and sensors on separate threads fought over ports | servo-grade actuators on one bus |
+| **V3 (2026)** | **XL330 velocity mode + 1 : 3 gear-up** | **XL330 position mode, 0.088° resolution** | needs gear-up for speed (§4.2); one I/O owner for the bus | current design |
 
-### 4.4 Motor control and odometry
+<p align="center"><img src="docs/assets/figures/sensor_layout_fov.png" width="560" alt="Sensor layout and field of view"></p>
+
+### 4.5 Motor control and odometry
 
 A dedicated thread, `UnifiedRobotIO`, is the only code that talks to the U2D2. Every 50 ms it
-writes the newest steering target, writes the newest velocity target and reads the drive
-motor's multi-turn position. The position increments are integrated into
-**wheel-equivalent degrees**, the distance unit used by every motion primitive:
+writes the newest steering target, writes the newest velocity target and reads the drive motor's
+multi-turn position. The position increments are integrated into **wheel-equivalent degrees**,
+the distance unit used by every motion primitive:
 
 ```math
 \theta_\text{wheel} = 3\cdot\frac{360^\circ}{4096}\sum_k \Delta p_k ,
 \qquad |\Delta p_k| < 10^5 \ \text{(glitch rejection)}
 ```
 
-so `run_distance = 3000` means 3000° of wheel rotation, or $\tfrac{3000}{360}\pi D$ of travel.
+so `run_distance = 3000` means 3000° of wheel rotation, or $\tfrac{3000}{360}\pi D \approx 1.6$ m
+of travel with the estimated D.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -257,31 +324,78 @@ so `run_distance = 3000` means 3000° of wheel rotation, or $\tfrac{3000}{360}\p
 
 ### 5.1 System architecture
 
-The Raspberry Pi 5 runs everything that needs computing power: camera, CNN inference and
-motion control. All low-level sensor timing runs on a **Raspberry Pi Pico 2**, which streams
-one complete sensor frame every 50 ms over USB. This keeps the Pi's Python threads away from
-time-critical I2C and UART work. See [`docs/software.md`](docs/software.md) for the thread
-model.
+The Raspberry Pi 5 runs everything that needs computing power: camera, colour processing, CNN
+inference and motion control. All low-level sensor timing runs on a **Raspberry Pi Pico 2**,
+which streams one complete sensor frame every 50 ms over USB. This keeps the Pi's Python
+threads away from time-critical I2C and UART work. See [`docs/software.md`](docs/software.md)
+for the thread model.
 
 <table>
   <tr>
     <td align="center"><b>Raspberry Pi 5</b><br><img src="docs/assets/components/raspberry_pi_5.jpg" width="260"></td>
-    <td align="center"><b>Pico 2 sensor hub</b><br><img src="docs/assets/photos/sensor_hub.jpg" width="260"></td>
+    <td align="center"><b>Camera mount</b><br><img src="docs/assets/photos/camera_mount.jpg" width="260"></td>
     <td align="center"><b>Sense HAT (start-up UI)</b><br><img src="docs/assets/components/sense_hat.jpg" width="260"></td>
   </tr>
 </table>
 
 <p align="center"><img src="docs/assets/figures/software_architecture.png" width="880" alt="Software architecture"></p>
 
-### 5.2 Sensors
+### 5.2 Power distribution and budget
+
+<p align="center"><img src="docs/assets/figures/power_tree.png" width="880" alt="Power distribution"></p>
+
+<table>
+<tr>
+<td width="44%"><img src="docs/assets/photos/power.jpg" alt="Power stage"></td>
+<td>
+
+**Why two regulated rails.** Both XL330s, the Pi 5 and its peripherals all run at 5 V. A
+stalled or reversing motor draws a current step of up to 1.47 A per servo. Feeding the Pi from
+the same converter would let that step pull the Pi's rail down and reboot the computer
+mid-run. Two adjustable CC/CV buck converters separate the motor rail from the computer rail.
+Their displays let us check the set voltage and the actual current before every run without a
+multimeter. The energy comes from **2 × 7.4 V LiPo packs (2S)**, the same packs as on the 2025
+car, which then also needed a separate USB power bank for the Pi. In 2026 the buck converters
+step the 7.4 V (8.4 V full, about 6.6 V near empty) down to 5 V, so one battery type powers
+everything and the Pi no longer depends on a power bank. A buck converter needs some input
+headroom above its output; 2S stays above 5 V over the whole useful discharge range, a single
+cell (3.0–4.2 V) would not. Capacity, switch, fuse and the assignment of converters to loads
+are **TODO** (H5).
+
+</td>
+</tr>
+</table>
+
+**Design budget (datasheet worst case) and measured values.**
+
+| Consumer | Rail | Design value | Source | Measured typ. / peak |
+|---|---|---|---|---|
+| Raspberry Pi 5 + camera + Sense HAT | 5 V | rail sized for 5 A (25 W) | official Pi 5 supply spec (5 V / 5 A) | **TODO** (M1) |
+| Pico 2 + 6 ToF + BNO085 + TCS34725 | 5 V USB from Pi → 3.3 V | small, inside the Pi's USB budget | supplied from the Pi's USB port | **TODO** (USB meter) |
+| XL330 ID 1 (drive) | 5 V | 1.47 A stall | e-Manual | **TODO** via `Present Current` (1 mA/unit) |
+| XL330 ID 2 (steering) | 5 V | 1.47 A stall | e-Manual | **TODO** |
+| **Motor rail, worst case** | 5 V | **2.94 A → 14.7 W** | both servos stalled | converter current limit must exceed this |
+
+Once the battery data and measured currents are in, the runtime follows from the capacity
+$C$, voltage $V_\text{bat}$ and converter efficiency $\eta$:
+
+```math
+t_\text{run} = \frac{C\cdot V_\text{bat}\cdot\eta}{\sum_i V_i I_i}
+```
+
+How we will measure (M1): the motor currents come from the XL330 `Present Current` register,
+which reads in 1 mA steps without extra hardware. The Pi rail current comes from the
+converter display during a full Obstacle run.
+
+### 5.3 Sensor selection and trade-offs
 
 <table>
 <tr><th>Sensor</th><th>Interface</th><th>Configuration in our code</th><th>Used for</th></tr>
-<tr><td><b>Camera</b> (CSI, model <b>TODO</b>)</td><td>CSI → Pi 5</td>
+<tr><td><b>Camera</b> IMX219 8 MP, 175° wide-angle</td><td>CSI → Pi 5</td>
 <td>320 × 240 @ 30 fps, resized to 160 × 120; AWB off with gains (1.2, 1.5), ISO 100, shutter 15 ms, exposure locked</td>
-<td>CNN input (laps, pillars)</td></tr>
+<td>CNN input (laps, pillars), pillar heights</td></tr>
 <tr><td><b>VL53L4CX</b> ToF (F)</td><td>I2C1 @ 0x2A, XSHUT GP20</td>
-<td>40 ms timing budget, σ ≤ 45 mm, min. signal 0.01 MCPS</td><td>front stop distance</td></tr>
+<td>40 ms timing budget, σ ≤ 45 mm, min. signal 0.01 MCPS</td><td>front stop distance (up to 6 m range)</td></tr>
 <tr><td><b>VL53L4CD</b> ToF × 5 (R1 R2 B L2 L1)</td><td>I2C1 @ 0x2B–0x2F, XSHUT GP21/18/19/16/17</td>
 <td>40 ms budget, σ ≤ 45 mm, min. signal 0.02 MCPS; valid range status 4/7/9</td><td>wall distance and angle, parking detection, rear stop</td></tr>
 <tr><td><b>BNO085</b> IMU</td><td>UART0 RVC, 115200 baud, GP1</td>
@@ -292,83 +406,110 @@ model.
 <td>joystick + 8 × 8 LED matrix</td><td>CW/CCW confirmation and start-up status</td></tr>
 </table>
 
-**Why ToF and not LiDAR.** Six single-zone ToF sensors cost a fraction of a 2D LiDAR, weigh
-almost nothing and return calibrated distances with no point-cloud processing. Their weakness
-is the narrow field of view (18°) and a refresh rate of about 3.7 Hz each, because they range
-one after another. We designed the controllers to cope with this: the readings are low-pass
-filtered, a short dropout holds the last valid correction, and the gyro, not the ToF, closes
-the fast inner loop.
+**We chose X instead of Y because…**
 
-**Heading signal chain.** The BNO085 computes its orientation on-chip and, in UART-RVC mode,
-streams it as fixed-format frames. The Pico unwraps the yaw ($\psi_{k}=\psi_{k-1}+((y_k-y_{k-1}+180)\bmod 360-180)$),
-so the angle keeps counting past ±180°. On the Pi, the sign is flipped to make clockwise
-positive, and a small asymmetric scale and the wall-calibrated offset are applied:
+| Need | Chosen | Rejected | Reason |
+|---|---|---|---|
+| wall distances | 6 × single-zone ToF | 2D LiDAR | calibrated distance with no point-cloud processing on the Pi; a fraction of the cost and mass. Price: 18° FoV and ~3.7 Hz per sensor (handled in §5.5 and §6.4) |
+| wall distances | ToF | ultrasonic | the 100 mm high wall is a narrow target; ultrasonic cones (~30°) also see the floor and pillars |
+| front sensor | VL53L4CX | VL53L4CD | up to 6 m range (CD: 1.3 m) for long straights; same driver family and footprint |
+| heading | BNO085 (on-chip fusion, RVC) | Sense HAT gyro + ZUPT (2025) | the 2025 integration ran in a 300 Hz Pi thread and still drifted < 2°/min; the BNO085 fuses on-chip and sends finished yaw frames |
+| camera | 175° wide-angle | standard 62° lens | sees the inner and outer walls and the next pillar at the same time; the fisheye distortion is learned by the CNN and calibrated out of the pillar features (§6.8) |
+| sensor timing | Pico 2 co-processor | GPIO/I2C on the Pi | Python threads on the Pi are not real-time; the Pico guarantees the round-robin timing |
 
-```math
-\tilde\psi = -\psi_\text{Pico},\qquad
-\psi = k(\tilde\psi)\,\tilde\psi + \psi_\text{off},\qquad
-k = \begin{cases}1.00 & \tilde\psi \ge 0\ \text{(CW)}\\ 1.01 & \tilde\psi < 0\ \text{(CCW)}\end{cases}
-```
+### 5.4 Sensor placement from the field geometry
 
-### 5.3 Pico 2 sensor hub
+<p align="center"><img src="docs/assets/figures/parking_geometry.png" width="900" alt="Parking geometry"></p>
+
+- **Two sensors per side, 14.8 cm apart.** With one side sensor, a reading change could mean
+  "closer to the wall" or "turned towards the wall". With two, the difference gives the angle
+  ($1$ cm difference $= 3.9°$), see §6.5. The parking element is only 2 cm thick and 20 cm long.
+  14.8 cm is short enough that the leading sensor reaches the element while the trailing one
+  still measures the plain wall.
+- **Stop margin from the geometry.** At the wall target $d^\ast$ = 32 cm the leading sensor
+  reads 32 − 20 = 12 cm when it passes the element. The difference of 20 cm is 5 cm above the
+  15 cm trigger, so ±5 cm of wall-distance error cannot hide the element. Along a plain wall the
+  difference stays near 0, so a false trigger would need a 15 cm error.
+- **Front and rear on the centre line.** The parking approach reverses until B < 45 cm and
+  B < 15 cm, and the final manoeuvre until B < 6 cm. Centred sensors read nearly the same whether
+  the car is slightly turned left or right.
+- **Height.** All ToFs sit on the lowest beam row, below the 100 mm wall top, so the 18° cone
+  stays on the wall and does not look over it. Exact mount heights: **TODO** (H7).
+- **Camera on a mast above the front axle**, tilted down, so the wide-angle lens sees both walls
+  and pillars 2–3 sections ahead while the car body stays out of the image.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/photos/tof_side_pair.jpg" width="440" alt="Side ToF pair"></td>
+    <td align="center"><img src="docs/assets/photos/tof_front_back.jpg" width="440" alt="Front and rear ToF"></td>
+  </tr>
+</table>
+
+### 5.5 Pico 2 sensor hub
 
 <p align="center"><img src="docs/assets/figures/pico_tof_timing.png" width="820" alt="ToF timing"></p>
 
-- **Core 0** owns USB. It reads commands, decodes the IMU, reads the colour sensor and prints
-  one labelled frame every 50 ms.
-- **Core 1** owns I2C1 and the six XSHUT lines. At start-up it wakes the sensors one at a
-  time at the default address `0x29` and moves each to its own address (`0x2A`–`0x2F`). After
-  that it ranges them **strictly round-robin**. Only one sensor emits at a time, which rules
-  out optical cross-talk between neighbours.
-- The cores share data only through a short lock-protected mailbox. No I/O happens while the
-  lock is held.
-
-Refresh rate per ToF, from the scheduler constants (timing budget $T_b$ = 40 ms, read ≈ 1 ms,
-switch guard 4 ms):
+- **Core 0** owns USB. It reads commands, decodes the IMU, reads the colour sensor and prints one
+  labelled frame every 50 ms.
+- **Core 1** owns I2C1 and the six XSHUT lines. At start-up it wakes the sensors one at a time at
+  the default address `0x29` and moves each to its own address (`0x2A`–`0x2F`). After that it
+  ranges them **strictly round-robin**. Only one sensor emits at a time, which rules out optical
+  cross-talk between neighbours.
+- The cores share data only through a short lock-protected mailbox. No I/O happens while the lock
+  is held.
 
 ```math
 f_\text{ToF} \approx \frac{1000\ \text{ms}}{6\,(T_b + T_\text{read} + T_\text{guard})} = \frac{1000}{6\cdot 45} \approx 3.7\ \text{Hz}
 ```
 
-The budgets can be changed at run time (`R1:20`, `B:0` …). The `stats` command measures the
-real rates on the car.
+The budgets can be changed at run time (`R1:20`, `B:0` …). The `stats` command measures the real
+rates on the car (**TODO** M2). Frame format and commands:
+[`docs/software.md` § Serial protocol](docs/software.md#2-serial-protocol).
 
-Frame format and commands: [`docs/software.md` § Serial protocol](docs/software.md#2-serial-protocol).
-
-### 5.4 Wiring
+### 5.6 Wiring
 
 <p align="center"><img src="docs/assets/figures/pico_wiring_pinout.png" width="900" alt="Pico 2 wiring"></p>
 
 | Link | From → to | Physical layer |
 |---|---|---|
-| Sensor stream | Pico 2 → Pi 5 (`/dev/ttyACM0`) | USB CDC |
+| Sensor stream | Pico 2 → Pi 5 (`/dev/ttyACM0`) | USB CDC, labelled frames, 20 Hz |
 | Motor bus | Pi 5 → U2D2 (`/dev/ttyUSB0`) → XL330 ID 1, ID 2 | USB → TTL, Protocol 2.0, 57,600 bps |
 | Camera | camera → Pi 5 | CSI ribbon |
 | User interface | Sense HAT → Pi 5 | 40-pin header |
-| Power distribution | battery → Pi 5 / motors / Pico | **TODO** |
+| Power | battery → 2 × buck → Pi 5 rail / motor rail | see §5.2 |
 
 All diagrams are also available as SVG in [`schemes/`](schemes).
 
-### 5.5 Power budget
+### 5.7 Calibration methods
 
-> [!IMPORTANT]
-> The power system (battery, regulators, switch, fuse) has not been measured yet. The
-> table below will be filled with **measured** currents. We will not publish datasheet
-> guesses.
+| What | How | Value in code | Re-done when |
+|---|---|---|---|
+| Steering centre | goal position with straight wheels, checked with `steer_45_test.py` (±45° swing around it) | `DXL_STEER_CENTER_POS = 2016` | the linkage is rebuilt |
+| Steering gain | AI steering × 0.85, primitives × 1.1, tuned on the car | `AI_RUN_ANGLE_OFFSET`, `ANGLE_OFFSET` | after a new model |
+| Camera | exposure, ISO, shutter and white-balance gains **locked**, identical for recording and racing | ISO 100, 15 ms, AWB (1.2, 1.5) | never during a season, because the dataset depends on it |
+| Heading zero | `reset` to the Pico at the start line; `# OK reset` must be acknowledged within 1 s | `PICO_RESET_ACK_TIMEOUT_SEC = 1.0` | every run |
+| Heading scale | asymmetric scale for CW / CCW, tuned on the car | 1.00 / 1.01 | after an IMU remount |
+| Heading offset | wall-angle re-calibration (§6.5): median of ≥ 8 frames, rejected if σ > 6° | `calibrate_gyro_from_side_wall` | at run time |
+| ToF noise | timing budget 40 ms, σ ≤ 45 mm, minimum signal rate, valid range status only | `vl53l4cd_patch.py` | new sensor type |
+| Pillar colours | median HSV of the strong colour pixels in 53 red / 86 green standard-pillar photos | red (178, 228, 152), green (75, 196, 83) | new venue lighting |
+| Pillar heights | RBF-SVM on 365 labelled pillars (§6.8) | `pillar_models.json` | new camera mount or tilt |
+| Parking board | blue/red ratio of 46 red pillars vs. 133 board observations | `parking_board` in the model | new board material |
 
-| Consumer | Supply | Typical current | Peak current | Source |
-|---|---|---|---|---|
-| Raspberry Pi 5 + camera + Sense HAT | 5 V | TODO | TODO | measure |
-| Pico 2 + 6 ToF + BNO085 + TCS34725 | 5 V USB → 3.3 V | TODO | TODO | measure |
-| XL330 ID 1 (drive) | TODO | TODO | TODO | measure |
-| XL330 ID 2 (steering) | TODO | TODO | TODO | measure |
+### 5.8 Noise, interference and failure handling
 
-Once the table is complete, the runtime follows from the battery capacity $C$, voltage
-$V_\text{bat}$ and regulator efficiency $\eta$:
-
-```math
-t_\text{run} = \frac{C\cdot V_\text{bat}\cdot\eta}{\sum_i V_i I_i}
-```
+| Failure point | Effect if unhandled | Mitigation in our design |
+|---|---|---|
+| ToF optical cross-talk | wrong distances from a neighbour's pulse | strict round-robin: only one emitter on at a time |
+| ToF dropout / out of range (`-1`, `-2`) | controller sees 0 or 999 cm | parser maps both to `-1`; controllers hold the last correction up to 0.5 s; EMA α = 0.5 |
+| ToF spike (pillar, parking element) | full-lock steering | ToF only shifts the heading target, clamped to ±22° (§6.4) |
+| IMU frame missing (`degree=nan`) | stale or wrong heading | angle held, `angle_valid=False`; frames before the reset ACK are discarded |
+| Heading drift over 3 laps | parking turns off by degrees | wall-angle re-calibration with median and spread check; old offset kept if it fails |
+| Motor fault (overload, voltage) | car stops in the run | start-up check reads the Hardware Error register, reboots and reconfigures the servo |
+| Motor-rail brown-out | Pi reboot | separate buck converters for the Pi and the motors (§5.2) |
+| Serial packet interleaving | corrupted commands | one I/O thread owns both serial ports |
+| Lighting change | CNN and colour thresholds shift | locked exposure and white balance; palette from photos at our venue (re-calibrate on site) |
+| Magenta board looks red | board repainted as a "green pillar" | board protection mask (§6.8), 0 / 126 wrong frames in replay |
+| Script crash / Ctrl + C | motors keep running | `finally: car.shutdown()` stops both motors |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -379,17 +520,17 @@ t_\text{run} = \frac{C\cdot V_\text{bat}\cdot\eta}{\sum_i V_i I_i}
 | Phase | Controller | Why |
 |---|---|---|
 | Direction detection | ToF L1 vs. R1 + operator confirmation | the inner wall is closer on the turning side |
-| Unparking | gyro-held S-manoeuvre | the same in every run, so it does not need learning |
-| Three laps | **CNN (behaviour cloning)** | random walls and pillar layouts are hard to hand-code |
-| Lap counting | continuous heading $\lvert\psi\rvert \ge 1080^\circ$ | does not depend on detecting floor lines |
-| Drift removal | heading re-calibration against straight walls | errors accumulate over three laps |
-| Wall run + parking | cascade ToF/gyro control + scripted manoeuvre | needs centimetre precision |
+| Unparking | gyro-held S-manoeuvre | the same in every run, so it does not need learning; starting in the lot is worth +7 points |
+| Three laps | **CNN (behaviour cloning)** on (optionally colour-processed) frames | random walls and pillar layouts are hard to hand-code |
+| Surprise pillar | **height-aware colour processing** before the CNN | turns the special pillar into a standard one (§6.8) |
+| Lap counting | continuous heading, stop at ±(1080° − 25°) | does not depend on detecting floor lines |
+| Drift removal | heading re-calibration against straight walls | errors accumulate over three laps (available, see §6.5) |
+| Wall run + parking | cascade ToF/gyro control + scripted manoeuvre | needs centimetre precision; parallel parking is worth 15 points |
 
-**Direction detection.** At the start the car averages the last five L1 and R1 readings. If
-the right wall is closer, the course runs counter-clockwise; otherwise clockwise. The
-suggestion appears on the Sense HAT LED matrix (pixel (0, 7) for CCW, pixel (7, 7) for CW). Holding
-the joystick toggles the choice every second, and releasing it confirms and starts the run.
-The detection is automatic, but a human can override it before the run starts.
+**Direction detection.** At the start the car averages the last five L1 and R1 readings. If the
+right wall is closer, the course runs counter-clockwise; otherwise clockwise. The suggestion
+appears on the Sense HAT LED matrix (pixel (0, 7) for CCW, pixel (7, 7) for CW). Holding the
+joystick toggles the choice every second, and releasing it confirms and starts the run.
 
 ### 6.2 Open Challenge
 
@@ -399,58 +540,58 @@ stateDiagram-v2
     [*] --> Detect: power on
     Detect: detect_run_clockwise<br>L1 vs R1 → CW / CCW
     Detect --> AILaps: joystick released
-    AILaps: ai_run<br>CNN drives, ≤ 0.70 throttle
+    AILaps: ai_run<br>CNN drives, ≤ 0.50 throttle
     AILaps --> Finish: abs(ψ) ≥ 1060°
-    Finish: gyro_run<br>hold ψ = ±1080°, 2.5 s / 2000°
+    Finish: gyro_run<br>hold ψ = ±1080°, speed 0.4,<br>2.5 s or 2000 wheel-deg
     Finish --> [*]: stop in start section
 ```
 
 The CNN drives until the heading has turned 1060°, just before the end of lap 3. A short
-gyro-held straight at exactly ±1080° then brings the car to rest in the start section. The
-stop does not depend on detecting a floor line.
+gyro-held straight at exactly ±1080° then brings the car to rest in the start section. The stop
+does not depend on detecting a floor line. Models: `TransferFcwmypilot.h5` (CW) and
+`PR_fccw.h5` (CCW, the newer model introduced on 2026-11-29, after the Nov 1 `data_pr_*` recordings).
 
 ### 6.3 Obstacle Challenge
+
+Current entry point: [`AFI_CUP_ORun_V02.py`](src/pi5/competition/AFI_CUP_ORun_V02.py). Every
+heading after the laps is written relative to `PARK_ANGLE = 1080`, so the whole parking sequence
+can be shifted by editing one constant.
 
 ```mermaid
 stateDiagram-v2
     direction TB
     [*] --> Detect
-    Detect: detect CW / CCW, load model
+    Detect: detect CW / CCW, load colour-trained model
     Detect --> Unpark
-    Unpark: gyro_turn −40° → gyro_run → gyro_turn −20°<br>→ reverse at +5° (CCW values)
+    Unpark: gyro_turn −45° → gyro_run → gyro_turn −30°<br>→ reverse at +4°, then at −20° (CCW values)
     Unpark --> AILaps
-    AILaps: ai_run, ≤ 0.35 throttle<br>until ψ = −1080°
+    AILaps: ai_run(color_swap=True), ≤ 0.35 throttle<br>until ψ = −(PARK_ANGLE − 25°)
     AILaps --> Approach
-    Approach: reverse until B under 45 cm<br>reverse-turn to −1170°
-    Approach --> Cal1
-    Cal1: calibrate_gyro_from_side_wall(−1170°)
-    Cal1 --> Square: reverse until B under 15 cm, forward,<br>turn to −1095°
-    Square --> Cal2
-    Cal2: calibrate_gyro_from_side_wall(−1080°)
-    Cal2 --> WallRun
-    WallRun: gyro_single_tof_wall_run<br>right wall 32 cm
-    WallRun --> Park: parking wall detected
-    Park: gyro_run_tof (R2 under 15 cm) → reverse-turn −78°<br>→ motor_run wiggle (back / front / back)
+    Approach: reverse until B under 45 cm → forward<br>→ reverse-turn to −(PARK_ANGLE + 90°)
+    Approach --> Square
+    Square: reverse until B under 15 cm → forward<br>→ turn to −(PARK_ANGLE + 25°)
+    Square --> WallRun
+    WallRun: gyro_single_tof_wall_run<br>right wall, d* = 32 cm
+    WallRun --> Park: parking element detected
+    Park: forward until R2 under 15 cm → reverse-turn 78°<br>→ reverse until B under 6 cm → motor_run wiggle
     Park --> [*]
 ```
 
-The CW program is an exact mirror of the CCW one. Right becomes left, R2 becomes L2, and
-every steering command and heading target changes sign. Forward/backward meaning and the
-front/back stop sensors stay the same. Mirroring the code, rather than tuning each direction
-on its own, means one tuning pass covers both directions.
+The CW program mirrors the CCW one: right becomes left, R2 becomes L2, and every steering
+command and heading target changes sign. Mirroring the code, rather than tuning each direction
+on its own, means one tuning pass covers both directions. Only the unparking was re-tuned
+separately for CW in V02.
 
 ### 6.4 Wall following: cascade control
 
 <p align="center"><img src="docs/assets/figures/control_cascade.png" width="900" alt="Cascade controller"></p>
 
-The ToF sensors never steer the car directly; they only **move the heading target**. The
-gyro loop, which updates far faster than the ToFs, does the steering. A noisy or missing ToF
-reading can therefore only bend the target heading by a bounded amount. It cannot make the
-car swerve.
+The ToF sensors never steer the car directly; they only **move the heading target**. The gyro
+loop, which updates far faster than the ToFs, does the steering. A noisy or missing ToF reading
+can therefore only bend the target heading by a bounded amount. It cannot make the car swerve.
 
-**Outer loop: wall distance → heading offset.** The ToF behind the car in its direction of
-travel holds the wall distance $d$ (R2 when driving forward along the right wall, R1 when
-reversing). Its reading is smoothed and compared with the target $d^{\ast}$:
+**Outer loop: wall distance → heading offset.** The trailing side ToF holds the wall distance
+$d$ (R2 when driving forward along the right wall, R1 when reversing):
 
 ```math
 \hat d_k = 0.5\,d_k + 0.5\,\hat d_{k-1},\qquad e_d = d^{\ast} - \hat d_k
@@ -474,20 +615,26 @@ g(|e|) = \begin{cases}
 u = \mathrm{clip}\!\big(0.03\,(\psi_\text{ref} + \Delta\psi - \psi),\ \pm 1\big)\cdot \mathrm{sgn}(v)
 ```
 
-The factor $\mathrm{sgn}(v)$ flips the steering when reversing, so the same law works
-in both directions.
+The factor $\mathrm{sgn}(v)$ flips the steering when reversing, so the same law works in both
+directions.
 
 <table>
 <tr>
 <td width="55%"><img src="docs/assets/figures/wall_gain_schedule.png" alt="Gain schedule"></td>
 <td>
 
-**Why gain scheduling?** A single gain cannot handle both situations. With a high gain the
-car oscillates around the target distance. With a low gain it takes too long to recover from
-a big offset, for example after the 90° turn into the parking section. The scheduled gain
-reacts strongly to large errors and gently near the target.
-Forward and reverse use separately tuned gain sets (lower in reverse). All values were tuned
-on the car and are fixed inside the function.
+**Why gain scheduling?** A single gain cannot handle both situations. With a high gain the car
+oscillates around the target distance. With a low gain it takes too long to recover from a big
+offset, for example after the 90° turn into the parking section. The scheduled gain reacts
+strongly to large errors and gently near the target. Reverse uses lower gains: when reversing,
+the steered front wheels are at the trailing end, so the heading responds more sharply to the
+same steering command (rear-steer behaviour). All values were tuned on the car.
+
+**Why PI for `gyro_run` in the Obstacle build?** On 2026-11-29 the straight `gyro_run`
+segments of the parking approach were re-tuned from P-only ($k_p$ = 0.01) to
+$k_p$ = 0.05, $k_i$ = 0.01. An integral term removes the steady-state heading error that a
+P-only law leaves behind on a straight segment. The measured before/after error was not
+logged (**TODO**, M5). The Open build keeps the P-only law.
 
 </td>
 </tr>
@@ -495,9 +642,9 @@ on the car and are fixed inside the function.
 
 ### 6.5 Heading re-calibration against a wall
 
-After three laps the integrated heading has drifted. Before parking, the car stops parallel
-to a straight wall whose true heading it knows (e.g. $-1080^\circ$) and measures its own angle
-to that wall with a side ToF pair:
+After three laps the integrated heading has drifted. The car can stop parallel to a straight wall
+whose true heading it knows (e.g. $-1080^\circ$) and measure its own angle to that wall with a
+side ToF pair:
 
 <table>
 <tr>
@@ -509,8 +656,8 @@ to that wall with a side ToF pair:
 \theta_L = \mathrm{atan2}(L_1 - L_2,\ d),\qquad d = 14.8\ \text{cm}
 ```
 
-Both rays are perpendicular to the body, so $R_2 - R_1 = d\tan\theta$ holds exactly at any
-distance from the wall. For every new frame $i$ a candidate offset is computed:
+Both rays are perpendicular to the body, so $R_2 - R_1 = d\tan\theta$ holds at any distance from
+the wall. For every new frame $i$ a candidate offset is computed:
 
 ```math
 \psi_{\text{off},i} = \psi_\text{off} + \big(\psi_\text{wall} + \theta_i - \psi_i\big)
@@ -520,46 +667,47 @@ distance from the wall. For every new frame $i$ a candidate offset is computed:
 </tr>
 </table>
 
-**Robust acceptance.** Per side, at least 8 valid frames (2 to 80 cm) out of 20, collected
-within 2 s, are required. The new offset is the **median** of the candidates, and the side
-is rejected if their standard deviation exceeds 6°. If both sides pass, the one with more
-samples wins (then the one with lower spread). If neither side passes, the old offset is
-kept. A bad measurement can therefore never make the heading worse.
+**Robust acceptance.** Per side, at least 8 valid frames (2 to 80 cm) out of 20, collected within
+2 s, are required. The new offset is the **median** of the candidates, and the side is rejected if
+their spread exceeds 6°. If both sides pass, the one with more samples wins. If neither passes,
+the old offset is kept, so a bad measurement can never make the heading worse.
+
+**Current use.** In `AFI_CUP_ORun_V02.py` the two calls are present but commented out. The
+parking approach now squares the car against the rear wall instead (reverse until B < 15 cm).
+The reason for disabling them is to be confirmed by the team (S4 in
+[`open-items.md`](docs/open-items.md)). The function stays in the library and is re-enabled by
+removing one `#`.
 
 ### 6.6 Parallel parking
 
-The wall run ends when the **leading** side ToF sees the parking-lot wall. That wall stands
-inside the corridor, so the leading sensor suddenly reads much less than the trailing one:
+The wall run ends when the **leading** side ToF sees the parking-lot element. That element stands
+inside the corridor, so the leading sensor suddenly reads much less than the trailing one
+(geometry in §5.4):
 
 ```math
 \text{stop if}\quad \text{gate open}\ \wedge\ \big(d_\text{trailing} - d_\text{leading}\big) \ge 15\ \text{cm}
 ```
 
 The **gate** opens only after the trailing sensor has read within $d^{\ast} \pm 5$ cm for **3
-consecutive frames**, which proves the car is actually running along the wall. The frame
-that triggers the stop is never fed into the distance controller, so the parking wall
-cannot cause a steering spike.
+consecutive frames**, which proves the car is actually running along the wall. The frame that
+triggers the stop is never fed into the distance controller, so the parking element cannot cause
+a steering spike.
 
 <details>
-<summary><b>How the gate evolved (V03 → V05)</b></summary>
+<summary><b>How the gate evolved (three iterations)</b></summary>
 
 | Version | Gate condition | Problem found on the car |
 |---|---|---|
 | dual-ToF geometric | distance from $\tfrac{R_1+R_2}{2}\cos\theta$ within window | at large body angles the cos-correction compressed real 40–60 cm readings into the target window → false triggers |
-| V04 (`gyro_wall_distance_run`) | reference ToF within ±5 cm **and** heading within ±5° | heading condition dropped in V05 (reason not recorded in the code, **TODO** confirm) |
-| **V05 (current)** | reference ToF within ±5 cm for 3 consecutive frames | in use for competition |
-
-The dual-ToF failure mode is documented in the docstring of `gyro_wall_distance_run`. Both
-earlier functions are still in the library for comparison.
+| V04 (`gyro_wall_distance_run`) | reference ToF within ±5 cm **and** heading within ±5° | heading condition dropped in V05 (reason **TODO**, S4) |
+| **V05 (current)** | reference ToF within ±5 cm for 3 consecutive frames | in use |
 
 </details>
 
-After detection, the manoeuvre is a fixed, mirrored sequence. It drives forward until the
-right-rear ToF (R2, CCW case) reads under 15 cm, i.e. it is level with the parking-lot wall. Then it makes a reverse turn of 78°, reverses until the
-back ToF reads 6 cm, then makes three open-loop moves (reverse with full steering, forward
-with opposite steering, reverse again) limited by the front/back ToF and by wheel distance.
-
-<p align="center"><img src="docs/assets/photos/parking.jpg" width="460" alt="Parking"></p>
+After detection the manoeuvre is a fixed, mirrored sequence: drive forward until R2 (CCW) reads
+under 15 cm, so the car is level with the element; reverse-turn 78°; reverse until the back ToF
+reads 6 cm; then three short open-loop moves (reverse with full steering, forward with opposite
+steering, reverse again), each limited by the front/back ToF and by wheel distance.
 
 ### 6.7 AI pilot
 
@@ -569,20 +717,98 @@ with opposite steering, reverse again) limited by the front/back ToF and by whee
 <td>
 
 - **Model:** DonkeyCar `KerasLinear`, a CNN regressing *(steering, throttle)* from one RGB frame
-- **Input:** 160 × 120 × 3 (camera frame resized), identical camera settings in training and racing
-- **Loop:** `ai_run` at 15 Hz; the measured loop rate and the worst-case inference time are logged every 5 s
-- **Post-processing:** steering × 0.85 (`AI_RUN_ANGLE_OFFSET`); throttle × `max_speed` (0.35 / 0.70) as an execution limiter that leaves the model output untouched
+- **Input:** 160 × 120 × 3, identical camera settings in training and racing
+- **Loop:** `ai_run` at 15 Hz; measured loop rate and worst-case inference time logged every 5 s
+- **Post-processing:** steering × 0.85; throttle × `max_speed` (0.35 Obstacle / 0.50 Open), an execution limiter that leaves the model output untouched
 - **Models:** one per direction and challenge, see [§7](#7-training-pipeline)
 
 </td>
 </tr>
 </table>
 
-Why separate CW and CCW models? A single model would have to learn that the same image
-calls for opposite behaviour depending on the course direction. Two specialised models avoid
-that conflict, and the start-line direction detection selects the right one. The recorded
-data shows the expected asymmetry: CW runs mostly steer right, CCW runs mostly steer left
-(§7).
+**Why separate CW and CCW models?** A single model would have to learn that the same image calls
+for opposite behaviour depending on the course direction. Two specialised models avoid that
+conflict, and the start-line direction detection selects the right one. The recorded data shows
+the expected asymmetry: CW runs mostly steer right, CCW runs mostly steer left (§7).
+
+<p align="center"><img src="docs/assets/figures/camera_views.jpg" width="880" alt="Camera views"></p>
+
+### 6.8 Surprise Rule: height-aware pillar colour processing
+
+**The task (rule version 2026-11-09).** After normal randomisation the judges replace one pillar
+(never the first one in the driving direction) with a pillar of the **opposite colour**, 50 mm
+or 150 mm tall instead of 100 mm. The car must pass it on the side of its **original** colour.
+Each correct pass is worth +5 points (max +15); taking part is optional and declared before the
+attempt.
+
+**The problem.** Our CNN has learned "red → pass right, green → pass left" from 100 mm pillars.
+It would pass the special pillar on the wrong side.
+
+**Options we compared.**
+
+| Option | Verdict |
+|---|---|
+| Re-record the whole dataset with special pillars and teach the CNN the height rule | rejected: the special pillar appears once per round, so the CNN would rarely see it; months of data at risk |
+| Detect the special pillar and switch to a hand-coded avoidance manoeuvre | rejected: the manoeuvre would have to merge with the CNN's line at an unknown place in the section |
+| **Repaint the special pillar in its original colour before the CNN sees the image** | **chosen**: the CNN keeps doing what it is good at; the new code is a pure image function that can be tested offline on photos |
+
+```mermaid
+flowchart LR
+    A[camera RGB<br>320×240] --> B[mask magenta<br>parking board]
+    B --> C[detect red and green<br>HSV seeds + bounded growth]
+    C --> D[features per pillar<br>log area · aspect ratio<br>· bottom row for green]
+    D --> E{RBF-SVM<br>low / standard / tall}
+    E -- standard --> F[keep pixels]
+    E -- margin below 0.15 --> F
+    E -- low or tall --> G[repaint in the opposite<br>standard colour,<br>keep own shading]
+    F --> H[resize 160×120]
+    G --> H
+    H --> I[KerasLinear CNN<br>steering, throttle]
+```
+
+<p align="center"><img src="docs/assets/figures/pillar_swap_examples.jpg" width="900" alt="Surprise Rule colour processing examples"></p>
+
+**Why a learned classifier instead of one aspect-ratio threshold.** A 150 mm pillar far away and
+a 100 mm pillar close by can have the same width-to-height ratio in the fisheye image, and a
+pillar seen diagonally appears up to √2 wider. The plot shows that the classes separate only in
+the **combination** of apparent size and shape. An RBF-SVM learns curved boundaries in that
+plane, and its margin gives us an "I am not sure" zone where we leave the image unchanged.
+
+<p align="center"><img src="docs/assets/figures/pillar_classifier.png" width="900" alt="Pillar height classifier"></p>
+
+**Development iterations.**
+
+| Date | Step | Result / reason for the next step |
+|---|---|---|
+| Nov 12 | idea: height from the pillar's bottom row vs. top row | aspect ratio alone is ambiguous (diagonal views ×1.41) |
+| Nov 15 | 640 × 480 red-only prototype; then 238 photos at 320 × 240, both colours | three-class grouped CV: aspect only 85.0 % / 81.7 % → area + rotated aspect **100 % / 97.4 %** (red / green) |
+| Nov 15 | per-frame decisions + 5-frame edge protection | clipped pillars at the image edge flipped decisions; protection holds a confirmed swap |
+| Nov 22 | `ai_run(color_swap=True)`; 246 new captures, 23,677 frames recorded through the processor | training and racing images get the same transformation |
+| Nov 27 | fused calibration on 365 targets; green adds the bottom-row feature with ±8 px jitter (camera pitch) | replay of 153 new targets: 132 → **137** correct actions; held-out last 28 %: 38 / 44 |
+| Nov 29 | magenta parking-board protection | board wrongly repainted in **96 / 126 → 0 / 126** parking frames, **0** pillar decisions changed |
+
+<p align="center"><img src="docs/assets/figures/parking_board_eval.png" width="880" alt="Parking board evaluation"></p>
+
+**Known limitations (honest status).** All numbers above are offline replays of real camera
+frames, not live runs. Green special pillars are the weak case: 55 / 64 swapped in replay, and 6
+of 44 held-out frames were missed swaps, all green. In 59 of 129 replay frames something *off*
+the board was still recoloured (mostly the orange floor lines, 42 frames). That does not change
+the pillar decisions but adds noise to the CNN input. The next step is a live test on the mat,
+then deciding before each round whether to take part, as the rules allow.
+
+### 6.9 Edge cases
+
+| Situation | Handling |
+|---|---|
+| Wrong CW/CCW guess at the start | operator sees the suggestion on the LED matrix and toggles it before release |
+| Pillar clipped at the image edge | edge protection keeps a confirmed swap for a pillar that leaves sideways |
+| Pillar first seen already clipped | no history → not forced; per-frame decision only |
+| Red pillar next to the magenta board | board masked first; mixed scenes: 25 / 29 correct actions before and after the fix |
+| Both colours in one frame | red and green detected from the original image separately, so a repainted pillar is never re-detected |
+| Heading wraps past ±180° | Pico unwraps the yaw; the lap logic uses the continuous angle (±1080° = 3 laps) |
+| ToF dropout in the wall run | last correction held ≤ 0.5 s, then the target heading only |
+| Parking element seen too early (car not yet along the wall) | gate requires 3 frames within 32 ± 5 cm first |
+| No `# OK reset` from the Pico | warning printed after 1 s; frames before the ACK are discarded |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -590,25 +816,25 @@ data shows the expected asymmetry: CW runs mostly steer right, CCW runs mostly s
 
 ```mermaid
 flowchart LR
-    A[PS4 controller<br>human driver] --> B[Recording_N02.py<br>--recording]
+    A[PS4 controller<br>human driver] --> B[Recording_N02.py /<br>recording_n03_color_swap.py]
     B --> C[(DonkeyCar tub<br>160×120 JPEG +<br>angle, throttle)]
     C --> D[clean tub<br>delete bad segments]
     D --> E[donkey train<br>KerasLinear]
     E --> F[.h5 model]
-    F --> G[Recording_N02.py --driving<br>bench test]
-    G --> H[AFI_CUP_*Run.py<br>competition]
+    F --> G[Recording --driving<br>bench test]
+    G --> H[AFI_CUP_*Run*.py<br>competition]
     F -. transfer learning .-> E
 ```
 
-1. **Record.** `Recording_N02.py --recording` drives the car with a PS4 controller through
-   the same DYNAMIXEL path as the competition code and writes every frame with the operator's
-   steering and throttle into a DonkeyCar tub. `--color <name>` shows a live colour-area
-   overlay for checking the lighting. It is display only, so the dataset format does not change.
-2. **Clean.** Unwanted segments are marked as deleted in the tub (DonkeyCar
-   `deleted_indexes`). Deleted frames are excluded from training and from every statistic below.
-3. **Train** with DonkeyCar's trainer: one model per challenge and direction. The Open models
-   are fine-tuned from earlier weights (*transfer learning*).
-4. **Deploy.** Copy the `.h5` files to `~/Top WRO FE 2026/Models/` on the Pi.
+1. **Record.** The recorders drive the car with a PS4 controller through the same DYNAMIXEL path
+   as the competition code and write every frame with the operator's steering and throttle into a
+   DonkeyCar tub. `recording_n03_color_swap.py` passes each frame through the pillar colour
+   processor first, exactly as `ai_run(color_swap=True)` does when racing.
+2. **Clean.** Unwanted segments are marked as deleted (DonkeyCar `deleted_indexes`). Deleted frames
+   are excluded from training and from every statistic below.
+3. **Train** with DonkeyCar's trainer: one model per challenge and direction. The Open models are
+   fine-tuned from earlier weights (*transfer learning*).
+4. **Deploy.** Copy the `.h5` files to the Pi and set `MODEL_PATH_CW/CCW` in the library.
 
 <table>
 <tr>
@@ -619,75 +845,133 @@ flowchart LR
 
 <p align="center"><img src="docs/assets/figures/dataset_command_distribution.png" width="820" alt="Command distributions"></p>
 
-**What the data tells us.** About 90% of the frames are Obstacle Challenge data. That
-challenge has far more visual variety (pillar colours and positions), while the Open
-Challenge only needs about 17k frames. The steering distributions are mirror images between
-CW and CCW, which confirms that the two directions should get separate models. The throttle
-is almost always at full command, because the speed is limited at run time
-(`max_speed`), not by the driver.
+**What the data tells us.** About 88 % of the frames are Obstacle Challenge data, because that
+challenge has far more visual variety (pillar colours and positions). The steering distributions
+are mirror images between CW and CCW, which confirms that the two directions need separate models.
+The throttle is almost always at full command, because the speed is limited at run time
+(`max_speed`), not by the driver. The 23,677 frames of Nov 22 were recorded through the colour
+processor, so the CNN also learns from repainted pillars.
 
 **Competition models** (published as GitHub Release assets, not stored in git):
 
 | Challenge | CW | CCW |
 |---|---|---|
-| Open | `TransferFcwmypilot.h5` | `TransferFccwmypilot.h5` |
-| Obstacle | `ocw11mypilot.h5` | `occw10mypilot.h5` |
+| Open | `TransferFcwmypilot.h5` | `PR_fccw.h5` |
+| Obstacle | `ocw_color_all.h5` | `occw_color_all.h5` |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
 ## 8. Testing and Validation
 
-| Test | Tool | Result |
-|---|---|---|
-| Sensor hub stream, ToF rates | [`pico_hub_test.py`](src/pi5/tools/pico_hub_test.py) + `stats` | **TODO**: record measured Hz per sensor |
-| DYNAMIXEL health and recovery | [`dxl_recover_test.py`](src/pi5/tools/dxl_recover_test.py) | **TODO** |
-| Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | **TODO**: measured wheel angle at ±1 |
-| Drive motor | [`spin_motor2.py`](src/pi5/tools/spin_motor2.py) | **TODO**: rpm under load |
-| Camera exposure | [`camera_view.py`](src/pi5/tools/camera_view.py), [`line_color_detect.py`](src/pi5/tools/line_color_detect.py) | **TODO** |
-| Open Challenge runs | `AFI_CUP_FRun.py` | **TODO**: success rate over N runs, lap times |
-| Obstacle Challenge runs | `AFI_CUP_ORun.py` | **TODO**: success rate, parking success |
-| Heading drift after 3 laps | `calibrate_gyro_from_side_wall` log | **TODO**: offset correction per run |
+**Test workflow.** Every change goes through the same four stages. Each stage needs less
+hardware than the next, so a fault is caught as early and as cheaply as possible:
 
-The AI loop logs its measured frequency and inference times on the car (`[ai_run PERF]` lines).
-Those logs will be added here as plots.
+```mermaid
+flowchart LR
+    U[1 · offline unit tests<br>fake camera / motors<br>42 tests] --> R[2 · replay on real frames<br>calibration JSON reports]
+    R --> B[3 · bench tools<br>wheels lifted]
+    B --> T[4 · on-track runs<br>test log]
+    T -- failure --> J[journal entry<br>+ fix] --> U
+```
+
+| Stage | Tool | Result |
+|---|---|---|
+| Unit tests (no hardware) | `python -B -m unittest discover -s recording_color_swap/tests` | **42 / 42 pass** (2026-12-05, dev repo; 9 run standalone here) |
+| Pillar classifier, grouped 5-fold × 3 seeds | `train_new_models.py` (dev repo) | red **100.0 %**, green **97.4 %** three-class |
+| Pillar classifier, time split (first half → second half) | same | red **98.98 %**, green **97.86 %** |
+| Colour processing, held-out last 28 % of the Nov 22 captures | `fusion_calibration_20261127.json` | **38 / 44** correct actions; 15 / 15 standard pillars kept |
+| Parking-board protection replay | `parking_board_evaluation_20261129.json` | board repainted **0 / 126** frames (was 96); held-out 0 / 39 |
+| Processing time (workstation, not Pi) | 476 frames | mean 18.9 ms, p95 27.2 ms per 320 × 240 frame; Pi value **TODO** (M3) |
+| Sensor hub stream, ToF rates | [`pico_hub_test.py`](src/pi5/tools/pico_hub_test.py) + `stats` | **TODO** (M2) |
+| DYNAMIXEL health and recovery | [`dxl_recover_test.py`](src/pi5/tools/dxl_recover_test.py) | used before every session; results **TODO** |
+| Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | centre 2016; wheel angle at ±1 **TODO** (H4) |
+| Open / Obstacle runs | run scripts + test log | success rate over N runs, lap times, parking: **TODO** (M4) |
+
+The AI loop logs its measured frequency and inference times on the car (`[ai_run PERF]` lines);
+the CLI prints every `[gyro_wall_cal]` result. These logs are the inputs for M3 and M5.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
-## 9. Engineering Journal
+## 9. Systems Engineering: constraints, trade-offs and risks
+
+**How the subsystems depend on each other.**
+
+| If this changes… | …these must be re-checked | Example from this season |
+|---|---|---|
+| camera mount, tilt or lens | CNN dataset, colour palette, pillar height model | the pillar model is calibrated for this mount; a new tilt means new photos |
+| gear ratio / wheel size | speed limits, `run_distance` values, wall-run gains | 1 : 3 chosen for the 35 % AI throttle (§4.2) |
+| Pico firmware frame format | Pi parser, gyro sign, every heading target | Nov 1: labelled frames + sign fix; CW heading had never reached the stop angle |
+| ToF positions | wall-angle formula (d = 14.8 cm), parking trigger margin | §5.4 |
+| power wiring | brown-out behaviour of the Pi | motors on their own converter |
+| processing time per frame | AI loop rate (15 Hz target) | colour processing must stay well under 66 ms per frame |
+
+**Main constraints and the decisions they forced.**
+
+| Constraint | Decision | Trade-off we accepted |
+|---|---|---|
+| Pi 5 CPU shared by camera, CNN and processing | CNN input 160 × 120; colour stage on 320 × 240 with NumPy/OpenCV only, no scikit-learn on the Pi (SVM exported as plain numbers) | lower image detail; SVM re-export after each calibration |
+| Python is not real-time | sensor timing on the Pico; one I/O thread | 20 Hz sensor frames, ~3.7 Hz per ToF |
+| XL330 torque | 1 : 3 gear-up | 3× less force (still 2× margin, §4.2) |
+| 3-minute round | AI throttle 0.35 / 0.50 instead of slower, safer values | needs gyro/ToF primitives for precision parts |
+| Surprise Rule announced Nov 9 | image pre-processing instead of retraining for the height rule | depends on pillar detection quality (§6.8 limitations) |
+| ToF count vs. bus timing | 6 sensors round-robin | lower per-sensor rate; paired sides instead of more sensors |
+
+**Risk register.**
+
+| Risk | Likelihood | Impact | Mitigation | Status |
+|---|---|---|---|---|
+| Venue lighting differs from our lab | high | CNN and colour thresholds degrade | locked exposure; the capture and calibration scripts can re-measure the palette on site; option not to take part in the Surprise task | planned |
+| Special green pillar missed | medium | −5 points and the round ends | margin-based "keep" zone; tall/low treated as one action; more green captures | open |
+| Heading drift breaks parking | medium | parking points lost | wall re-calibration available; squaring against the rear wall in V02 | mitigated |
+| Motor overload / fault | low | run stops | start-up error check + reboot; gear-up sized for < 35 % stall | mitigated |
+| Pico protocol mismatch after a firmware change | was real (Oct 31) | no sensor data, gyro never zeroed | labelled frames, parser by field name, reset ACK | fixed Nov 1 |
+| Parking element misread | low | stops early / late | 3-frame gate + 15 cm drop with 5 cm geometric margin | mitigated |
+| Battery sag late in a session | medium | motor speed drops | velocity mode holds speed; converters regulate 5 V; voltage visible on the display | mitigated, runtime **TODO** |
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 10. Engineering Journal
 
 <p align="center"><img src="docs/assets/figures/dev_timeline.png" width="860" alt="Development timeline"></p>
 
 | When | Milestone |
 |---|---|
 | Jul 2025 | **US National Champions** with V1.0 (Pi 4, RC motor + servo, WT901 gyro) |
-| Nov 2025 | **World Finals, Singapore** with V2.0 (Pi 5 + Build HAT LEGO motors, Sense HAT IMU, 4 × VL53L0X) |
-| Jul 29 – Aug 3 2026 | 203,732 training frames recorded in four sessions |
-| Oct 2026 | Pico 2 sensor-hub firmware restructured in three iterations (Oct 11 → 25); DYNAMIXEL bench tools and recovery added |
-| Oct 2026 | Colour-sampling tools, `Recording_N02` with colour overlay, `pico_hub_test` |
+| Nov 2025 | **International Final, Singapore** with V2.0 (Pi 5 + Build HAT LEGO motors, Sense HAT IMU, 4 × VL53L0X) |
+| Jul 29 – Aug 3 2026 | 203,732 training frames recorded |
+| Aug 2026 | Chicago Affiliate Cup; switch to DYNAMIXEL XL330 documented (Aug 30) |
+| Oct 11 – 25 2026 | Pico 2 sensor-hub firmware restructured in three iterations; DYNAMIXEL bench tools and recovery |
+| Nov 1 2026 | Pi parser adapted to the labelled Pico frames; gyro sign fixed; Open data re-recorded |
+| Nov 8 2026 | parking improvements; more Obstacle data |
+| Nov 9 – 15 2026 | Surprise Rule announced; pillar-height classifier from 238 photos |
+| Nov 22 – 29 2026 | colour processing in `ai_run`; fused calibration; `ORun_V02` with `PARK_ANGLE`; parking-board protection |
+| Dec 8 – 10 2026 | **WRO International Final 2026, San Juan, Puerto Rico** |
 
-The full decision log (problem → options → decision → result) is in
+The full decision log (problem → options → decision → evidence) is in
 [`docs/engineering-journal.md`](docs/engineering-journal.md).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
-## 10. Build and Reproduce
+## 11. Build and Reproduce
 
 **Bill of materials**
 
 | # | Part | Qty | Role |
 |---|---|---|---|
-| 1 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | 1 | main computer |
+| 1 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) (8 GB) | 1 | main computer |
 | 2 | [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) | 1 | sensor hub |
 | 3 | [ROBOTIS DYNAMIXEL XL330-M288-T](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/) | 2 | drive (ID 1), steering (ID 2) |
 | 4 | [ROBOTIS U2D2](https://emanual.robotis.com/docs/en/parts/interface/u2d2/) | 1 | USB ↔ TTL bus adapter |
-| 5 | ST VL53L4CX ToF breakout | 1 | front distance |
-| 6 | ST VL53L4CD ToF breakout | 5 | side and rear distances |
+| 5 | Adafruit VL53L4CX ToF breakout | 1 | front distance |
+| 6 | Adafruit VL53L4CD ToF breakout | 5 | side and rear distances |
 | 7 | BNO085 IMU breakout (UART-RVC) | 1 | heading |
 | 8 | TCS34725 colour sensor with LED | 1 | floor colour |
-| 9 | Raspberry Pi camera (CSI), model **TODO** | 1 | vision |
+| 9 | IMX219 8 MP 175° wide-angle camera module (CSI) | 1 | vision |
 | 10 | Raspberry Pi Sense HAT | 1 | joystick and LED user interface |
-| 11 | Battery, regulators, switch, fuse | **TODO** | power |
-| 12 | Chassis parts | **TODO** | see [`models/`](models) |
+| 11 | Adjustable CC/CV buck converter with V/A display | 2 | 5 V rails |
+| 12 | 7.4 V LiPo battery (2S) | 2 | energy (capacity **TODO**) |
+| 13 | Main switch, fuse | **TODO** | protection |
+| 14 | LEGO Technic beams, pins, axles, gears, wheels | **TODO** list | chassis, see [`models/`](models) |
 
 **Software setup**
 
@@ -696,51 +980,61 @@ The full decision log (problem → options → decision → result) is in
 python3 -m venv ~/env && source ~/env/bin/activate
 pip install -r src/pi5/requirements.txt
 
-# Pico 2: flash MicroPython for RP2350, then copy the hub firmware
+# Pico 2: flash MicroPython for RP2350, then copy the hub firmware (flat, no folders)
 mpremote cp src/pico2/*.py :
 mpremote reset
 python3 src/pi5/tools/pico_hub_test.py        # check the 20 Hz stream (no motors)
 
-# Models: download the four .h5 files from the GitHub Release into
-#   ~/Top WRO FE 2026/Models/
+# Offline check of the Surprise Rule image path (no hardware)
+cd src/pi5/competition
+python -B -m unittest recording_color_swap/tests/test_ai_run_color_swap.py -v
 ```
 
 **Run.** Place the car, start the script and confirm the direction on the Sense HAT joystick:
 
 ```bash
 cd src/pi5/competition
-python3 AFI_CUP_FRun.py        # Open Challenge       ⚠ motors move
-python3 AFI_CUP_ORun.py        # Obstacle Challenge   ⚠ motors move
+python3 AFI_CUP_FRun.py        # Open Challenge       (motors move)
+python3 AFI_CUP_ORun_V02.py    # Obstacle Challenge   (motors move)
 ```
 
 > [!WARNING]
-> Lift the wheels off the table before any test that moves the motors. Before you run the
-> competition scripts with the current Pico firmware, apply and test the two-line
-> serial-protocol adapter described in [`docs/software.md`](docs/software.md#23-compatibility-note-the-pi-parser-needs-an-adapter).
+> Lift the wheels off the table before any test that moves the motors. The model paths at the top
+> of `AFI_CUP_V05.py` / `AFI_CUP_V05f.py` must point to the downloaded `.h5` files.
+
+**Versioning.** Releases follow the competition milestones and are listed in
+[`CHANGELOG.md`](CHANGELOG.md). The trained models are attached to the GitHub Release of the same
+version.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
-## 11. Repository Structure
+## 12. Repository Structure
 
 ```text
 .
 ├── README.md            ← this document
+├── CHANGELOG.md         versions and release notes
 ├── t-photos/            team photos (official + fun)
 ├── v-photos/            six vehicle views + bottom
 ├── video/video.md       performance video links
-├── schemes/             topology, pinout, sensor layout, control loop (PNG + SVG)
-├── models/              3D / CAD files of the chassis parts
+├── schemes/             topology, power tree, pinout, sensor layout, parking geometry, control loop (PNG + SVG)
+├── models/              chassis parts (LEGO Technic)
 ├── src/
-│   ├── pi5/             Raspberry Pi 5 code (competition, data collection, tools)
+│   ├── pi5/
+│   │   ├── competition/             run scripts + core library
+│   │   │   └── recording_color_swap/  Surprise Rule image stage + recorder N03 + tests
+│   │   ├── data_collection/         Recording_N02 (PS4 → tub)
+│   │   ├── manual_control/          RC driving with DYNAMIXEL fault monitoring
+│   │   └── tools/                   bench tools
 │   └── pico2/           Pico 2 MicroPython sensor-hub firmware
 ├── docs/
 │   ├── software.md          threads, serial protocol, motion primitives
 │   ├── engineering-journal.md
 │   ├── photo-checklist.md   photos still to be taken
 │   ├── open-items.md        measurements still missing
-│   ├── data/                JSON summaries behind the charts
+│   ├── data/                JSON behind every chart (dataset, git history, pillar model)
 │   └── assets/              figures, photos, component images
-└── tools/figures/       scripts that regenerate every figure
+└── tools/figures/       scripts that regenerate every figure (dark theme)
 ```
 
 Every figure can be rebuilt with `python3 tools/figures/make_all.py`
@@ -748,30 +1042,33 @@ Every figure can be rebuilt with `python3 tools/figures/make_all.py`
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
-## 12. Lessons Learned and Next Steps
+## 13. Lessons Learned and Next Steps
 
 **Lessons**
 
-1. **Let the learned and the deterministic parts each do what they are good at.** The CNN is
-   good at varied scenes. Gyro and ToF control are better at anything that needs centimetres
-   or degrees.
-2. **Bound the influence of every sensor.** The ToFs move a clamped heading target instead of
+1. **Let the learned and the deterministic parts each do what they are good at.** The CNN is good
+   at varied scenes. Gyro and ToF control are better at anything that needs centimetres or degrees.
+2. **Change the input, not the network.** For the Surprise Rule we transformed the image into one
+   the CNN already understands, instead of teaching the CNN a rule it would rarely see.
+3. **Bound the influence of every sensor.** The ToFs move a clamped heading target instead of
    steering directly. A bad reading costs a few degrees, not a crash.
-3. **One owner per bus.** With all serial traffic in one thread, two threads can never
-   interleave packets on the same port, by construction.
-4. **Calibrate against the world, not against time.** Re-zeroing the heading on a known wall
-   removes three laps of drift within a 2-second measurement window.
+4. **One owner per bus, one meaning per field.** The Oct 31 protocol mismatch silently stopped
+   every frame from parsing. Labelled fields and a reset acknowledgement make such a mismatch
+   loud instead of silent.
+5. **Measure before trusting.** Every classifier change was replayed on real frames before it
+   reached the car, and the replay reports are part of this repository.
 
 **Next steps**
 
-- Apply and validate the serial-protocol adapter (labelled frames, `reset` command).
-- Use the TCS34725 floor-colour stream as an independent lap and section counter.
+- Live tests of the colour processing on the mat; measure the processing time on the Pi.
+- More green special-pillar captures; mask the orange floor lines.
 - Measure and publish the power budget, success rates and ToF refresh rates.
+- Use the TCS34725 floor-colour stream as an independent lap and section counter.
 - Merge the Open and Obstacle library variants into one file with a configuration switch.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
-## 13. License and Acknowledgements
+## 14. License and Acknowledgements
 
 Released under the [MIT License](LICENSE).
 

@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Summarise DonkeyCar tub data into a small JSON file for the documentation.
 
-The raw tubs (~204k frames, 1.7 GB of JPEGs) are never committed. This script
+The raw tubs (>200k frames, several GB of JPEGs) are never committed. This script
 reads only the *.catalog / manifest.json files of every tub folder, and
 writes docs/data/dataset_summary.json with:
   * records per tub (deleted indexes excluded) and per challenge/direction
+  * records per recording batch:
+      - "summer"  data_TSP_* / data_*  (Jul 29 - Aug 3, first 2026 models)
+      - "nov-pr"  data_pr_*            (Nov 1, after the Pico-protocol fix)
+      - "colour"  *colordata*          (Nov 22, recorded through the pillar
+                                        colour processor for the Surprise Rule)
   * records per recording date (from DonkeyCar session ids, e.g. 26-08-02_0)
   * 41-bin histograms of user/angle and user/throttle per group
 
 Usage:
-    python3 tools/figures/extract_dataset_stats.py <dir-containing-data_*> [out.json]
+    python3 tools/figures/extract_dataset_stats.py <path to wro-fe-2026> [out.json]
 """
 import json
 import re
@@ -20,9 +25,20 @@ from pathlib import Path
 BINS = 41  # steering / throttle in [-1, 1] -> 0.05-wide bins
 
 
+def batch_of(name):
+    n = name.lower()
+    if "colordata" in n:
+        return "colour"
+    if n.startswith("data_pr_"):
+        return "nov-pr"
+    return "summer"
+
+
 def group_of(name):
-    """data_TSP_Ocw05 -> ('Obstacle', 'CW'); data_Fccw01 -> ('Open', 'CCW')."""
-    n = name.lower().replace("data_", "").replace("tsp_", "")
+    """data_TSP_Ocw05 -> ('Obstacle', 'CW'); data_pr_Fccw01 -> ('Open', 'CCW');
+    ocwcolordata03 -> ('Obstacle', 'CW')."""
+    n = name.lower().replace("data_", "").replace("tsp_", "").replace("pr_", "")
+    n = n.replace("colordata", "")
     m = re.match(r"([fo]?)(ccw|cw)", n)
     if not m:
         return None
@@ -61,7 +77,9 @@ def main():
     groups = defaultdict(lambda: {"records": 0, "tubs": 0,
                                   "angle_hist": [0] * BINS, "throttle_hist": [0] * BINS})
     by_date = defaultdict(Counter)
-    for tub in sorted(p for p in root.glob("data_*") if p.is_dir()):
+    by_batch = defaultdict(Counter)
+    folders = set(root.glob("data_*")) | set(root.glob("*colordata*"))
+    for tub in sorted(p for p in folders if p.is_dir() and (p / "manifest.json").exists()):
         g = group_of(tub.name)
         if g is None:
             continue
@@ -75,7 +93,9 @@ def main():
             m = re.match(r"(\d\d)-(\d\d)-(\d\d)", sid)
             if m:
                 by_date[f"20{m.group(1)}-{m.group(2)}-{m.group(3)}"][key] += 1
-        tubs[tub.name] = {"group": key, "records": n}
+        batch = batch_of(tub.name)
+        by_batch[batch][key] += n
+        tubs[tub.name] = {"group": key, "batch": batch, "records": n}
         groups[key]["records"] += n
         groups[key]["tubs"] += 1
 
@@ -85,6 +105,7 @@ def main():
         "total_records": sum(t["records"] for t in tubs.values()),
         "groups": dict(sorted(groups.items())),
         "by_date": {d: dict(c) for d, c in sorted(by_date.items())},
+        "by_batch": {b: dict(c) for b, c in by_batch.items()},
         "tubs": tubs,
     }
     out.parent.mkdir(parents=True, exist_ok=True)

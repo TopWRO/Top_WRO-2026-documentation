@@ -1,3 +1,4 @@
 matplotlib>=3.8
 numpy
 pillow>=10.1
+opencv-python-headless>=4.8   # dark_components.py, photo-free

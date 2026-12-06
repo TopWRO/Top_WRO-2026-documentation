@@ -9,7 +9,7 @@ import math
 
 from matplotlib.patches import Circle, FancyBboxPatch, Rectangle, Wedge
 
-from style import (AQUA, BLUE, INK, INK2, MUTED, ORANGE, RULE, SURFACE, VIOLET, arrow, box,
+from style import (AQUA, BLUE, INK, INK2, MUTED, ORANGE, PANEL, RULE, SURFACE, VIOLET, YELLOW, arrow, box,
                    canvas, legend_roles, save)
 
 
@@ -23,10 +23,10 @@ def system_topology():
     box(ax, 0, 14, 26, 13, "TCS34725 colour", ["I2C0 100 kHz @ 0x29", "Pico GP4 / GP5", "LED on GP6"], "sensor")
     box(ax, 34, 30, 28, 21, "Raspberry Pi Pico 2", ["RP2350 · MicroPython", "core 0: USB, IMU, colour", "core 1: ToF round-robin",
                                                      "20 Hz labelled frames"], "compute")
-    box(ax, 34, 10, 28, 12, "Power distribution", ["TODO: battery, regulators,", "switch and fuse"], "todo", dashed=True)
+    box(ax, 34, 8, 28, 16, "Power distribution", ["battery → 2 × adjustable buck", "converter (CC/CV, V/A display)", "→ 5 V rails: Pi 5 · DXL bus", "(voltages / currents: TODO)"], "power", dashed=True, line_size=7.6)
     box(ax, 70, 28, 30, 25, "Raspberry Pi 5", ["DonkeyCar CNN @ 15 Hz", "UnifiedRobotIO @ 20 Hz", "motion primitives @ 20 Hz",
                                                 "Python 3 · venv"], "compute", title_size=11)
-    box(ax, 70, 59, 30, 11, "Camera (CSI)", ["320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor")
+    box(ax, 70, 59, 30, 13, "Camera (CSI)", ["IMX219 8 MP · 175° wide-angle", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor")
     box(ax, 70, 8, 30, 12, "Sense HAT", ["joystick: CW/CCW confirm", "8 × 8 LED: status"], "ui")
     box(ax, 108, 35, 24, 11, "ROBOTIS U2D2", ["USB ↔ TTL, 57600 bps"], "actuator")
     box(ax, 108, 55, 24, 15, "XL330-M288-T  ID 1", ["drive · velocity mode", "1 : 3 to the wheels", "odometry 4096 /rev"], "actuator")
@@ -36,12 +36,13 @@ def system_topology():
         arrow(ax, (26, y0), (34, y1), color=AQUA)
     arrow(ax, (62, 40.5), (70, 40.5), "USB CDC", both=True, color=BLUE)
     arrow(ax, (85, 59), (85, 53), "CSI", color=AQUA, label_offset=(4.5, -1.2))
+    arrow(ax, (62, 21), (70, 29), "5 V", color=YELLOW, label_offset=(-2.2, 0.2))
     arrow(ax, (85, 20), (85, 28), "40-pin header", both=True, color=VIOLET, label_offset=(7.5, -1.2))
     arrow(ax, (100, 40.5), (108, 40.5), "USB", color=ORANGE)
     arrow(ax, (120, 46), (120, 55), "TTL bus", both=True, color=ORANGE, label_offset=(5, -1.2))
     arrow(ax, (120, 35), (120, 27), "Protocol 2.0", both=True, color=ORANGE, label_offset=(6.5, -1.2))
-    legend_roles(ax, 0, 1, ["compute", "sensor", "actuator", "ui", "todo"],
-                 ["compute", "sensing", "actuation", "user interface", "to be documented"])
+    legend_roles(ax, 0, 1, ["compute", "sensor", "actuator", "ui", "power"],
+                 ["compute", "sensing", "actuation", "user interface", "power"])
     save(fig, "system_topology")
 
 
@@ -88,7 +89,7 @@ def pico_pinout():
             px = bx if side == 0 else bx + bw
             used = name in use
             colour = use[name][1] if used else "#9fb8a3"
-            ax.add_patch(Circle((px, y), 0.62, fc=colour if used else "#d8e2d9", ec="#1e4a27", lw=0.8, zorder=3))
+            ax.add_patch(Circle((px, y), 0.62, fc=colour if used else "#5b7a60", ec="#1e4a27", lw=0.8, zorder=3))
             pin_no = i + 1 if side == 0 else 40 - i
             ax.text(px + (1.3 if side == 0 else -1.3), y, f"{name}", ha="left" if side == 0 else "right",
                     va="center", fontsize=6.6, color="white" if used else "#d8e2d9", zorder=4,
@@ -118,12 +119,12 @@ def software_architecture():
              (0, 2, 93, 28, "Raspberry Pi Pico 2 (MicroPython, dual-core)", (25, 29.4, "left", "top")),
              (95, 2, 37, 28, "USB peripheral of the Pi 5", (96.2, 2.8, "left", "bottom"))]
     for x, y, w, h, name, (lx, ly, ha, va) in lanes:
-        ax.add_patch(Rectangle((x, y), w, h, fc="#f6f6f4", ec=RULE, lw=1))
+        ax.add_patch(Rectangle((x, y), w, h, fc=PANEL, ec=RULE, lw=1))
         ax.text(lx, ly, name, fontsize=8.5, color=INK2, va=va, ha=ha, fontweight="bold")
-    box(ax, 4, 62, 30, 10, "Run script", ["AFI_CUP_ORun / FRun", "challenge sequence"], "software")
+    box(ax, 4, 62, 30, 10, "Run script", ["AFI_CUP_ORun_V02 / FRun", "challenge sequence"], "software")
     box(ax, 40, 62, 50, 10, "CarController primitives (20 Hz loops)",
         ["gyro_run · gyro_turn · gyro_run_tof · motor_run", "gyro_single_tof_wall_run · calibrate_gyro_from_side_wall"], "software")
-    box(ax, 96, 62, 32, 10, "ai_run (15 Hz)", ["camera → 160×120 → KerasLinear", "→ steering, throttle × limit"], "software")
+    box(ax, 96, 61, 32, 12, "ai_run (15 Hz)", ["camera 320×240 → pillar colour", "processor (optional) → 160×120", "→ KerasLinear → steer, throttle"], "software", line_size=7.4)
     box(ax, 4, 38, 34, 13, "Pico frame parser", ["latest complete line only", "+ heading offset / scale",
                                                   "+ gyro reset request"], "actuator", line_size=7.6)
     box(ax, 44, 38, 40, 13, "Target mailbox → DXL writes", ["steering goal position (ID 2)", "drive goal velocity (ID 1)",
@@ -197,11 +198,11 @@ def vehicle_layout():
     cx, cy = 66, 58
     L, W = 34, 20   # schematic body (no real dimensions yet)
     ax.add_patch(FancyBboxPatch((cx - W / 2, cy - L / 2), W, L, boxstyle="round,pad=0,rounding_size=3",
-                                fc="#f2f2f0", ec=INK2, lw=1.6, zorder=2))
+                                fc=PANEL, ec=INK2, lw=1.6, zorder=2))
     for sx in (-1, 1):
         for sy, c in ((1, ORANGE), (-1, ORANGE)):
             ax.add_patch(Rectangle((cx + sx * (W / 2) - (1.6 if sx > 0 else 2.4) + (0.8 if sx > 0 else 0),
-                                    cy + sy * (L / 2 - 6) - 3), 2.4, 6, fc="#3b3b38", ec="none", zorder=1))
+                                    cy + sy * (L / 2 - 6) - 3), 2.4, 6, fc="#484f58", ec="none", zorder=1))
     ax.text(cx, cy + L / 2 - 4.2, "steering\n(DXL ID 2)", ha="center", va="center", fontsize=6.8, color=INK2, zorder=3)
     ax.text(cx, cy - L / 2 + 4.2, "drive (DXL ID 1)\n1 : 3 gear-up", ha="center", va="center", fontsize=6.8, color=INK2, zorder=3)
     ax.text(cx, cy + 3, "Pi 5 + Pico 2", ha="center", va="center", fontsize=7.6, color=INK, fontweight="bold", zorder=3)
@@ -216,8 +217,8 @@ def vehicle_layout():
                ("R1", cx + W / 2, cy + pair / 2, 0, "right-front"), ("R2", cx + W / 2, cy - pair / 2, 0, "right-rear"),
                ("L1", cx - W / 2, cy + pair / 2, 180, "left-front"), ("L2", cx - W / 2, cy - pair / 2, 180, "left-rear")]
     for name, x, y, ang, sub in sensors:
-        ax.add_patch(Wedge((x, y), rng, ang - half, ang + half, fc=BLUE, alpha=0.13, ec=BLUE, lw=0.8, zorder=1))
-        ax.add_patch(Circle((x, y), 1.1, fc=BLUE, ec="white", lw=1.0, zorder=4))
+        ax.add_patch(Wedge((x, y), rng, ang - half, ang + half, fc=BLUE, alpha=0.30, ec=BLUE, lw=0.9, zorder=1))
+        ax.add_patch(Circle((x, y), 1.1, fc=BLUE, ec=SURFACE, lw=1.0, zorder=4))
         tx = x + (rng + 3.5) * math.cos(math.radians(ang))
         ty = y + (rng + 3.5) * math.sin(math.radians(ang))
         ax.text(tx, ty, f"{name}\n{sub}", ha="center", va="center", fontsize=7.6, color=INK, fontweight="bold",

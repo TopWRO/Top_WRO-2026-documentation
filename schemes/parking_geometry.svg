@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="767.808pt" height="421.7168pt" viewBox="0 0 767.808 421.7168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 421.7168 
+L 767.808 421.7168 
+L 767.808 0 
+L -0 0 
+z
+" style="fill: #0d1117"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 370.4528 
+L 749.808 370.4528 
+L 749.808 359.3648 
+L 18 359.3648 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #8b949e"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 550.224 359.3648 
+L 561.312 359.3648 
+L 561.312 248.4848 
+L 550.224 248.4848 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #ff7eb6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 561.312 359.3648 
+L 727.632 359.3648 
+L 727.632 248.4848 
+L 561.312 248.4848 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #251c27; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #ff7eb6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 314.779733 359.3648 
+C 324.073567 360.836799 333.468718 361.576213 342.8784 361.576213 
+C 352.288082 361.576213 361.683233 360.836799 370.977067 359.3648 
+L 342.8784 181.9568 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #4c9bff; opacity: 0.16; stroke: #4c9bff; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 396.830933 359.3648 
+C 406.124767 360.836799 415.519918 361.576213 424.9296 361.576213 
+C 434.339282 361.576213 443.734433 360.836799 453.028267 359.3648 
+L 424.9296 181.9568 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #4c9bff; opacity: 0.16; stroke: #4c9bff; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 453.7584 181.9568 
+L 575.7264 181.9568 
+Q 586.8144 181.9568 586.8144 170.8688 
+L 586.8144 104.3408 
+Q 586.8144 93.2528 575.7264 93.2528 
+L 453.7584 93.2528 
+Q 442.6704 93.2528 442.6704 104.3408 
+L 442.6704 170.8688 
+Q 442.6704 181.9568 453.7584 181.9568 
+L 453.7584 181.9568 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #ff8a4c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 24.6528 148.6928 
+L 288.5472 148.6928 
+Q 295.2 148.6928 295.2 142.04 
+L 295.2 66.6416 
+Q 295.2 59.9888 288.5472 59.9888 
+L 24.6528 59.9888 
+Q 18 59.9888 18 66.6416 
+L 18 142.04 
+Q 18 148.6928 24.6528 148.6928 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #17273c; stroke: #4c9bff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #e6edf3; font: 700 14px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="28.233125" transform="rotate(-0 18 28.233125)">Why the side ToFs sit where they are: the parking wall run (CCW, top view)</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.479506" transform="rotate(-0 18 42.479506)">Distances in cm from the rules (track, parking element) and from src/ (targets, thresholds). Car body schematic.</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #9da7b3; font: 8px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="23.544" y="384.8672" transform="rotate(-0 23.544 384.8672)">outer wall (100 mm high)</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(626.996437 297.949878)">parking lot</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(624.322609 305.837816)">20 cm wide,</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(615.357625 313.636722)">length = 1.5 × car</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #ff7eb6; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(487.373937 235.052863)">magenta element</text>
+    <text style="fill: #ff7eb6; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(494.659469 242.9408)">20 × 2 × 10 cm</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 322.92 181.9568 
+L 444.888 181.9568 
+Q 455.976 181.9568 455.976 170.8688 
+L 455.976 104.3408 
+Q 455.976 93.2528 444.888 93.2528 
+L 322.92 93.2528 
+Q 311.832 93.2528 311.832 104.3408 
+L 311.832 170.8688 
+Q 311.832 181.9568 322.92 181.9568 
+z
+" clip-path="url(#p8e2aa8fe55)" style="fill: #161b22; stroke: #9da7b3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="fill: #e6edf3; font: 700 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="342.8784" y="79.3928" transform="rotate(-0 342.8784 79.3928)">R2 (trailing)</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #e6edf3; font: 700 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="424.9296" y="79.3928" transform="rotate(-0 424.9296 79.3928)">R1 (leading)</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 342.8784 185.522544 
+Q 342.8784 270.661373 342.8784 355.800202 
+" style="fill: none; stroke: #2fd39a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 340.8784 189.522544 
+L 342.8784 185.522544 
+L 344.8784 189.522544 
+" style="fill: none; stroke: #2fd39a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 344.8784 351.800202 
+L 342.8784 355.800202 
+L 340.8784 351.800202 
+" style="fill: none; stroke: #2fd39a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="fill: #2fd39a; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(305.262725 264.447444)">d_trailing</text>
+    <text style="fill: #2fd39a; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(308.426225 272.548569)">= 32 cm</text>
+    <text style="fill: #2fd39a; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(303.357975 280.712156)">(target d*)</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 555.768 185.523897 
+Q 555.768 215.22335 555.768 244.922802 
+" style="fill: none; stroke: #ff8a4c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 553.768 189.523897 
+L 555.768 185.523897 
+L 557.768 189.523897 
+" style="fill: none; stroke: #ff8a4c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 557.768 240.922802 
+L 555.768 244.922802 
+L 553.768 240.922802 
+" style="fill: none; stroke: #ff8a4c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="fill: #ff8a4c; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(564.084 213.134956)">d_leading = 32 − 20</text>
+    <text style="fill: #ff8a4c; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(564.084 221.236081)">= 12 cm</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #ff8a4c; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(577.944 71.593894)">a moment later:</text>
+    <text style="fill: #ff8a4c; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(577.944 79.3928)">R1 passes the element</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="26.316" y="93.354975" transform="rotate(-0 26.316 93.354975)">Stop rule in gyro_single_tof_wall_run</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #9da7b3; font: 7.3px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="26.316" y="104.067628" transform="rotate(-0 26.316 104.067628)">gate: d_trailing within 32 ± 5 cm for 3 frames</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #9da7b3; font: 7.3px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="26.316" y="113.711456" transform="rotate(-0 26.316 113.711456)">stop: d_trailing − d_leading ≥ 15 cm</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #9da7b3; font: 7.3px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="26.316" y="123.536644" transform="rotate(-0 26.316 123.536644)">here: 32 − 12 = 20 cm ≥ 15  ✓ (5 cm margin)</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #9da7b3; font: 7.3px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="26.316" y="133.238644" transform="rotate(-0 26.316 133.238644)">corridor wall (no element): Δ ≈ 0, no stop</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(472.234 383.1938)">Pair spacing 14.8 cm: long enough to resolve the wall angle (1 cm difference = 3.9°),</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(521.280969 391.081738)">short enough that both rays hit the same 20 cm element edge region.</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #e6edf3; font: 700 9px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="383.904" y="139.931441" transform="rotate(-0 383.904 139.931441)">car  →</text>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="md5b5fbf39e" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #0d1117"/>
+    </defs>
+    <g clip-path="url(#p8e2aa8fe55)">
+     <use xlink:href="#md5b5fbf39e" x="342.8784" y="181.9568" style="fill: #4c9bff; stroke: #0d1117"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <g clip-path="url(#p8e2aa8fe55)">
+     <use xlink:href="#md5b5fbf39e" x="424.9296" y="181.9568" style="fill: #4c9bff; stroke: #0d1117"/>
+    </g>
+   </g>
+   <g id="line2d_3">
+    <defs>
+     <path id="m101ef18b80" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #0d1117"/>
+    </defs>
+    <g clip-path="url(#p8e2aa8fe55)">
+     <use xlink:href="#m101ef18b80" x="555.768" y="181.9568" style="fill: #ff8a4c; stroke: #0d1117"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8e2aa8fe55">
+   <rect x="18" y="48.9008" width="731.808" height="354.816"/>
+  </clipPath>
+ </defs>
+</svg>

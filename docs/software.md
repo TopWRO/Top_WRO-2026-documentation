@@ -67,46 +67,30 @@ Lines that start with `#` are status messages (`# INIT`, `# OK`, `# ERR`, `# STA
 | `F:40`, `Front:40`, `R1:0`, … | set one ToF's timing budget in ms (`0` disables it, otherwise 10 to 200) |
 | `stats` | print a 10-second refresh-rate report for every ToF |
 
-### 2.3 Compatibility note: the Pi parser needs an adapter
+### 2.3 How the Pi parses the stream (since 2026-11-01)
 
-The competition library (`AFI_CUP_V05*.py`) was written against an earlier firmware and does
-not yet speak the current protocol. There are two differences:
+`UnifiedRobotIO._read_latest_serial_frame()` in `AFI_CUP_V05*.py` reads every buffered byte, splits
+complete lines and keeps only the **last valid** frame of a burst:
 
-| | Pi 5 code (`UnifiedRobotIO`) expects | Current Pico firmware sends / accepts |
-|---|---|---|
-| Sensor frame | 7 unlabelled numbers `gyro,F,R1,R2,B,L2,L1` | 11 labelled fields `degree=…,F=…,…,C1C=…` |
-| Heading reset | sends `reset gyro` | accepts exactly `reset` (other text → `# ERR`) |
+| Input | Handling |
+|---|---|
+| `# …` status line | printed as `[Pico] …`; `# OK reset` ends the reset wait |
+| data line before `# OK reset` (≤ 1 s after a reset) | dropped: it may still carry the old heading |
+| `degree=…,F=…,…` | parsed **by field name** (`PICO_TOF_KEYS`, `PICO_COLOR_KEYS`), so field order or extra fields cannot shift values |
+| missing / non-numeric field | whole line dropped (no partial frames) |
+| ToF `-1` or `-2` | both stored as `-1`; downstream code only checks `!= -1` |
+| `degree=nan` | previous angle kept, `angle_valid = False` |
 
-Until it is adapted, `_read_latest_serial_frame()` rejects every line, because
-`float("degree=…")` fails, and the gyro is never zeroed. The adapter needs only two small
-edits. **They are documented here and have not yet been applied to the competition code.**
-They must be tested on the car before any run.
+The firmware reports clockwise as positive, which matches the heading targets of the run scripts,
+so the Pi no longer negates the yaw. Before this fix the negation meant that in CW runs `ai_run`
+never reached its stop angle. The reset is sent as `b"\nreset\n"`: the leading newline ends any
+half-received command in the Pico's line buffer, and the Pico ignores empty lines.
 
-```python
-# 1) in UnifiedRobotIO._read_latest_serial_frame(), replace the CSV parsing with:
-FIELDS = ("degree", "F", "R1", "R2", "B", "L2", "L1")
-
-def parse_labelled_frame(text):
-    """'degree=..,F=..,...' -> [gyro, F, R1, R2, B, L2, L1], or None if unusable."""
-    if text.startswith("#"):
-        return None
-    kv = dict(item.split("=", 1) for item in text.split(",") if "=" in item)
-    try:
-        nums = [float(kv[k]) for k in FIELDS]
-    except (KeyError, ValueError):
-        return None
-    if nums[0] != nums[0]:          # degree=nan -> no IMU data, skip the frame
-        return None
-    return nums
-
-# 2) in UnifiedRobotIO._handle_gyro_reset_if_requested():
-self.ser.write(b"reset\n")          # was b"reset gyro\n"
-```
-
-The rest of the pipeline is unchanged: the sign flip, the CW/CCW scale factors and the
-software heading offset. One thing must be checked on the car: rotate it clockwise by hand
-and confirm that the Pi's `angle` increases. The firmware's yaw sign convention has to be
-checked again whenever the IMU mounting changes.
+**History.** Until 2026-10-31 the Pi expected a 7-field unlabelled CSV and sent `reset gyro`.
+With the restructured firmware this silently rejected every frame. We found it during the
+documentation review (2026-10-31) and fixed it in commit `fbfffd9` / `ef4831b` of the development
+repository. This is why the protocol now uses labelled fields and an acknowledged reset: a
+mismatch shows up as an error message instead of a car that never receives data.
 
 ## 3. Motion primitives (`CarController`)
 
@@ -117,13 +101,13 @@ gear-up).
 
 | Primitive | Steering law | Stops on | Used in |
 |---|---|---|---|
-| `gyro_run` | $u = 0.01\,(\psi^{\ast} - \psi)$ | time, distance | lap finish, parking approach |
+| `gyro_run` | PI: $u = 0.05\,e + 0.01\!\int e\,dt$ (Obstacle build), $u = 0.01\,e$ (Open build), $e = \psi^{\ast} - \psi$ | time, distance | lap finish, parking approach |
 | `gyro_turn` | constant command | heading crosses target, timeout | unpark, parking turns |
 | `gyro_run_tof` | PID (0.015, 0, 0.005) + near-wall target shift | ToF < threshold, time, distance | parking-section approach |
 | `gyro_single_tof_wall_run` | cascade (see README §6.4) | parking wall detected, time, distance | final wall run before parking |
-| `calibrate_gyro_from_side_wall` | none (car stationary) | samples collected or 2 s | heading re-zero after the laps |
+| `calibrate_gyro_from_side_wall` | none (car stationary) | samples collected or 2 s | heading re-zero (calls commented out in ORun_V02) |
 | `motor_run` | constant command, open loop | ToF threshold, time, distance | final parking wiggle |
-| `ai_run` | CNN output × 0.85 | heading ≥ ±1060…1080° | the three laps |
+| `ai_run(color_swap=…)` | CNN output × 0.85; optional pillar colour processing before the resize | heading ≥ ±1060° (Open) / ±1055° (Obstacle V02) | the three laps |
 
 ## 4. Start-up sequence
 
@@ -134,8 +118,28 @@ gear-up).
 4. `detect_run_clockwise()`: reset the gyro and compare L1 and R1 → suggest CW or CCW on the
    Sense HAT LEDs. A long press on the joystick toggles the choice; releasing it confirms.
 5. Load the CW or CCW model for the challenge, build `CarController` and run the sequence.
+6. If `ai_run(color_swap=True)` is used, the `PillarColorProcessor` is imported and created only
+   then, with fresh tracking state for each call. With `color_swap=False` the module is never
+   imported, so the Open build has no extra dependency or cost.
 
-## 5. Dependencies
+## 5. The Surprise Rule image stage at run time
+
+`ai_run` loop (15 Hz target, 66 ms budget per iteration):
+
+```text
+camera.run()            RGB 320×240
+→ processor.run(raw)    detect → classify → repaint   (only with color_swap=True)
+→ center_crop(raw)      resize to 160×120
+→ ai_pilot.run(img)     KerasLinear → steering, throttle
+→ steering × 0.85, throttle × max_speed → UnifiedRobotIO mailboxes
+```
+
+The processor is pure NumPy + OpenCV. The SVM is exported as plain arrays (support vectors, dual
+coefficients, scaler), so the Pi needs no scikit-learn. Its decision function is a 15-line NumPy
+copy of libsvm's one-vs-one vote (`infer_exported()`). The figure script
+`tools/figures/engineering.py` uses the same arithmetic to draw the decision regions.
+
+## 6. Dependencies
 
 See [`src/pi5/requirements.txt`](../src/pi5/requirements.txt). The Pico runs stock
 MicroPython for RP2350 and needs only the files in [`src/pico2/`](../src/pico2), copied flat

@@ -1,0 +1,133 @@
+{
+ "pillar_calibration_2026_11_27": {
+  "capture_date": "2026-11-22",
+  "raw_captures_reviewed": 246,
+  "training_eligible": {
+   "old": 212,
+   "new": 153
+  },
+  "heldout_method": "Last 28% of each new capture folder by chronological index; two-frame training buffer. Adjacent frames can share a session; no independent drive session.",
+  "target_action_image_replay": {
+   "accepted_new_includes_training": {
+    "n": 153,
+    "original_correct": 132,
+    "fused_correct": 137
+   },
+   "top_clipped_red_tall_excluded_from_training": {
+    "n": 18,
+    "original_correct": 13,
+    "fused_correct": 14
+   }
+  },
+  "palette_median_hsv": {
+   "red": [
+    178.0,
+    228.0,
+    152.0
+   ],
+   "green": [
+    75.0,
+    196.0,
+    83.0
+   ]
+  },
+  "deployed_features": "Red selects apparent pixel area and aspect ratio. Green also uses normalized bounding-box bottom row, trained with \u00b18 px vertical perturbations.",
+  "selection": {
+   "red": {
+    "scope": "pooled",
+    "C": 10,
+    "gamma": 0.2,
+    "stand_weight": 1.0,
+    "bottom_row_training_jitter_px": 0,
+    "grouped": {
+     "n": 114,
+     "correct_height": 114,
+     "correct_action": 114,
+     "standard": 48,
+     "standard_swapped": 0,
+     "special": 66,
+     "special_missed": 0
+    },
+    "grouped_new": {
+     "n": 30,
+     "correct_height": 30,
+     "correct_action": 30,
+     "standard": 14,
+     "standard_swapped": 0,
+     "special": 16,
+     "special_missed": 0
+    }
+   },
+   "green": {
+    "scope": "color_specific",
+    "C": 1,
+    "gamma": 1,
+    "stand_weight": 1.0,
+    "bottom_row_training_jitter_px": 8,
+    "grouped": {
+     "n": 197,
+     "correct_height": 187,
+     "correct_action": 188,
+     "standard": 72,
+     "standard_swapped": 1,
+     "special": 125,
+     "special_missed": 8
+    },
+    "grouped_new": {
+     "n": 69,
+     "correct_height": 62,
+     "correct_action": 61,
+     "standard": 29,
+     "standard_swapped": 0,
+     "special": 40,
+     "special_missed": 8
+    }
+   }
+  }
+ },
+ "parking_board_2026_11_29": {
+  "calibration_date": "2026-11-29",
+  "split": "First 80 parking frames used for development; next 10 excluded from tuning; final 39 consecutive frames held out. All are from one capture session.",
+  "parking_replay": {
+   "frames": 129,
+   "visible_board_frames": 126,
+   "board_reference_pixels": 187912,
+   "baseline_frames_with_board_recolored": 96,
+   "updated_frames_with_board_recolored": 0,
+   "baseline_board_pixels_recolored": 110449,
+   "updated_board_pixels_recolored": 0,
+   "updated_board_pixels_in_red_detection_mask": 0,
+   "final_39_holdout": {
+    "visible_board_frames": 39,
+    "reference_pixels": 50637,
+    "baseline_frames_with_board_recolored": 25,
+    "updated_frames_with_board_recolored": 0,
+    "baseline_board_pixels_recolored": 24854,
+    "updated_board_pixels_recolored": 0
+   }
+  },
+  "pillar_replay": {
+   "description": "246 previous raw photos in six chronological runs; 153 reviewed targets scored. Overlap IoU >= 0.5; at least half the labelled pillar must change to the opposite color for a swap; standard targets must have zero changed pixels. Development-set regression, not an independent accuracy estimate.",
+   "before_and_after": {
+    "red_swapped": 27,
+    "red_should_swap": 27,
+    "green_swapped": 55,
+    "green_should_swap": 64,
+    "standard_unchanged": 62,
+    "standard_total": 62
+   },
+   "decisions_changed": 0
+  },
+  "mixed_scenes": {
+   "description": "29 visually reviewed real red/green pillar scenes from the previous session, with manually selected parking-board regions; a subset of previous captures.",
+   "frames": 29,
+   "board_reference_pixels": 7509,
+   "baseline_frames_with_board_recolored": 28,
+   "updated_frames_with_board_recolored": 0,
+   "baseline_board_pixels_recolored": 4712,
+   "updated_board_pixels_recolored": 0,
+   "pillar_action_correct_before_and_after": 25
+  },
+  "limitations": "Known off-board false recoloring in 59 of 129 frames on workstation replay, including floor orange markings in 42 frames and warm objects near the wall. Green tall/short recall remains imperfect. No live driving, new lighting, or independent new venue tested."
+ }
+}

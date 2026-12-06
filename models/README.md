@@ -1,21 +1,19 @@
-# 3D / CAD Models
+# Chassis models
 
-This folder is reserved for the 3D-printable and CAD files of the chassis (WRO convention:
-`models/` = mechanical models, not neural networks).
+WRO convention: `models/` holds the files needed to build the mechanical parts (not neural
+networks; those are GitHub Release assets, see [`src/README.md`](../src/README.md#trained-models)).
 
-**Status: TODO.** Add STL files (for printing) and STEP / native CAD files (for editing), one
-sub-folder per assembly, e.g.
+Our 2026 chassis is built entirely from **LEGO Technic** beams, pins, axles, gears and wheels
+(see [`v-photos/`](../v-photos)). There are no 3D-printed or laser-cut parts, so there are no
+STL/STEP files. The reproducible description of a LEGO build is a **parts list plus a
+digital model**.
 
-```text
-models/
-├── chassis/        base plate, top deck
-├── steering/       servo mount, linkage parts
-├── drivetrain/     motor mount, gear carrier
-└── sensor-mounts/  ToF brackets, camera mount, colour-sensor holder
-```
+| File | Content | Status |
+|---|---|---|
+| `chassis.io` | BrickLink Studio model of the full chassis (open with Studio 2.0) | **TODO** |
+| `parts-list.csv` | element ID, colour, quantity (exported from Studio) | **TODO** |
+| `sensor-mounts.md` | how each ToF breakout and the camera are fixed to the beams (M2.5 screws / pins) | **TODO** |
 
-If the chassis is built from LEGO Technic, add a parts list (or an LDraw / Studio file)
-instead.
-
-The trained neural networks are **not** stored here. They are published as GitHub Release
-assets (see [`src/README.md`](../src/README.md#trained-models)).
+Until these files are added, the layout is documented by the six vehicle photos, the labelled
+detail crops in [`docs/assets/photos/`](../docs/assets/photos) and the schematic
+[`sensor_layout_fov`](../schemes/sensor_layout_fov.png) diagram.

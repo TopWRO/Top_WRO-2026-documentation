@@ -13,14 +13,13 @@ MARKER = b"WRO-DOC-PLACEHOLDER"   # JPEG comment that identifies a generated pla
 
 # (path relative to repo, title, shot specification)
 PHOTOS = [
-    ("v-photos/front.jpg", "Vehicle - front", "Camera at chassis height, lens centred on the front ToF (F); plain light background"),
+    ("v-photos/front.jpg", "Vehicle - front", "Camera at chassis height, lens centred on the front ToF (F); plain dark background"),
     ("v-photos/back.jpg", "Vehicle - back", "Camera at chassis height; rear ToF (B) and drive gear visible"),
     ("v-photos/left.jpg", "Vehicle - left side", "Full side profile; L1 / L2 sensors visible; wheels straight"),
     ("v-photos/right.jpg", "Vehicle - right side", "Full side profile; R1 / R2 sensors visible; wheels straight"),
     ("v-photos/top.jpg", "Vehicle - top", "Straight down from ~60 cm; whole car in frame; cables tidy"),
     ("v-photos/bottom.jpg", "Vehicle - bottom", "Straight up; colour sensor (TCS34725) and drivetrain visible"),
-    ("t-photos/official.jpg", "Team - official photo", "All members + coach, team name readable, with the vehicle"),
-    ("t-photos/funny.jpg", "Team - fun photo", "Required by WRO: one informal team photo"),
+        ("t-photos/funny.jpg", "Team - fun photo", "Required by WRO: one informal team photo"),
     ("docs/assets/photos/drivetrain.jpg", "Detail - drivetrain", "DXL ID 1 + 1:3 gear train + rear axle; show gears/differential if present"),
     ("docs/assets/photos/steering.jpg", "Detail - steering", "DXL ID 2 + linkage, wheels at full lock (±40° command)"),
     ("docs/assets/photos/sensor_hub.jpg", "Detail - Pico 2 sensor hub", "Pico 2 + BNO085 + wiring; pin labels readable"),
@@ -62,27 +61,27 @@ def _wrap(draw, text, font, width):
 
 
 def make(path, title, spec):
-    img = Image.new("RGB", (W, H), "#f2f2f0")
+    img = Image.new("RGB", (W, H), "#0d1117")
     d = ImageDraw.Draw(img)
     # dashed frame
     for x in range(60, W - 60, 40):
-        d.line([(x, 60), (x + 22, 60)], fill="#b8b7b2", width=4)
-        d.line([(x, H - 60), (x + 22, H - 60)], fill="#b8b7b2", width=4)
+        d.line([(x, 60), (x + 22, 60)], fill="#30363d", width=4)
+        d.line([(x, H - 60), (x + 22, H - 60)], fill="#30363d", width=4)
     for y in range(60, H - 60, 40):
-        d.line([(60, y), (60, y + 22)], fill="#b8b7b2", width=4)
-        d.line([(W - 60, y), (W - 60, y + 22)], fill="#b8b7b2", width=4)
+        d.line([(60, y), (60, y + 22)], fill="#30363d", width=4)
+        d.line([(W - 60, y), (W - 60, y + 22)], fill="#30363d", width=4)
     # camera glyph
     cx, cy = W // 2, 380
-    d.rounded_rectangle([cx - 110, cy - 70, cx + 110, cy + 80], radius=22, outline="#8a8984", width=8)
-    d.ellipse([cx - 48, cy - 38, cx + 48, cy + 58], outline="#8a8984", width=8)
-    d.rectangle([cx - 50, cy - 95, cx + 10, cy - 70], fill="#8a8984")
-    d.text((cx, 560), "PHOTO PENDING", font=_font(54, True), fill="#e34948", anchor="mm")
-    d.text((cx, 650), title, font=_font(64, True), fill="#0b0b0b", anchor="mm")
+    d.rounded_rectangle([cx - 110, cy - 70, cx + 110, cy + 80], radius=22, outline="#6e7681", width=8)
+    d.ellipse([cx - 48, cy - 38, cx + 48, cy + 58], outline="#6e7681", width=8)
+    d.rectangle([cx - 50, cy - 95, cx + 10, cy - 70], fill="#6e7681")
+    d.text((cx, 560), "PHOTO PENDING", font=_font(54, True), fill="#ff6b6b", anchor="mm")
+    d.text((cx, 650), title, font=_font(64, True), fill="#e6edf3", anchor="mm")
     y = 740
     for ln in _wrap(d, spec, _font(38), W - 300):
-        d.text((cx, y), ln, font=_font(38), fill="#52514e", anchor="mm")
+        d.text((cx, y), ln, font=_font(38), fill="#9da7b3", anchor="mm")
         y += 54
-    d.text((cx, H - 130), f"replace: {path}  (4:3, ≥ 2000 px wide)", font=_font(30), fill="#8a8984", anchor="mm")
+    d.text((cx, H - 130), f"replace: {path}  (4:3, ≥ 2000 px wide)", font=_font(30), fill="#6e7681", anchor="mm")
     out = REPO / path
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=80, comment=MARKER)

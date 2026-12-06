@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="767.808pt" height="388.284363pt" viewBox="0 0 767.808 388.284363" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 388.284363 
+L 767.808 388.284363 
+L 767.808 0 
+L -0 0 
+z
+" style="fill: #0d1117"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 162.144 181.788363 
+Q 184.32 165.156363 205.243802 149.463511 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 200.403802 150.343511 
+L 205.243802 149.463511 
+L 203.043802 153.863511 
+z
+" clip-path="url(#p36a691d524)" style="fill: #f2c14e; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 162.144 226.140363 
+Q 184.32 248.316363 205.389203 269.385565 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 203.833568 264.718661 
+L 205.389203 269.385565 
+L 200.722298 267.82993 
+z
+" clip-path="url(#p36a691d524)" style="fill: #f2c14e; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 372.816 142.980363 
+Q 400.536 137.436363 426.721148 132.199333 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 421.975138 130.904966 
+L 426.721148 132.199333 
+L 422.838049 135.219521 
+z
+" clip-path="url(#p36a691d524)" style="fill: #f2c14e; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 372.816 276.036363 
+Q 400.536 276.036363 426.690752 276.036363 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 422.290752 273.836363 
+L 426.690752 276.036363 
+L 422.290752 278.236363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #f2c14e; stroke: #f2c14e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 572.4 115.260363 
+Q 589.032 106.944363 604.264 99.328363 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #4c9bff; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 599.34465 99.328363 
+L 604.264 99.328363 
+L 601.31239 103.263842 
+z
+" clip-path="url(#p36a691d524)" style="fill: #4c9bff; stroke: #4c9bff; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 572.4 148.524363 
+Q 589.032 162.384363 604.461543 175.242315 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke: #4c9bff; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 602.489776 170.735417 
+L 604.461543 175.242315 
+L 599.672964 174.115591 
+z
+" clip-path="url(#p36a691d524)" style="fill: #4c9bff; stroke: #4c9bff; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 572.4 276.036363 
+Q 589.032 276.036363 604.098752 276.036363 
+" clip-path="url(#p36a691d524)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #6e7681; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 599.698752 273.836363 
+L 604.098752 276.036363 
+L 599.698752 278.236363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #6e7681; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #6e7681; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 24.6528 248.316363 
+L 155.4912 248.316363 
+Q 162.144 248.316363 162.144 241.663563 
+L 162.144 166.265163 
+Q 162.144 159.612363 155.4912 159.612363 
+L 24.6528 159.612363 
+Q 18 159.612363 18 166.265163 
+L 18 241.663563 
+Q 18 248.316363 24.6528 248.316363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #322d20; stroke: #f2c14e; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 213.1488 187.332363 
+L 366.1632 187.332363 
+Q 372.816 187.332363 372.816 180.679563 
+L 372.816 110.825163 
+Q 372.816 104.172363 366.1632 104.172363 
+L 213.1488 104.172363 
+Q 206.496 104.172363 206.496 110.825163 
+L 206.496 180.679563 
+Q 206.496 187.332363 213.1488 187.332363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #322d20; stroke: #f2c14e; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 213.1488 314.844363 
+L 366.1632 314.844363 
+Q 372.816 314.844363 372.816 308.191563 
+L 372.816 238.337163 
+Q 372.816 231.684363 366.1632 231.684363 
+L 213.1488 231.684363 
+Q 206.496 231.684363 206.496 238.337163 
+L 206.496 308.191563 
+Q 206.496 314.844363 213.1488 314.844363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #322d20; stroke: #f2c14e; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 434.9088 170.700363 
+L 565.7472 170.700363 
+Q 572.4 170.700363 572.4 164.047562 
+L 572.4 99.737163 
+Q 572.4 93.084362 565.7472 93.084362 
+L 434.9088 93.084362 
+Q 428.256 93.084362 428.256 99.737163 
+L 428.256 164.047562 
+Q 428.256 170.700363 434.9088 170.700363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #17273c; stroke: #4c9bff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 612.3168 126.348363 
+L 743.1552 126.348363 
+Q 749.808 126.348363 749.808 119.695562 
+L 749.808 77.561163 
+Q 749.808 70.908363 743.1552 70.908363 
+L 612.3168 70.908363 
+Q 605.664 70.908363 605.664 77.561163 
+L 605.664 119.695562 
+Q 605.664 126.348363 612.3168 126.348363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #12302c; stroke: #2fd39a; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 612.3168 203.964363 
+L 743.1552 203.964363 
+Q 749.808 203.964363 749.808 197.311563 
+L 749.808 155.177163 
+Q 749.808 148.524363 743.1552 148.524363 
+L 612.3168 148.524363 
+Q 605.664 148.524363 605.664 155.177163 
+L 605.664 197.311563 
+Q 605.664 203.964363 612.3168 203.964363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #12302c; stroke: #2fd39a; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 434.9088 325.932363 
+L 565.7472 325.932363 
+Q 572.4 325.932363 572.4 319.279563 
+L 572.4 232.793163 
+Q 572.4 226.140363 565.7472 226.140363 
+L 434.9088 226.140363 
+Q 428.256 226.140363 428.256 232.793163 
+L 428.256 319.279563 
+Q 428.256 325.932363 434.9088 325.932363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #34241f; stroke: #ff8a4c; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 612.3168 325.932363 
+L 743.1552 325.932363 
+Q 749.808 325.932363 749.808 319.279563 
+L 749.808 232.793163 
+Q 749.808 226.140363 743.1552 226.140363 
+L 612.3168 226.140363 
+Q 605.664 226.140363 605.664 232.793163 
+L 605.664 319.279563 
+Q 605.664 325.932363 612.3168 325.932363 
+z
+" clip-path="url(#p36a691d524)" style="fill: #161b22; stroke: #6e7681; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #e6edf3; font: 700 14px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="28.233125" transform="rotate(-0 18 28.233125)">Power distribution (as built)</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.425366" transform="rotate(-0 18 42.425366)">Solid = visible on the car / in the code. Dashed = still to be confirmed (see docs/open-items.md H5).</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="197.275137" transform="rotate(-0 90.072 197.275137)">2 × 7.4 V LiPo (2S)</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="208.059994" transform="rotate(-0 90.072 208.059994)">8.4 V full → ~6.6 V empty</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="217.8279" transform="rotate(-0 90.072 217.8279)">capacity: TODO</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="227.405025" transform="rotate(-0 90.072 227.405025)">switch / fuse: TODO</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="138.894387" transform="rotate(-0 289.656 138.894387)">Buck converter A</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="149.9139" transform="rotate(-0 289.656 149.9139)">adjustable CC/CV</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="159.6159" transform="rotate(-0 289.656 159.6159)">V/A display</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="169.3179" transform="rotate(-0 289.656 169.3179)">set to 5.0 V (TODO confirm)</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="266.406388" transform="rotate(-0 289.656 266.406388)">Buck converter B</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="277.4259" transform="rotate(-0 289.656 277.4259)">adjustable CC/CV</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="287.1279" transform="rotate(-0 289.656 287.1279)">V/A display</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="296.8299" transform="rotate(-0 289.656 296.8299)">set to 5.0 V (TODO confirm)</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="129.330987" transform="rotate(-0 500.328 129.330987)">Raspberry Pi 5</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="140.225625" transform="rotate(-0 500.328 140.225625)">5 V, sized for 5 A</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="150.0525" transform="rotate(-0 500.328 150.0525)">(official 27 W supply spec)</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="96.066988" transform="rotate(-0 677.736 96.066988)">Pico 2 + sensors</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="106.676" transform="rotate(-0 677.736 106.676)">5 V via USB from Pi 5</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="116.378" transform="rotate(-0 677.736 116.378)">3V3 rail → ToF/IMU/colour</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="177.979588" transform="rotate(-0 677.736 177.979588)">Camera · Sense HAT</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="188.5886" transform="rotate(-0 677.736 188.5886)">from Pi 5 CSI / header</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="264.881788" transform="rotate(-0 500.328 264.881788)">DYNAMIXEL bus power</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="275.633613" transform="rotate(-0 500.328 275.633613)">XL330 ID 1 drive</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="285.335613" transform="rotate(-0 500.328 285.335613)">XL330 ID 2 steering</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="295.037613" transform="rotate(-0 500.328 295.037613)">3.7–6.0 V, 5.0 V rec.</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="304.861113" transform="rotate(-0 500.328 304.861113)">(U2D2 carries data only)</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="269.178388" transform="rotate(-0 677.736 269.178388)">Worst case on DXL bus</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="279.930213" transform="rotate(-0 677.736 279.930213)">2 × 1.47 A stall @ 5 V</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="289.632213" transform="rotate(-0 677.736 289.632213)">= 2.94 A → 14.7 W</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="299.334213" transform="rotate(-0 677.736 299.334213)">converter limit must exceed it</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 349.352463)">Why two converters: motor current steps (stall, reversing) must not pull the Pi 5 rail down;</text>
+    <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 357.607488)">a separate rail keeps a brown-out on the motor side from rebooting the computer. Assignment of A/B to loads: TODO confirm.</text>
+   </g>
+   <g id="text_33">
+    <g id="patch_17">
+     <path d="M 394.901109 136.388763 
+L 406.170891 136.388763 
+Q 407.340891 136.388763 407.340891 135.218763 
+L 407.340891 128.112231 
+Q 407.340891 126.942231 406.170891 126.942231 
+L 394.901109 126.942231 
+Q 393.731109 126.942231 393.731109 128.112231 
+L 393.731109 135.218763 
+Q 393.731109 136.388763 394.901109 136.388763 
+z
+" style="fill: #0d1117"/>
+    </g>
+    <text style="fill: #9da7b3; font: 7.8px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="400.536" y="133.681919" transform="rotate(-0 400.536 133.681919)">5 V</text>
+   </g>
+   <g id="text_34">
+    <g id="patch_18">
+     <path d="M 394.901109 274.988763 
+L 406.170891 274.988763 
+Q 407.340891 274.988763 407.340891 273.818763 
+L 407.340891 266.712231 
+Q 407.340891 265.542231 406.170891 265.542231 
+L 394.901109 265.542231 
+Q 393.731109 265.542231 393.731109 266.712231 
+L 393.731109 273.818763 
+Q 393.731109 274.988763 394.901109 274.988763 
+z
+" style="fill: #0d1117"/>
+    </g>
+    <text style="fill: #9da7b3; font: 7.8px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="400.536" y="272.281919" transform="rotate(-0 400.536 272.281919)">5 V</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p36a691d524">
+   <rect x="18" y="48.732363" width="731.808" height="321.552"/>
+  </clipPath>
+ </defs>
+</svg>

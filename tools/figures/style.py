@@ -1,9 +1,10 @@
 """Shared look for every generated figure (palette, fonts, box/arrow helpers).
 
-Palette = the validated reference categorical order (blue, orange, aqua,
-yellow, magenta, green, violet, red). Text uses neutral ink, never series
-colours. Every figure is saved on an explicit light surface so it reads the
-same in GitHub light and dark themes.
+Dark theme matched to GitHub's dark mode (page background #0d1117), because
+the repository is read on GitHub where most of our readers use the dark UI.
+No figure has a white or light background. Series colours are brightened so
+they keep >= 4.5:1 contrast against the dark surface; text uses neutral ink,
+never series colours.
 """
 from pathlib import Path
 
@@ -11,32 +12,42 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import to_rgb  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 FIG_DIR = REPO / "docs" / "assets" / "figures"
 SCHEME_DIR = REPO / "schemes"
 
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-INK2 = "#52514e"
-MUTED = "#8a8984"
-RULE = "#d9d8d4"
+SURFACE = "#0d1117"   # GitHub dark page background
+PANEL = "#161b22"     # raised surface (lanes, vehicle body)
+INK = "#e6edf3"
+INK2 = "#9da7b3"
+MUTED = "#6e7681"
+RULE = "#30363d"
+GRID = "#21262d"
 
-BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
-MAGENTA, GREEN, VIOLET, RED = "#e87ba4", "#008300", "#6250d6", "#e34948"
+BLUE, ORANGE, AQUA, YELLOW = "#4c9bff", "#ff8a4c", "#2fd39a", "#f2c14e"
+MAGENTA, GREEN, VIOLET, RED = "#ff7eb6", "#56d364", "#a58bff", "#ff6b6b"
 SERIES = [BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED]
 
-# role -> (border, tint fill) for block diagrams
+
+def tint(colour, amount=0.16, base=SURFACE):
+    """Mix `amount` of `colour` into the dark surface -> dark tinted fill."""
+    c, b = to_rgb(colour), to_rgb(base)
+    return "#" + "".join(f"{round(255 * (b[i] + (c[i] - b[i]) * amount)):02x}" for i in range(3))
+
+
+# role -> (border, tinted dark fill) for block diagrams
 ROLE = {
-    "compute": (BLUE, "#e8f1fc"),
-    "sensor": (AQUA, "#e4f6ef"),
-    "actuator": (ORANGE, "#fdeee7"),
-    "power": (YELLOW, "#fdf3dc"),
-    "ui": (VIOLET, "#eeecfb"),
-    "software": (BLUE, "#e8f1fc"),
-    "neutral": (MUTED, "#f2f2f0"),
-    "todo": (RED, "#fdecec"),
+    "compute": (BLUE, tint(BLUE)),
+    "sensor": (AQUA, tint(AQUA)),
+    "actuator": (ORANGE, tint(ORANGE)),
+    "power": (YELLOW, tint(YELLOW)),
+    "ui": (VIOLET, tint(VIOLET)),
+    "software": (BLUE, tint(BLUE)),
+    "neutral": (MUTED, PANEL),
+    "todo": (RED, tint(RED, 0.12)),
 }
 
 plt.rcParams.update({
@@ -53,7 +64,7 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "axes.grid": True,
     "axes.axisbelow": True,
-    "grid.color": "#ecebe8",
+    "grid.color": GRID,
     "grid.linewidth": 0.8,
     "xtick.color": INK2,
     "ytick.color": INK2,

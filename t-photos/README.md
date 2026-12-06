@@ -2,7 +2,7 @@
 
 | File | Content |
 |---|---|
-| `official.jpg` | Official team photo: all members and the coach with the vehicle |
-| `funny.jpg` | Informal team photo (required by the WRO rules) |
+| `official.jpg` | Team photo at the WRO 2025 International Final, Singapore (26 Nov 2025) |
+| `funny.jpg` | Informal team photo (required by the WRO rules): **placeholder, TODO** |
 
-Both files are currently **placeholders**. See [`docs/photo-checklist.md`](../docs/photo-checklist.md).
+See [`docs/photo-checklist.md`](../docs/photo-checklist.md).

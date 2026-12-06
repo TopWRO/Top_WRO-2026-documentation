@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 # ==========================================================================
-# AFI_CUP_ORun.py - OBSTACLE CHALLENGE run script (competition entry point).
+# AFI_CUP_ORun.py - OBSTACLE CHALLENGE run script, V01 (superseded).
+# The competition entry point is now AFI_CUP_ORun_V02.py. In this V01 file the
+# team replaced the ai_run() laps with time.sleep(30) (2026-11-08) and
+# commented out the two wall calibrations, so it is used as a
+# parking-approach test: unpark, wait while the car is placed by hand, then
+# run the full parking sequence.
 # Sequence (CCW shown; CW is the exact mirror: right<->left, R2<->L2 and all
 # steering / heading signs flipped):
 #   1. build_robot(): open Pico serial + U2D2, camera, Sense HAT, detect CW/CCW,
 #      load the matching obstacle model.
 #   2. Leave the parking lot: gyro_turn / gyro_run S-manoeuvre.
-#   3. ai_run(stop_delta_deg=-1080): three laps driven by the CNN.
-#   4. Approach the parking section with gyro_run_tof / gyro_turn and
-#      re-calibrate the heading twice against straight walls
-#      (calibrate_gyro_from_side_wall at -1170 and -1080 deg).
+#   3. (laps replaced by time.sleep(30) in this version)
+#   4. Approach the parking section with gyro_run_tof / gyro_turn.
 #   5. gyro_single_tof_wall_run along the outer wall until the parking-lot
 #      wall is detected, then the gyro_turn / motor_run parallel-parking moves.
 # Run on the car:  python3 AFI_CUP_ORun.py   (MOTORS WILL MOVE)
@@ -122,7 +125,7 @@ def run_program(car, sense, run_clockwise):
     """
 
     car.reset_gyro()
-    time.sleep(4)
+    time.sleep(0.15)
 
     if run_clockwise == "CCW":
         car.gyro_turn(steer_cmd=-1,speed=0.15, target_angle_deg= -40,max_time=20.0)
@@ -130,19 +133,20 @@ def run_program(car, sense, run_clockwise):
         car.gyro_run(
             target_angle_deg=-40,
             speed=0.15,
-            run_time=2,
+            run_time=0.5,
             run_distance=3000
         )
         
         
-        car.gyro_turn(steer_cmd=1,speed=0.15, target_angle_deg= -20,max_time=20.0)
+        car.gyro_turn(steer_cmd=1,speed=0.15, target_angle_deg= -30,max_time=20.0)
         car.gyro_run(
             target_angle_deg=5,
             speed=-0.3,
             run_time=4,
             run_distance=3000
         )
-        car.ai_run(stop_delta_deg = -1080)
+        #car.ai_run(stop_delta_deg = -1055, color_swap = True)
+        time.sleep(30)
         
         
         car.gyro_run_tof(
@@ -170,7 +174,7 @@ def run_program(car, sense, run_clockwise):
             max_time=20.0
         )
         
-        car.calibrate_gyro_from_side_wall(wall_angle_deg = -1170)
+        #car.calibrate_gyro_from_side_wall(wall_angle_deg = -1170)
 
         car.gyro_run_tof(
             target_angle_deg=(-1080-90),
@@ -183,7 +187,7 @@ def run_program(car, sense, run_clockwise):
         car.gyro_run(
             target_angle_deg=-1170,
             speed=0.15,
-            run_time=2,
+            run_time=1,
             run_distance=500
         )
         
@@ -191,14 +195,14 @@ def run_program(car, sense, run_clockwise):
         car.gyro_turn(
             steer_cmd=1,
             speed=0.15,
-            target_angle_deg= (-1080-15),
+            target_angle_deg= (-1080+17),
             max_time=20.0
         )
         
         
 
         
-        car.calibrate_gyro_from_side_wall(wall_angle_deg = -1080)
+        #car.calibrate_gyro_from_side_wall(wall_angle_deg = -1080)
 
         
         print("[RUN] CCW Parking Program: RIGHT wall")

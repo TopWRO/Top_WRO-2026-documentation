@@ -10,7 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Polygon, Rectangle
 
-from style import AQUA, BLUE, INK, INK2, MUTED, ORANGE, REPO, RULE, SURFACE, YELLOW, save
+from style import (AQUA, BLUE, GREEN, GRID, INK, INK2, MAGENTA, MUTED, ORANGE, PANEL, RED, REPO, RULE,
+                   SURFACE, VIOLET, YELLOW, save)
 
 DATA = REPO / "docs" / "data"
 
@@ -34,7 +35,7 @@ def gain_schedule():
     e = np.linspace(-15, 15, 3001)
     for (name, gains), c in zip(GAINS.items(), (BLUE, ORANGE)):
         ax.plot(e, [wall_correction(x, gains) for x in e], color=c, lw=2, label=name)
-    ax.axvspan(-DEADBAND, DEADBAND, color="#ecebe8", lw=0)
+    ax.axvspan(-DEADBAND, DEADBAND, color=GRID, lw=0)
     for x in (MID, FAR):
         ax.axvline(x, color=RULE, lw=1, ls="--")
         ax.axvline(-x, color=RULE, lw=1, ls="--")
@@ -60,7 +61,7 @@ def wall_angle_geometry():
     ax.set_aspect("equal")
     ax.axis("off")
     wall_x = 10.0
-    ax.add_patch(Rectangle((wall_x, -3), 1.2, 30, fc="#3b3b38", ec="none"))
+    ax.add_patch(Rectangle((wall_x, -3), 1.2, 30, fc="#8b949e", ec="none"))
     ax.text(wall_x + 1.8, 25.5, "straight wall", fontsize=9, color=INK2, va="top")
     th = math.radians(12)        # illustrative body yaw relative to the wall
     d = 14.8
@@ -69,14 +70,14 @@ def wall_angle_geometry():
     n = np.array([math.cos(th), -math.sin(th)])      # right-hand normal (ray direction)
     L, W = 26, 13
     corners = [c + sx * W / 2 * n + sy * L / 2 * u for sx, sy in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
-    ax.add_patch(Polygon(corners, closed=True, fc="#f2f2f0", ec=INK2, lw=1.6))
+    ax.add_patch(Polygon(corners, closed=True, fc=PANEL, ec=INK2, lw=1.6))
     p1 = c + W / 2 * n + d / 2 * u   # R1 (front)
     p2 = c + W / 2 * n - d / 2 * u   # R2 (rear)
     for p, name in ((p1, "R1"), (p2, "R2")):
         t = (wall_x - p[0]) / n[0]
         q = p + t * n
         ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.8))
-        ax.plot(*p, "o", color=BLUE, ms=7, mec="white")
+        ax.plot(*p, "o", color=BLUE, ms=7, mec=SURFACE)
         ax.text(*(p + t / 2 * n + np.array([0, 0.9])), f"{name}", color=INK, fontsize=10,
                 fontweight="bold", ha="center")
     ax.annotate("", xy=p1 - 1.2 * n, xytext=p2 - 1.2 * n, arrowprops=dict(arrowstyle="<->", color=INK2))
@@ -135,19 +136,26 @@ def _dataset():
 def dataset_composition():
     d = _dataset()
     order = ["Obstacle CCW", "Obstacle CW", "Open CCW", "Open CW", "Unlabelled CW"]
-    vals = [d["groups"][k]["records"] for k in order]
-    tubs = [d["groups"][k]["tubs"] for k in order]
-    fig, ax = plt.subplots(figsize=(8.2, 3.6))
+    batches = [("summer", "Jul 29 – Aug 3 (first models)", BLUE),
+               ("nov-pr", "Nov 1 + 8 (after protocol fix)", ORANGE),
+               ("colour", "Nov 22 (colour-processed, Surprise Rule)", AQUA)]
+    fig, ax = plt.subplots(figsize=(8.6, 3.8))
     y = np.arange(len(order))[::-1]
-    ax.barh(y, vals, height=0.62, color=BLUE)
-    for yi, v, t in zip(y, vals, tubs):
-        ax.text(v + 1200, yi, f"{v:,}  ({t} tub{'s' if t > 1 else ''})", va="center", fontsize=9, color=INK)
+    left = np.zeros(len(order))
+    for key, lab, c in batches:
+        v = np.array([d["by_batch"].get(key, {}).get(k, 0) for k in order], float)
+        ax.barh(y, v, left=left, height=0.62, color=c, label=lab, edgecolor=SURFACE, linewidth=1.2)
+        left += v
+    tubs = [d["groups"][k]["tubs"] for k in order]
+    for yi, v, t in zip(y, left, tubs):
+        ax.text(v + 1500, yi, f"{int(v):,}  ({t} tub{'s' if t > 1 else ''})", va="center", fontsize=9, color=INK)
     ax.set_yticks(y, order)
-    ax.set_xlim(0, max(vals) * 1.25)
+    ax.set_xlim(0, left.max() * 1.3)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v / 1000:.0f}k"))
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("recorded frames (deleted frames excluded)")
-    ax.set_title(f"Training data: {d['total_records']:,} frames recorded with Recording_N02.py")
+    ax.set_title(f"Training data: {d['total_records']:,} frames in {len(d['tubs'])} DonkeyCar tubs")
+    ax.legend(fontsize=8, loc="lower right")
     save(fig, "dataset_composition")
 
 
@@ -198,7 +206,10 @@ def recording_sessions():
     ax.grid(axis="x", visible=False)
     ax.set_ylabel("frames")
     ax.set_title("Recording sessions (DonkeyCar session dates)")
-    ax.legend(ncol=3, fontsize=8, loc="upper left")
+    ax.legend(ncol=1, fontsize=8, loc="upper right")
+    ax.annotate("recorded through the pillar\ncolour processor", xy=(len(dates) - 1, bottom[-1]),
+                xytext=(len(dates) - 2.2, bottom.max() * 0.62), fontsize=8, color=AQUA, ha="center",
+                arrowprops=dict(arrowstyle="-|>", color=AQUA, lw=1))
     save(fig, "dataset_sessions")
 
 
@@ -207,7 +218,7 @@ def dev_timeline():
     hist = json.loads((DATA / "dev_history.json").read_text())
     fig, ax = plt.subplots(figsize=(9.6, 4.0))
     start, end = date(2025, 6, 1), date(2026, 12, 10)
-    labels = {"Top_WRO-2025-documentation": ("2025 documentation repo", BLUE),
+    labels = {"Top_WRO-2025-documentation": ("2025 documentation repo (also edited in 2026)", BLUE),
               "wro-fe-2026": ("2026 development repo", ORANGE)}
     weeks = {}
     for repo, commits in hist.items():
@@ -223,11 +234,13 @@ def dev_timeline():
     events = [(date(2025, 7, 15), "US National\nChampionship (Jul 2025)"),
               (date(2025, 11, 15), "World Finals,\nSingapore (Nov 2025)"),
               (date(2026, 7, 31), "training data\nrecorded (Jul 29–Aug 3)"),
-              (date(2026, 10, 11), "wro-fe-2026 repo\ncreated (Oct 11)")]
+              (date(2026, 10, 11), "wro-fe-2026 repo\ncreated (Oct 11)"),
+              (date(2026, 11, 9), "Surprise Rule\nannounced (Nov 9)")]
     ymax = max(max(v.values()) for v in weeks.values()) * 1.6
-    for x, t in events:
+    levels = [0.97, 0.97, 0.97, 0.74, 0.51]           # stagger the close-together 2026 labels
+    for (x, t), lv in zip(events, levels):
         ax.axvline(x, color=MUTED, lw=1, ls="--", zorder=0)
-        ax.text(x, ymax * 0.97, t, ha="center", va="top", fontsize=7.8, color=INK2,
+        ax.text(x, ymax * lv, t, ha="right" if lv < 0.9 else "center", va="top", fontsize=7.8, color=INK2,
                 bbox=dict(boxstyle="round,pad=0.2", fc=SURFACE, ec="none"))
     ax.set_xlim(start, end)
     ax.set_ylim(0, ymax)

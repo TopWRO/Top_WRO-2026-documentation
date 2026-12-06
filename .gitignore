@@ -7,7 +7,7 @@ venv/
 
 # DonkeyCar tub data (never commit - recorded on the car, hundreds of MB)
 /data/
-data_*/
+/data_*/          # tubs at the repo root only (src/pi5/data_collection/ is code!)
 tub_*/
 *.catalog
 *.catalog_manifest
