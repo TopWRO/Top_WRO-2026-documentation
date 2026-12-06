@@ -21,6 +21,7 @@ FILES = {  # file -> lighten near-black ink? (or (lighten, white threshold))
     "raspberry_pi_5.jpg": False,
     "sense_hat.jpg": False,
     "raspberry_pi_pico.jpg": (False, 214, (515, 110, 645, 230)),   # box protects the silver USB socket
+    "u2d2.jpg": (False, 240),           # clear case: only near-white counts as background
     "donkeycar_logo.png": True,
     "tensorflow_logo.png": False,
 }

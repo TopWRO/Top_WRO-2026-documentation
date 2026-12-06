@@ -26,7 +26,7 @@ def system_topology():
     box(ax, 34, 8, 28, 16, "Power distribution", ["battery → 2 × adjustable buck", "converter (CC/CV, V/A display)", "→ 5 V rails: Pi 5 · DXL bus", "(voltages / currents: TODO)"], "power", dashed=True, line_size=7.6)
     box(ax, 70, 28, 30, 25, "Raspberry Pi 5", ["DonkeyCar CNN @ 15 Hz", "UnifiedRobotIO @ 20 Hz", "motion primitives @ 20 Hz",
                                                 "Python 3 · venv"], "compute", title_size=11)
-    box(ax, 70, 59, 30, 13, "Camera (CSI)", ["IMX219 8 MP · 175° wide-angle", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor")
+    box(ax, 70, 59, 30, 13, "Camera (CSI)", ["LoveRPi 5 MP · 170° wide-angle", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor")
     box(ax, 70, 8, 30, 12, "Sense HAT", ["joystick: CW/CCW confirm", "8 × 8 LED: status"], "ui")
     box(ax, 108, 35, 24, 11, "ROBOTIS U2D2", ["USB ↔ TTL, 57600 bps"], "actuator")
     box(ax, 108, 55, 24, 15, "XL330-M288-T  ID 1", ["drive · velocity mode", "1 : 3 to the wheels", "odometry 4096 /rev"], "actuator")

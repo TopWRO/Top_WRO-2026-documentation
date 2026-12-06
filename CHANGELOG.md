@@ -45,6 +45,7 @@ Pi 4, RC motor + ESC, RC servo via PCA9685, WT901 gyroscope, DonkeyCar CNN.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Review 02: every image row has at most two pictures; product photos next to their descriptions (BNO085, camera module, XL330 front and side, U2D2, Pico); camera corrected to LoveRPi 5 MP 170° |
 | 2026-12-06 | Pico product photo (dark background) in the hardware gallery and §5.5 |
 | 2026-12-06 | Coach photo added to the team section |
 | 2026-12-06 | Official team photo (2026) and team fun photo (one per member) added |

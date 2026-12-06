@@ -86,7 +86,7 @@ colour, so the network keeps seeing the situation it was trained for.
 | Drive | DYNAMIXEL XL330-M288-T, velocity mode, 1 : 3 gear-up, rear wheels |
 | Steering | DYNAMIXEL XL330-M288-T, position mode, ±40°, front wheels |
 | Chassis | LEGO Technic beams, pins and axles |
-| Vision | IMX219 8 MP, 175° wide-angle (CSI), 320 × 240 → 160 × 120, locked exposure |
+| Vision | LoveRPi 5 MP camera, 170° wide-angle lens (CSI), 320 × 240 → 160 × 120, locked exposure |
 | Distance | 6 × ToF (1 × VL53L4CX, 5 × VL53L4CD) |
 | Heading | BNO085 (UART-RVC), unwrapped continuous yaw |
 | Floor colour | TCS34725 with LED |
@@ -113,27 +113,35 @@ diagram. All photos were taken on 2026-12-06 with the parts installed.
 
 <table>
   <tr>
-    <td align="center" width="25%"><b>Raspberry Pi 5</b> + <b>Sense HAT</b><br><img src="docs/assets/photos/sense_hat_installed.jpg" width="200" alt="Raspberry Pi 5 with Sense HAT"></td>
-    <td align="center" width="25%"><b>Camera (CSI)</b><br>IMX219 175°<br><img src="docs/assets/photos/camera_mount.jpg" width="200" alt="Camera on the front mast"></td>
-    <td align="center" width="25%"><b>6 × ToF distance</b><br>(L1 shown, VL53L4CD)<br><img src="docs/assets/photos/tof_installed.jpg" width="200" alt="Side ToF sensor"></td>
-    <td align="center" width="25%"><b>Power distribution</b><br>3 × 18650 battery holder<br><img src="docs/assets/photos/battery.jpg" width="200" alt="Battery holder"></td>
+    <td align="center" width="50%"><b>Raspberry Pi 5</b> + <b>Sense HAT</b><br>installed<br><img src="docs/assets/photos/sense_hat_installed.jpg" width="400" alt="Raspberry Pi 5 with Sense HAT"></td>
+    <td align="center" width="50%"><b>Camera (CSI)</b><br>LoveRPi 5 MP, 170°, on the front mast<br><img src="docs/assets/photos/camera_mount.jpg" width="400" alt="Camera on the front mast"></td>
   </tr>
   <tr>
-    <td align="center"><b>Power distribution</b><br>2 × buck converter<br><img src="docs/assets/photos/power.jpg" width="200" alt="Buck converters"></td>
-    <td align="center"><b>XL330-M288-T ID 2</b><br>steering<br><img src="docs/assets/photos/steering.jpg" width="200" alt="Steering servo and linkage"></td>
-    <td align="center"><b>XL330-M288-T ID 1</b><br>drive, rear differential<br><img src="docs/assets/photos/drivetrain.jpg" width="200" alt="Rear drive axle"></td>
-    <td align="center"><b>TCS34725 colour</b><br><br><img src="docs/assets/photos/color_sensor.jpg" width="200" alt="Colour sensor"></td>
+    <td align="center" width="50%"><b>6 × ToF distance</b><br>L1 shown (VL53L4CD), installed<br><img src="docs/assets/photos/tof_installed.jpg" width="400" alt="Side ToF sensor"></td>
+    <td align="center" width="50%"><b>TCS34725 colour</b><br>installed<br><img src="docs/assets/photos/color_sensor.jpg" width="400" alt="Colour sensor"></td>
   </tr>
   <tr>
-    <td align="center"><b>Raspberry Pi Pico 2</b><br>product photo<br><img src="docs/assets/components/raspberry_pi_pico.jpg" width="200" alt="Raspberry Pi Pico"></td>
-    <td colspan="3"></td>
+    <td align="center" width="50%"><b>XL330-M288-T ID 2</b><br>steering, underside<br><img src="docs/assets/photos/steering.jpg" width="400" alt="Steering servo and linkage"></td>
+    <td align="center" width="50%"><b>XL330-M288-T ID 1</b><br>drive, rear differential, underside<br><img src="docs/assets/photos/drivetrain.jpg" width="400" alt="Rear drive axle"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Power distribution</b><br>3 × 18650 battery holder<br><img src="docs/assets/photos/battery.jpg" width="400" alt="Battery holder"></td>
+    <td align="center" width="50%"><b>Power distribution</b><br>2 × buck converter<br><img src="docs/assets/photos/power.jpg" width="400" alt="Buck converters"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Raspberry Pi Pico 2</b><br>product photo<br><img src="docs/assets/components/raspberry_pi_pico.jpg" width="340" alt="Raspberry Pi Pico"></td>
+    <td align="center" width="50%"><b>BNO085 IMU</b><br>product photo (Adafruit 4754)<br><img src="docs/assets/components/bno085.jpg" width="340" alt="Adafruit BNO085"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>ROBOTIS U2D2</b><br>product photo<br><img src="docs/assets/components/u2d2.jpg" width="340" alt="ROBOTIS U2D2"></td>
+    <td align="center" width="50%"><b>XL330-M288-T</b><br>product photo<br><img src="docs/assets/components/dynamixel_xl330.jpg" width="300" alt="DYNAMIXEL XL330-M288-T"></td>
   </tr>
 </table>
 
 What the camera actually sees is shown in §6.7 (real 160 × 120 training frames), and the car
-driving is in the two videos in §3. The Pico is shown as a product photo (the board pictured is
-a Pico H; the Pico 2 has the same shape and pinout). Close-ups of the installed Pico 2, the
-BNO085 and the U2D2 are still to be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
+driving is in the two videos in §3. The Pico 2, the BNO085 and the U2D2 sit inside the frame and
+are shown as product photos (the Pico pictured is a Pico H; the Pico 2 has the same shape and
+pinout). Close-ups of these three parts on the car are still to be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -146,12 +154,14 @@ BNO085 and the U2D2 are still to be taken ([`docs/photo-checklist.md`](docs/phot
 
 ### Members
 
-<table align="center">
+<table>
   <tr>
-    <td align="center"><img src="t-photos/zhengyi.jpg" height="300" alt="Zhengyi Jin with the 2026 car"><br><sub>Zhengyi Jin with the 2026 car</sub></td>
-    <td align="center"><img src="t-photos/hanyu.jpg" height="300" alt="Hanyu Liu"><br><sub>Hanyu Liu</sub></td>
-    <td align="center"><img src="t-photos/ruling_2.jpg" height="300" alt="Ruling Liu at the competition"><br><sub>Ruling Liu at the competition</sub></td>
-    <td align="center"><img src="t-photos/coach.jpg" height="300" alt="Coach Fei Guo"><br><sub>Fei Guo (coach)</sub></td>
+    <td align="center" width="50%"><img src="t-photos/zhengyi.jpg" height="320" alt="Zhengyi Jin with the 2026 car"><br><sub>Zhengyi Jin with the 2026 car</sub></td>
+    <td align="center" width="50%"><img src="t-photos/hanyu.jpg" height="320" alt="Hanyu Liu"><br><sub>Hanyu Liu</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="t-photos/ruling_2.jpg" height="320" alt="Ruling Liu at the competition"><br><sub>Ruling Liu at the competition</sub></td>
+    <td align="center" width="50%"><img src="t-photos/coach.jpg" height="320" alt="Coach Fei Guo"><br><sub>Fei Guo (coach)</sub></td>
   </tr>
 </table>
 
@@ -171,11 +181,14 @@ Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**.
 
 ### Team fun photo
 
-<table align="center">
+<table>
   <tr>
-    <td align="center"><img src="t-photos/funny_zhengyi.jpg" height="320" alt="Team fun photo: Zhengyi Jin"><br><sub><b>Team fun photo</b>: Zhengyi Jin</sub></td>
-    <td align="center"><img src="t-photos/funny_hanyu.jpg" height="320" alt="Team fun photo: Hanyu Liu"><br><sub><b>Team fun photo</b>: Hanyu Liu</sub></td>
-    <td align="center"><img src="t-photos/funny_ruling.jpg" height="320" alt="Team fun photo: Ruling Liu"><br><sub><b>Team fun photo</b>: Ruling Liu</sub></td>
+    <td align="center" width="50%"><img src="t-photos/funny_zhengyi.jpg" height="360" alt="Team fun photo: Zhengyi Jin"><br><sub><b>Team fun photo</b>: Zhengyi Jin</sub></td>
+    <td align="center" width="50%"><img src="t-photos/funny_hanyu.jpg" height="360" alt="Team fun photo: Hanyu Liu"><br><sub><b>Team fun photo</b>: Hanyu Liu</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="t-photos/funny_ruling.jpg" height="360" alt="Team fun photo: Ruling Liu"><br><sub><b>Team fun photo</b>: Ruling Liu</sub></td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -185,21 +198,23 @@ Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**.
 
 <table>
   <tr>
-    <td align="center"><b>Front</b><br><img src="v-photos/front.jpg" width="280"></td>
-    <td align="center"><b>Back</b><br><img src="v-photos/back.jpg" width="280"></td>
-    <td align="center"><b>Top</b> (front points right)<br><img src="v-photos/top.jpg" width="280"></td>
+    <td align="center" width="50%"><b>Front</b><br><img src="v-photos/front.jpg" width="330"></td>
+    <td align="center" width="50%"><b>Back</b><br><img src="v-photos/back.jpg" width="350"></td>
   </tr>
   <tr>
-    <td align="center"><b>Left</b><br><img src="v-photos/left.jpg" width="280"></td>
-    <td align="center"><b>Right</b><br><img src="v-photos/right.jpg" width="280"></td>
-    <td align="center"><b>Bottom</b> (car on its rear bumper, front at the top)<br><img src="v-photos/bottom.jpg" width="280"></td>
+    <td align="center" width="50%"><b>Left</b><br><img src="v-photos/left.jpg" width="400"></td>
+    <td align="center" width="50%"><b>Right</b><br><img src="v-photos/right.jpg" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Top</b> (front points right)<b></b><br><img src="v-photos/top.jpg" width="400"></td>
+    <td align="center" width="50%"><b>Bottom</b> (car on its rear bumper, front at the top)<b></b><br><img src="v-photos/bottom.jpg" width="330"></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center"><b>Front-left</b><br><img src="docs/assets/photos/overview_front_left.jpg" width="420"></td>
-    <td align="center"><b>Front-right</b><br><img src="docs/assets/photos/overview_front_right.jpg" width="420"></td>
+    <td align="center" width="50%"><b>Front-left</b><br><img src="docs/assets/photos/overview_front_left.jpg" width="400"></td>
+    <td align="center" width="50%"><b>Front-right</b><br><img src="docs/assets/photos/overview_front_right.jpg" width="400"></td>
   </tr>
 </table>
 
@@ -238,7 +253,7 @@ Every mobility decision below is checked against these limits:
 
 <table>
 <tr>
-<td width="240" align="center"><img src="docs/assets/components/dynamixel_xl330.jpg" width="220" alt="DYNAMIXEL XL330"></td>
+<td width="240" align="center"><img src="docs/assets/components/dynamixel_xl330.jpg" width="220" alt="DYNAMIXEL XL330-M288-T, front"><br><sub>front (horn side)</sub><br><br><img src="docs/assets/components/dynamixel_xl330_side.jpg" width="220" alt="DYNAMIXEL XL330-M288-T, side"><br><sub>side (3-pin TTL connector)</sub></td>
 <td>
 
 **ROBOTIS DYNAMIXEL XL330-M288-T, ID 1, velocity mode**
@@ -395,6 +410,21 @@ the front ToF centred on the bumper.
 
 ### 4.5 Motor control and odometry
 
+<table>
+<tr>
+<td width="240" align="center"><img src="docs/assets/components/u2d2.jpg" width="220" alt="ROBOTIS U2D2"><br><sub>ROBOTIS U2D2 (product photo)</sub></td>
+<td>
+
+**ROBOTIS U2D2: USB to DYNAMIXEL bus.** The Pi 5 reaches both XL330s through one U2D2 on
+`/dev/ttyUSB0`: USB on one side, the half-duplex TTL bus on the other (Protocol 2.0,
+57,600 bps). The U2D2 only carries data, it does **not** power the motors; the motor rail comes
+from its own buck converter (§5.2). It weighs about 9 g.
+[e-Manual](https://emanual.robotis.com/docs/en/parts/interface/u2d2/)
+
+</td>
+</tr>
+</table>
+
 A dedicated thread, `UnifiedRobotIO`, is the only code that talks to the U2D2. Every 50 ms it
 writes the newest steering target, writes the newest velocity target and reads the drive motor's
 multi-turn position. The position increments are integrated into **wheel-equivalent degrees**,
@@ -422,9 +452,8 @@ for the thread model.
 
 <table>
   <tr>
-    <td align="center"><b>Raspberry Pi 5 + Sense HAT</b> (installed)<br><img src="docs/assets/photos/sense_hat_installed.jpg" width="260"></td>
-    <td align="center"><b>Camera mount</b> (IMX219 175°, front mast)<br><img src="docs/assets/photos/camera_mount.jpg" width="260"></td>
-    <td align="center"><b>Side ToF</b> (VL53L4CD, installed)<br><img src="docs/assets/photos/tof_installed.jpg" width="260"></td>
+    <td align="center" width="50%"><b>Raspberry Pi 5 + Sense HAT</b> (installed)<br><img src="docs/assets/photos/sense_hat_installed.jpg" width="360"></td>
+    <td align="center" width="50%"><b>Camera mount</b> (LoveRPi 5 MP 170°, front mast)<br><img src="docs/assets/photos/camera_mount.jpg" width="380"></td>
   </tr>
 </table>
 
@@ -490,7 +519,7 @@ converter display during a full Obstacle run.
 
 <table>
 <tr><th>Sensor</th><th>Interface</th><th>Configuration in our code</th><th>Used for</th></tr>
-<tr><td><b>Camera</b> IMX219 8 MP, 175° wide-angle</td><td>CSI → Pi 5</td>
+<tr><td><b>Camera</b> LoveRPi 5 MP, 170° wide-angle</td><td>CSI → Pi 5</td>
 <td>320 × 240 @ 30 fps, resized to 160 × 120; AWB off with gains (1.2, 1.5), ISO 100, shutter 15 ms, exposure locked</td>
 <td>CNN input (laps, pillars), pillar heights</td></tr>
 <tr><td><b>VL53L4CX</b> ToF (F)</td><td>I2C1 @ 0x2A, XSHUT GP20</td>
@@ -505,6 +534,13 @@ converter display during a full Obstacle run.
 <td>joystick + 8 × 8 LED matrix</td><td>CW/CCW confirmation and start-up status</td></tr>
 </table>
 
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Camera</b>: LoveRPi 5 MP, 170° lens, module front<br><img src="docs/assets/components/camera_module.jpg" width="360" alt="Camera module front"><br><sub>CSI ribbon at the bottom; the wide lens sees both walls at once</sub></td>
+    <td align="center" width="50%"><b>BNO085 IMU</b>: Adafruit 4754 breakout<br><img src="docs/assets/components/bno085.jpg" width="360" alt="Adafruit BNO085 breakout"><br><sub>25.6 × 22.7 mm, 2.5 g; we use its UART-RVC mode (finished yaw at 100 Hz)</sub></td>
+  </tr>
+</table>
+
 **We chose X instead of Y because…**
 
 | Need | Chosen | Rejected | Reason |
@@ -513,7 +549,7 @@ converter display during a full Obstacle run.
 | wall distances | ToF | ultrasonic | the 100 mm high wall is a narrow target; ultrasonic cones (~30°) also see the floor and pillars |
 | front sensor | VL53L4CX | VL53L4CD | up to 6 m range (CD: 1.3 m) for long straights; same driver family and footprint |
 | heading | BNO085 (on-chip fusion, RVC) | Sense HAT gyro + ZUPT (2025) | the 2025 integration ran in a 300 Hz Pi thread and still drifted < 2°/min; the BNO085 fuses on-chip and sends finished yaw frames |
-| camera | 175° wide-angle | standard 62° lens | sees the inner and outer walls and the next pillar at the same time; the fisheye distortion is learned by the CNN and calibrated out of the pillar features (§6.8) |
+| camera | 170° wide-angle | standard 62° lens | sees the inner and outer walls and the next pillar at the same time; the fisheye distortion is learned by the CNN and calibrated out of the pillar features (§6.8) |
 | sensor timing | Pico 2 co-processor | GPIO/I2C on the Pi | Python threads on the Pi are not real-time; the Pico guarantees the round-robin timing |
 
 ### 5.4 Sensor placement from the field geometry
@@ -1074,7 +1110,7 @@ The full decision log (problem → options → decision → evidence) is in
 | 6 | Adafruit VL53L4CD ToF breakout | 5 | side and rear distances |
 | 7 | BNO085 IMU breakout (UART-RVC) | 1 | heading |
 | 8 | TCS34725 colour sensor with LED | 1 | floor colour |
-| 9 | IMX219 8 MP 175° wide-angle camera module (CSI) | 1 | vision |
+| 9 | LoveRPi 5 MP camera module, 170° wide-angle lens (CSI) | 1 | vision |
 | 10 | Raspberry Pi Sense HAT | 1 | joystick and LED user interface |
 | 11 | Adjustable CC/CV buck converter with V/A display | 2 | 5 V rails |
 | 12 | Molicel INR18650-P30B Li-ion cell (3.6 V, 2.85 Ah) + 3-cell holder | 3 | energy, 3S = 10.8 V, ≈ 31 Wh |
@@ -1185,6 +1221,9 @@ Released under the [MIT License](LICENSE).
 - Adafruit's VL53L4CD CircuitPython driver (MIT) and the MicroPython `I2CDevice` port by
   blobbybilb & BvngeeCord (MIT), used in [`src/pico2/`](src/pico2)
 - ROBOTIS [DYNAMIXEL SDK](https://github.com/ROBOTIS-GIT/DynamixelSDK)
+- Product photos (background darkened for GitHub's dark page): Raspberry Pi Pico and Raspberry
+  Pi 5 © Raspberry Pi Ltd; BNO085 breakout © Adafruit Industries; DYNAMIXEL XL330 and U2D2 ©
+  ROBOTIS ([e-Manual](https://emanual.robotis.com)). All other photos were taken by our team.
 - Repository structure inspired by previous WRO Future Engineers teams, notably
   [ejm22/WRO-FE-XX](https://github.com/ejm22/WRO-FE-XX) and
   [KMIDS-GFM](https://github.com/Chayanon-Ninyawee/KMIDS-GFM-Future-Engineer-2025)

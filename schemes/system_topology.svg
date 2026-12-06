@@ -450,7 +450,7 @@ z
     <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="489.24" y="89.335575" transform="rotate(-0 489.24 89.335575)">Camera (CSI)</text>
    </g>
    <g id="text_32">
-    <text style="fill: #9da7b3; font: 8.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="489.24" y="100.632713" transform="rotate(-0 489.24 100.632713)">IMX219 8 MP · 175° wide-angle</text>
+    <text style="fill: #9da7b3; font: 8.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="489.24" y="100.632713" transform="rotate(-0 489.24 100.632713)">LoveRPi 5 MP · 170° wide-angle</text>
    </g>
    <g id="text_33">
     <text style="fill: #9da7b3; font: 8.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="489.24" y="110.334713" transform="rotate(-0 489.24 110.334713)">320 × 240 → 160 × 120</text>

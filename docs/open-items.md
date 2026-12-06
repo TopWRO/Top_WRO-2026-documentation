@@ -17,7 +17,7 @@ Status legend: **done** · **partly** known · **open**
 | H3 | Rear differential: **yes** (underside photo). Still needed: gear teeth of the 1 : 3 stage | partly | README §4.2, drivetrain photo |
 | H4 | Linkage: horn, drop link and one transverse tie rod, parallel steering (underside photo). Still needed: real wheel angle at ±1 | partly | README §4.3 |
 | H5 | Battery: 3 × Molicel INR18650-P30B (3.6 V, 2.85 Ah) in a 3-cell holder, series assumed (3S, ≈ 31 Wh). Still needed: confirm series wiring, switch, fuse; which buck converter feeds which load, set voltage, current limit | partly | README §5.2, `power_tree` figure |
-| H6 | Camera: IMX219 8 MP 175° wide-angle (from the 2025 BOM; fisheye frames match). Confirm it is unchanged; mounting height and tilt | partly | README §5.3, BOM |
+| H6 | Camera: LoveRPi 5 MP, 170° wide-angle (team review 2026-12-06). Still needed: image sensor model, measured mounting height and tilt | partly | README §5.3, BOM |
 | H7 | Heights estimated from photos: side ToF ≈ 68 mm, front ≈ 50 mm, rear ≈ 60 mm, camera lens ≈ 160 mm, tilt ≈ 30°. Still needed: ruler values | partly | README §5.4 |
 | H8 | Sensor supply wiring (3V3 / 5 V / GND) on the Pico | open | `pico_wiring_pinout` diagram |
 | H9 | Colour sensor TCS34725: firmware checks chip ID 0x44 | done | README §5.3 |
