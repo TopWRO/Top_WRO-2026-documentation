@@ -887,8 +887,11 @@ flowchart LR
 | Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | centre 2016; wheel angle at ±1 **TODO** (H4) |
 | Open / Obstacle runs | run scripts + test log | success rate over N runs, lap times, parking: **TODO** (M4) |
 
-The AI loop logs its measured frequency and inference times on the car (`[ai_run PERF]` lines);
-the CLI prints every `[gyro_wall_cal]` result. These logs are the inputs for M3 and M5.
+The AI loop logs its measured frequency and work time on the car (`[ai_run PERF]` lines), the Pico
+reports ToF rates (`# STATS`) and every wall calibration prints its correction
+(`[gyro_wall_cal]`). [`tools/measure/parse_run_logs.py`](tools/measure/parse_run_logs.py) turns
+saved run logs into `docs/data/run_measurements.json`, a figure and a table for this section
+(procedure in [`open-items.md`](docs/open-items.md#measurements-car)).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1034,7 +1037,8 @@ version.
 │   ├── open-items.md        measurements still missing
 │   ├── data/                JSON behind every chart (dataset, git history, pillar model)
 │   └── assets/              figures, photos, component images
-└── tools/figures/       scripts that regenerate every figure (dark theme)
+├── tools/figures/       scripts that regenerate every figure (dark theme)
+└── tools/measure/       parse_run_logs.py: car logs → measured ToF rates, AI timing, wall-cal corrections
 ```
 
 Every figure can be rebuilt with `python3 tools/figures/make_all.py`

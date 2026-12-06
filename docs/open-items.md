@@ -33,6 +33,21 @@ Status legend: **done** · **partly** known · **open**
 | M5 | Heading error before / after `gyro_run` PI re-tune; wall-calibration corrections | `[gyro_wall_cal]` log lines |
 | M6 | Minimum turning radius | drive a full circle at steering ±1 |
 
+**Shortcut for M2, M3 and M5.** Save the console output of a run and of a `stats` session, then
+let [`tools/measure/parse_run_logs.py`](../tools/measure/parse_run_logs.py) extract the numbers:
+
+```bash
+# on the Pi (logs are git-ignored and stay local)
+python3 AFI_CUP_ORun_V02.py 2>&1 | tee ~/logs/orun_$(date +%m%d_%H%M).log
+python3 ../tools/pico_hub_test.py 2>&1 | tee ~/logs/stats_$(date +%m%d_%H%M).log    # type: stats
+# afterwards, from the repository root
+python3 tools/measure/parse_run_logs.py ~/logs/*.log
+```
+
+It writes `docs/data/run_measurements.json` and a dark `run_measurements` figure, and prints a
+Markdown table for README §8. Run the Obstacle script once with `color_swap=True` and once with
+`False` to measure the cost of the colour stage on the Pi.
+
 **Test log template** (copy into `other/test-log.md` and add one row per run):
 
 | Date | Script / version | Challenge | Dir. | Layout | Laps | Parking | Surprise pillar | Time | Notes |
