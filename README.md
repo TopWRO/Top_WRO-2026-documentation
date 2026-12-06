@@ -158,10 +158,18 @@ is [`t-photos/funny.jpg`](t-photos/funny.jpg) (**TODO**).
   </tr>
 </table>
 
-| Run | Video |
-|---|---|
-| Open Challenge | **TODO**, link in [`video/video.md`](video/video.md) |
-| Obstacle Challenge with parking | **TODO**, link in [`video/video.md`](video/video.md) |
+<table>
+  <tr>
+    <td align="center"><b>Open Challenge</b><br>
+      <a href="https://youtu.be/cFwS7pdmfbg"><img src="https://img.youtube.com/vi/cFwS7pdmfbg/hqdefault.jpg" width="400" alt="Open Challenge video"></a><br>
+      <a href="https://youtu.be/cFwS7pdmfbg">youtu.be/cFwS7pdmfbg</a></td>
+    <td align="center"><b>Obstacle Challenge with parking</b><br>
+      <a href="https://youtu.be/-YdJCILUiFs"><img src="https://img.youtube.com/vi/-YdJCILUiFs/hqdefault.jpg" width="400" alt="Obstacle Challenge video"></a><br>
+      <a href="https://youtu.be/-YdJCILUiFs">youtu.be/-YdJCILUiFs</a></td>
+  </tr>
+</table>
+
+Both links are also listed in [`video/video.md`](video/video.md).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

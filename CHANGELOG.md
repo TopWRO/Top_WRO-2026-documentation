@@ -45,6 +45,7 @@ Pi 4, RC motor + ESC, RC servo via PCA9685, WT901 gyroscope, DonkeyCar CNN.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Performance videos added (Open and Obstacle) |
 | 2026-12-05 | Synced `src/` to the v3.2 code (AST-verified); added the Surprise Rule (§6.8), systems-engineering (§9), power budget, sensor-placement and gear-ratio analysis; all figures regenerated in a dark theme; detail photos cut from the real vehicle photos; dataset statistics extended to 265,305 frames; test workflow and results; this changelog |
 | 2026-10-31 | Vehicle photos added |
 | 2026-10-31 | First full README, engineering journal, software document, figure pipeline |
