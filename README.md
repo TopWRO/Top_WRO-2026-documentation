@@ -134,8 +134,13 @@ be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 
 ## 2. Team
 
-<p align="center"><img src="t-photos/zhengyi.jpg" width="300" alt="Zhengyi Jin with the 2026 car"><br>
-<sub>Zhengyi Jin with the 2026 car (December 2026).</sub></p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="t-photos/zhengyi.jpg" height="300" alt="Zhengyi Jin with the 2026 car"><br><sub>Zhengyi Jin with the 2026 car</sub></td>
+    <td align="center"><img src="t-photos/ruling_2.jpg" height="300" alt="Ruling Liu at the competition"><br><sub>Ruling Liu at the competition</sub></td>
+    <td align="center"><img src="t-photos/ruling_1.jpg" height="300" alt="Ruling Liu"><br><sub>Ruling Liu</sub></td>
+  </tr>
+</table>
 
 | Member | School | Focus in the project |
 |---|---|---|
@@ -149,8 +154,7 @@ the 2025 season we won the **US National Championship (July 2025)** and competed
 International Final in Singapore (November 2025)**. In 2026 we competed at the **Chicago
 Affiliate Cup (August 2026)**, which is where the `AFI_CUP_*` file names come from, and
 qualified as part of the USA delegation (US Engineering League) for the **WRO International
-Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**. The team photos required by the
-rules are in [`t-photos/`](t-photos); the 2026 team photo and the fun photo are **TODO**.
+Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1092,7 +1096,7 @@ version.
 .
 ├── README.md            ← this document
 ├── CHANGELOG.md         versions and release notes
-├── t-photos/            team photos (official + fun)
+├── t-photos/            team member photos
 ├── v-photos/            six vehicle views + bottom
 ├── video/video.md       performance video links
 ├── schemes/             topology, power tree, pinout, sensor layout, parking geometry, control loop (PNG + SVG)

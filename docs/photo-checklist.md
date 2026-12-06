@@ -23,8 +23,6 @@ Export as JPEG and keep each file under 1 MB.
 | done | `v-photos/right.jpg` | full side profile; R1 / R2 visible |
 | done | `v-photos/top.jpg` | straight down; whole car in frame (front points right) |
 | done | `v-photos/bottom.jpg` | **required:** underside; car standing on its rear bumper, steering and differential visible |
-| partly | `t-photos/official.jpg` | team photo (current: WRO 2025 International Final, includes a former member). **Needed for 2026:** Zhengyi, Hanyu, Ruling + coach **with the vehicle** |
-| open | `t-photos/funny.jpg` | **required:** one informal team photo |
 
 ## Engineering details (used in the README)
 

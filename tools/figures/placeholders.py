@@ -19,7 +19,6 @@ PHOTOS = [
     ("v-photos/right.jpg", "Vehicle - right side", "Full side profile; R1 / R2 sensors visible; wheels straight"),
     ("v-photos/top.jpg", "Vehicle - top", "Straight down from ~60 cm; whole car in frame; cables tidy"),
     ("v-photos/bottom.jpg", "Vehicle - bottom", "Straight up; colour sensor (TCS34725) and drivetrain visible"),
-        ("t-photos/funny.jpg", "Team - fun photo", "Required by WRO: one informal team photo"),
     ("docs/assets/photos/drivetrain.jpg", "Detail - drivetrain", "DXL ID 1 + 1:3 gear train + rear axle; show gears/differential if present"),
     ("docs/assets/photos/steering.jpg", "Detail - steering", "DXL ID 2 + linkage, wheels at full lock (±40° command)"),
     ("docs/assets/photos/sensor_hub.jpg", "Detail - Pico 2 sensor hub", "Pico 2 + BNO085 + wiring; pin labels readable"),
