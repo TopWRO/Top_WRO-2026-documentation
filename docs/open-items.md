@@ -60,7 +60,7 @@ Markdown table for README §8. Run the Obstacle script once with `color_swap=Tru
 | T1 | Team members and coach (taken from the team page of Aug 2026): confirm for the 2026 event; add roles | partly |
 | T2 | Competitions 2026: Chicago Affiliate Cup (Aug, result?) → qualified for the International Final, San Juan, Dec 8–10 | partly |
 | T3 | Performance video links, Open + Obstacle → `video/video.md` | done 2026-12-06 |
-| T4 | Photos → [`photo-checklist.md`](photo-checklist.md): vehicle views and bottom view done; team section uses member photos | done |
+| T4 | Photos → [`photo-checklist.md`](photo-checklist.md): vehicle views, bottom view, official team photo and team fun photo done | done |
 
 ## Software
 

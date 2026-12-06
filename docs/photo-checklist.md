@@ -22,6 +22,8 @@ Export as JPEG and keep each file under 1 MB.
 | done | `v-photos/left.jpg` | full side profile; L1 / L2 visible |
 | done | `v-photos/right.jpg` | full side profile; R1 / R2 visible |
 | done | `v-photos/top.jpg` | straight down; whole car in frame (front points right) |
+| done | `t-photos/official.jpg` | official team photo, 2026 |
+| done | `t-photos/funny_*.jpg` | team fun photo, one per member |
 | done | `v-photos/bottom.jpg` | **required:** underside; car standing on its rear bumper, steering and differential visible |
 
 ## Engineering details (used in the README)

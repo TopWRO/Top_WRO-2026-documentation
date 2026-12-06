@@ -134,12 +134,18 @@ be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 
 ## 2. Team
 
+### Official team photo
+
+<p align="center"><img src="t-photos/official.jpg" width="680" alt="Official team photo"><br>
+<sub>From left: Ruling Liu, Hanyu Liu, Zhengyi Jin, with the 2026 car and our 2025 US National Champion flag.</sub></p>
+
+### Members
+
 <table align="center">
   <tr>
     <td align="center"><img src="t-photos/zhengyi.jpg" height="300" alt="Zhengyi Jin with the 2026 car"><br><sub>Zhengyi Jin with the 2026 car</sub></td>
     <td align="center"><img src="t-photos/hanyu.jpg" height="300" alt="Hanyu Liu"><br><sub>Hanyu Liu</sub></td>
     <td align="center"><img src="t-photos/ruling_2.jpg" height="300" alt="Ruling Liu at the competition"><br><sub>Ruling Liu at the competition</sub></td>
-    <td align="center"><img src="t-photos/ruling_1.jpg" height="300" alt="Ruling Liu"><br><sub>Ruling Liu</sub></td>
   </tr>
 </table>
 
@@ -156,6 +162,16 @@ International Final in Singapore (November 2025)**. In 2026 we competed at the *
 Affiliate Cup (August 2026)**, which is where the `AFI_CUP_*` file names come from, and
 qualified as part of the USA delegation (US Engineering League) for the **WRO International
 Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**.
+
+### Team fun photo
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="t-photos/funny_zhengyi.jpg" height="320" alt="Team fun photo: Zhengyi Jin"><br><sub><b>Team fun photo</b>: Zhengyi Jin</sub></td>
+    <td align="center"><img src="t-photos/funny_hanyu.jpg" height="320" alt="Team fun photo: Hanyu Liu"><br><sub><b>Team fun photo</b>: Hanyu Liu</sub></td>
+    <td align="center"><img src="t-photos/funny_ruling.jpg" height="320" alt="Team fun photo: Ruling Liu"><br><sub><b>Team fun photo</b>: Ruling Liu</sub></td>
+  </tr>
+</table>
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1097,7 +1113,7 @@ version.
 .
 ├── README.md            ← this document
 ├── CHANGELOG.md         versions and release notes
-├── t-photos/            team member photos
+├── t-photos/            official team photo, member photos, team fun photo
 ├── v-photos/            six vehicle views + bottom
 ├── video/video.md       performance video links
 ├── schemes/             topology, power tree, pinout, sensor layout, parking geometry, control loop (PNG + SVG)
