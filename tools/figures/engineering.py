@@ -33,8 +33,9 @@ ROUND_S = 180.0        # s, 3-minute round
 # Lap length on the corridor centre line: 4 sides of (3000 - corridor width) mm.
 LAP_WIDE, LAP_NARROW = 4 * 2.0, 4 * 2.4          # m (1000 mm / 600 mm corridors)
 # ---- our car -------------------------------------------------------------------
-D_WHEEL = 0.062        # m, rear wheel diameter: PHOTO ESTIMATE (scaled from the 25.4 mm
-                       # sensor breakouts in v-photos/left.jpg); confirm with calipers
+D_WHEEL = 0.0624       # m, rear wheel diameter: LEGO tyre 62.4 x 20 (size moulded on the
+                       # tyre wall, readable in v-photos/left.jpg)
+MASS_EST = 0.9         # kg, ESTIMATE from the component masses (README 4.4); weigh to confirm
 C_RR = 0.03            # rolling-resistance coefficient, rubber on printed mat (assumed)
 A_DES = 1.0            # m/s², design acceleration we want to be able to reach
 
@@ -70,6 +71,10 @@ def gear_ratio_tradeoff():
     a2.text(1.05, need + 0.3, f"need: 1.5 kg (rule max), rolling + {A_DES:.0f} m/s² = {need:.1f} N", ha="left",
             va="bottom", fontsize=7.6, color=YELLOW)
     a2.text(1.05, roll + 0.15, f"rolling only = {roll:.2f} N", ha="left", fontsize=7.6, color=INK2)
+    est = MASS_EST * 9.81 * C_RR + MASS_EST * A_DES
+    a2.axhline(est, color=GREEN, lw=1.2, ls=":")
+    a2.text(4.95, est - 0.25, f"our car ≈ {MASS_EST} kg (est.): {est:.1f} N", ha="right", va="top",
+            fontsize=7.6, color=GREEN)
     a2.set_xlabel("gear-up G")
     a2.set_ylabel("tractive force  F  [N]")
     a2.set_title("Force: what the gear-up costs")
@@ -78,7 +83,7 @@ def gear_ratio_tradeoff():
     for ax in (a1, a2):
         ax.axvline(3, color=INK, lw=1.2, alpha=0.7)
         ax.text(3.05, ax.get_ylim()[1] * 0.93, "our G = 3", fontsize=8.5, color=INK, fontweight="bold")
-    fig.suptitle("Drive sizing: DYNAMIXEL XL330-M288-T at 5 V, D ≈ 62 mm (photo estimate)",
+    fig.suptitle("Drive sizing: DYNAMIXEL XL330-M288-T at 5 V, LEGO tyre D = 62.4 mm",
                  x=0.06, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout()
     save(fig, "gear_ratio_tradeoff")
@@ -246,8 +251,8 @@ def parking_geometry():
 def power_tree():
     fig, ax = canvas(132, 58, "Power distribution (as built)",
                      "Solid = visible on the car / in the code. Dashed = still to be confirmed (see docs/open-items.md H5).")
-    box(ax, 0, 22, 26, 16, "2 × 7.4 V LiPo (2S)", ["8.4 V full → ~6.6 V empty", "capacity: TODO", "switch / fuse: TODO"],
-        "power", line_size=7.4)
+    box(ax, 0, 20, 26, 20, "3 × 18650 Li-ion (3S)", ["Molicel INR18650-P30B", "12.6 V full · 10.8 V nom.",
+        "2.85 Ah ≈ 31 Wh", "switch / fuse: TODO"], "power", line_size=7.4)
     box(ax, 34, 33, 30, 15, "Buck converter A", ["adjustable CC/CV", "V/A display", "set to 5.0 V (TODO confirm)"],
         "power", line_size=7.4)
     box(ax, 34, 10, 30, 15, "Buck converter B", ["adjustable CC/CV", "V/A display", "set to 5.0 V (TODO confirm)"],

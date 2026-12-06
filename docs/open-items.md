@@ -13,12 +13,12 @@ Status legend: **done** · **partly** known · **open**
 | # | Item | Status | Used in |
 |---|---|:---:|---|
 | H1 | Chassis: LEGO Technic (seen in photos). Still needed: parts list or Studio/LDraw file | partly | README §4.4, `models/` |
-| H2 | Length, width, height, wheelbase, track, mass; **rear-wheel diameter by calipers** (photo estimate 62 mm) | partly | README §4.1–4.4, gear-ratio figure (`D_WHEEL` in `tools/figures/engineering.py`) |
-| H3 | How the 1 : 3 gear-up is built (gear teeth); differential yes/no | open | README §4.2, drivetrain photo |
-| H4 | Steering linkage type (Ackermann / parallel) and real wheel angle at ±1 | open | README §4.3 |
-| H5 | Battery: 2 × 7.4 V LiPo (2S). Still needed: capacity (mAh), series/parallel connection, switch, fuse; which buck converter feeds which load, set voltage, current limit | partly | README §5.2, `power_tree` figure |
+| H2 | Rear wheel D = 62.4 mm and front 30.4 mm (sizes moulded on the LEGO tyres). Estimated from photos: ≈ 230 × 120 × 200 mm, wheelbase ≈ 110 mm, track ≈ 95 / 90 mm, mass ≈ 0.9 kg (sum of parts). Still needed: ruler and scale values | partly | README §4.1–4.4, gear-ratio figure (`D_WHEEL` in `tools/figures/engineering.py`) |
+| H3 | Rear differential: **yes** (underside photo). Still needed: gear teeth of the 1 : 3 stage | partly | README §4.2, drivetrain photo |
+| H4 | Linkage: horn, drop link and one transverse tie rod, parallel steering (underside photo). Still needed: real wheel angle at ±1 | partly | README §4.3 |
+| H5 | Battery: 3 × Molicel INR18650-P30B (3.6 V, 2.85 Ah) in a 3-cell holder, series assumed (3S, ≈ 31 Wh). Still needed: confirm series wiring, switch, fuse; which buck converter feeds which load, set voltage, current limit | partly | README §5.2, `power_tree` figure |
 | H6 | Camera: IMX219 8 MP 175° wide-angle (from the 2025 BOM; fisheye frames match). Confirm it is unchanged; mounting height and tilt | partly | README §5.3, BOM |
-| H7 | Mounting height of each ToF and of the camera | open | README §5.4 |
+| H7 | Heights estimated from photos: side ToF ≈ 68 mm, front ≈ 50 mm, rear ≈ 60 mm, camera lens ≈ 160 mm, tilt ≈ 30°. Still needed: ruler values | partly | README §5.4 |
 | H8 | Sensor supply wiring (3V3 / 5 V / GND) on the Pico | open | `pico_wiring_pinout` diagram |
 | H9 | Colour sensor TCS34725: firmware checks chip ID 0x44 | done | README §5.3 |
 

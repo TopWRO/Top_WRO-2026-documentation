@@ -99,15 +99,15 @@ z
 " clip-path="url(#p36a691d524)" style="fill: #6e7681; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #6e7681; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
-    <path d="M 24.6528 248.316363 
-L 155.4912 248.316363 
-Q 162.144 248.316363 162.144 241.663563 
-L 162.144 166.265163 
-Q 162.144 159.612363 155.4912 159.612363 
-L 24.6528 159.612363 
-Q 18 159.612363 18 166.265163 
-L 18 241.663563 
-Q 18 248.316363 24.6528 248.316363 
+    <path d="M 24.6528 259.404363 
+L 155.4912 259.404363 
+Q 162.144 259.404363 162.144 252.751563 
+L 162.144 155.177163 
+Q 162.144 148.524363 155.4912 148.524363 
+L 24.6528 148.524363 
+Q 18 148.524363 18 155.177163 
+L 18 252.751563 
+Q 18 259.404363 24.6528 259.404363 
 z
 " clip-path="url(#p36a691d524)" style="fill: #322d20; stroke: #f2c14e; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
@@ -209,97 +209,100 @@ z
     <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.425366" transform="rotate(-0 18 42.425366)">Solid = visible on the car / in the code. Dashed = still to be confirmed (see docs/open-items.md H5).</text>
    </g>
    <g id="text_3">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="197.275137" transform="rotate(-0 90.072 197.275137)">2 × 7.4 V LiPo (2S)</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="192.978537" transform="rotate(-0 90.072 192.978537)">3 × 18650 Li-ion (3S)</text>
    </g>
    <g id="text_4">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="208.059994" transform="rotate(-0 90.072 208.059994)">8.4 V full → ~6.6 V empty</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="203.704425" transform="rotate(-0 90.072 203.704425)">Molicel INR18650-P30B</text>
    </g>
    <g id="text_5">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="217.8279" transform="rotate(-0 90.072 217.8279)">capacity: TODO</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="213.406425" transform="rotate(-0 90.072 213.406425)">12.6 V full · 10.8 V nom.</text>
    </g>
    <g id="text_6">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="227.405025" transform="rotate(-0 90.072 227.405025)">switch / fuse: TODO</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="223.108425" transform="rotate(-0 90.072 223.108425)">2.85 Ah ≈ 31 Wh</text>
    </g>
    <g id="text_7">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="138.894387" transform="rotate(-0 289.656 138.894387)">Buck converter A</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="232.810425" transform="rotate(-0 90.072 232.810425)">switch / fuse: TODO</text>
    </g>
    <g id="text_8">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="149.9139" transform="rotate(-0 289.656 149.9139)">adjustable CC/CV</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="138.894387" transform="rotate(-0 289.656 138.894387)">Buck converter A</text>
    </g>
    <g id="text_9">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="159.6159" transform="rotate(-0 289.656 159.6159)">V/A display</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="149.9139" transform="rotate(-0 289.656 149.9139)">adjustable CC/CV</text>
    </g>
    <g id="text_10">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="169.3179" transform="rotate(-0 289.656 169.3179)">set to 5.0 V (TODO confirm)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="159.6159" transform="rotate(-0 289.656 159.6159)">V/A display</text>
    </g>
    <g id="text_11">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="266.406388" transform="rotate(-0 289.656 266.406388)">Buck converter B</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="169.3179" transform="rotate(-0 289.656 169.3179)">set to 5.0 V (TODO confirm)</text>
    </g>
    <g id="text_12">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="277.4259" transform="rotate(-0 289.656 277.4259)">adjustable CC/CV</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="266.406388" transform="rotate(-0 289.656 266.406388)">Buck converter B</text>
    </g>
    <g id="text_13">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="287.1279" transform="rotate(-0 289.656 287.1279)">V/A display</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="277.4259" transform="rotate(-0 289.656 277.4259)">adjustable CC/CV</text>
    </g>
    <g id="text_14">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="296.8299" transform="rotate(-0 289.656 296.8299)">set to 5.0 V (TODO confirm)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="287.1279" transform="rotate(-0 289.656 287.1279)">V/A display</text>
    </g>
    <g id="text_15">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="129.330987" transform="rotate(-0 500.328 129.330987)">Raspberry Pi 5</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="296.8299" transform="rotate(-0 289.656 296.8299)">set to 5.0 V (TODO confirm)</text>
    </g>
    <g id="text_16">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="140.225625" transform="rotate(-0 500.328 140.225625)">5 V, sized for 5 A</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="129.330987" transform="rotate(-0 500.328 129.330987)">Raspberry Pi 5</text>
    </g>
    <g id="text_17">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="150.0525" transform="rotate(-0 500.328 150.0525)">(official 27 W supply spec)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="140.225625" transform="rotate(-0 500.328 140.225625)">5 V, sized for 5 A</text>
    </g>
    <g id="text_18">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="96.066988" transform="rotate(-0 677.736 96.066988)">Pico 2 + sensors</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="150.0525" transform="rotate(-0 500.328 150.0525)">(official 27 W supply spec)</text>
    </g>
    <g id="text_19">
-    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="106.676" transform="rotate(-0 677.736 106.676)">5 V via USB from Pi 5</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="96.066988" transform="rotate(-0 677.736 96.066988)">Pico 2 + sensors</text>
    </g>
    <g id="text_20">
-    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="116.378" transform="rotate(-0 677.736 116.378)">3V3 rail → ToF/IMU/colour</text>
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="106.676" transform="rotate(-0 677.736 106.676)">5 V via USB from Pi 5</text>
    </g>
    <g id="text_21">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="177.979588" transform="rotate(-0 677.736 177.979588)">Camera · Sense HAT</text>
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="116.378" transform="rotate(-0 677.736 116.378)">3V3 rail → ToF/IMU/colour</text>
    </g>
    <g id="text_22">
-    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="188.5886" transform="rotate(-0 677.736 188.5886)">from Pi 5 CSI / header</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="177.979588" transform="rotate(-0 677.736 177.979588)">Camera · Sense HAT</text>
    </g>
    <g id="text_23">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="264.881788" transform="rotate(-0 500.328 264.881788)">DYNAMIXEL bus power</text>
+    <text style="fill: #9da7b3; font: 7px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="188.5886" transform="rotate(-0 677.736 188.5886)">from Pi 5 CSI / header</text>
    </g>
    <g id="text_24">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="275.633613" transform="rotate(-0 500.328 275.633613)">XL330 ID 1 drive</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="264.881788" transform="rotate(-0 500.328 264.881788)">DYNAMIXEL bus power</text>
    </g>
    <g id="text_25">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="285.335613" transform="rotate(-0 500.328 285.335613)">XL330 ID 2 steering</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="275.633613" transform="rotate(-0 500.328 275.633613)">XL330 ID 1 drive</text>
    </g>
    <g id="text_26">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="295.037613" transform="rotate(-0 500.328 295.037613)">3.7–6.0 V, 5.0 V rec.</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="285.335613" transform="rotate(-0 500.328 285.335613)">XL330 ID 2 steering</text>
    </g>
    <g id="text_27">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="304.861113" transform="rotate(-0 500.328 304.861113)">(U2D2 carries data only)</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="295.037613" transform="rotate(-0 500.328 295.037613)">3.7–6.0 V, 5.0 V rec.</text>
    </g>
    <g id="text_28">
-    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="269.178388" transform="rotate(-0 677.736 269.178388)">Worst case on DXL bus</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="304.861113" transform="rotate(-0 500.328 304.861113)">(U2D2 carries data only)</text>
    </g>
    <g id="text_29">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="279.930213" transform="rotate(-0 677.736 279.930213)">2 × 1.47 A stall @ 5 V</text>
+    <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="269.178388" transform="rotate(-0 677.736 269.178388)">Worst case on DXL bus</text>
    </g>
    <g id="text_30">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="289.632213" transform="rotate(-0 677.736 289.632213)">= 2.94 A → 14.7 W</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="279.930213" transform="rotate(-0 677.736 279.930213)">2 × 1.47 A stall @ 5 V</text>
    </g>
    <g id="text_31">
-    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="299.334213" transform="rotate(-0 677.736 299.334213)">converter limit must exceed it</text>
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="289.632213" transform="rotate(-0 677.736 289.632213)">= 2.94 A → 14.7 W</text>
    </g>
    <g id="text_32">
+    <text style="fill: #9da7b3; font: 7.2px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="677.736" y="299.334213" transform="rotate(-0 677.736 299.334213)">converter limit must exceed it</text>
+   </g>
+   <g id="text_33">
     <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 349.352463)">Why two converters: motor current steps (stall, reversing) must not pull the Pi 5 rail down;</text>
     <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 357.607488)">a separate rail keeps a brown-out on the motor side from rebooting the computer. Assignment of A/B to loads: TODO confirm.</text>
    </g>
-   <g id="text_33">
+   <g id="text_34">
     <g id="patch_17">
      <path d="M 394.901109 136.388763 
 L 406.170891 136.388763 
@@ -315,7 +318,7 @@ z
     </g>
     <text style="fill: #9da7b3; font: 7.8px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="400.536" y="133.681919" transform="rotate(-0 400.536 133.681919)">5 V</text>
    </g>
-   <g id="text_34">
+   <g id="text_35">
     <g id="patch_18">
      <path d="M 394.901109 274.988763 
 L 406.170891 274.988763 

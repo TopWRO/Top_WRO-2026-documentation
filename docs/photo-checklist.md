@@ -21,23 +21,26 @@ Export as JPEG and keep each file under 1 MB.
 | done | `v-photos/back.jpg` | camera at chassis height; rear ToF (B) visible |
 | done | `v-photos/left.jpg` | full side profile; L1 / L2 visible |
 | done | `v-photos/right.jpg` | full side profile; R1 / R2 visible |
-| done | `v-photos/top.jpg` | straight down; whole car in frame (current photo: front points right) |
-| open | `v-photos/bottom.jpg` | **required:** straight up; colour sensor, drive gears and steering linkage visible |
-| done | `t-photos/official.jpg` | team photo (current: WRO 2025 International Final). Better for 2026: all members + coach **with the vehicle** |
+| done | `v-photos/top.jpg` | straight down; whole car in frame (front points right) |
+| done | `v-photos/bottom.jpg` | **required:** underside; car standing on its rear bumper, steering and differential visible |
+| partly | `t-photos/official.jpg` | team photo (current: WRO 2025 International Final, includes a former member). **Needed for 2026:** Zhengyi, Hanyu, Ruling + coach **with the vehicle** |
 | open | `t-photos/funny.jpg` | **required:** one informal team photo |
 
 ## Engineering details (used in the README)
 
 | | File | Shot |
 |:---:|---|---|
-| crop | `docs/assets/photos/drivetrain.jpg` | better: DXL ID 1 + 1:3 gear train + rear axle, gears visible |
-| crop | `docs/assets/photos/steering.jpg` | better: DXL ID 2 + linkage, wheels at full lock |
-| crop | `docs/assets/photos/tof_side_pair.jpg` | better: R1 / R2 mounts **with a ruler** showing 14.8 cm |
+| crop | `docs/assets/photos/drivetrain.jpg` | from bottom.jpg (differential visible). Better: the 1:3 gear stage, gears visible |
+| crop | `docs/assets/photos/steering.jpg` | from bottom.jpg (servo, drop link, tie rod). Better: wheels at full lock |
+| crop | `docs/assets/photos/tof_side_pair.jpg` | from left.jpg. Better: L1 / L2 mounts **with a ruler** showing 14.8 cm |
 | crop | `docs/assets/photos/tof_front_back.jpg` | better: F and B mounts, height above the floor visible |
-| crop | `docs/assets/photos/camera_mount.jpg` | better: side view **with a ruler**, camera height and tilt |
-| crop | `docs/assets/photos/power.jpg` | better: battery, switch, fuse and both converters with their wiring |
+| done | `docs/assets/photos/camera_mount.jpg` | camera on the front mast (2026-12-06). Better still: side view **with a ruler** for height and tilt |
+| done | `docs/assets/photos/battery.jpg` | 3 × 18650 holder installed |
+| done | `docs/assets/photos/tof_installed.jpg` | side ToF close-up |
+| done | `docs/assets/photos/sense_hat_installed.jpg` | Pi 5 + Sense HAT installed |
+| crop | `docs/assets/photos/power.jpg` | from top.jpg. Better: switch, fuse and both converters with their wiring |
 | open | `docs/assets/photos/sensor_hub.jpg` | Pico 2 + BNO085 + wiring, pin labels readable |
-| open | `docs/assets/photos/color_sensor.jpg` | TCS34725 under the chassis, LED on |
+| crop | `docs/assets/photos/color_sensor.jpg` | from top.jpg. Better: sensor side with the LED on |
 | open | `docs/assets/photos/u2d2.jpg` | U2D2 and the daisy-chained DYNAMIXEL cables |
 | open | `docs/assets/photos/wiring_overview.jpg` | top deck removed, all cables visible |
 | open | `docs/assets/photos/start_ui.jpg` | Sense HAT showing the CW / CCW choice |

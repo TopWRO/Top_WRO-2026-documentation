@@ -30,10 +30,10 @@
   <a href="#11-build-and-reproduce">Build</a>
 </p>
 
-<p align="center"><img src="v-photos/front.jpg" width="560" alt="Vehicle front view"></p>
+<p align="center"><img src="docs/assets/photos/overview_front_left.jpg" width="520" alt="The 2026 vehicle, front-left view"></p>
 
 > [!NOTE]
-> **Documentation status (2026-12-05).** Every diagram and chart in this repository is generated
+> **Documentation status (2026-12-06).** Every diagram and chart in this repository is generated
 > from our source code, recorded training data, calibration files or git history by the scripts in
 > [`tools/figures/`](tools/figures). Values we could not measure yet are marked **TODO**. Values we
 > derived indirectly are marked **est.** together with the method. The list of missing items is
@@ -77,10 +77,6 @@ opposite colour), an image stage runs *in front of* the network. It measures eac
 height from its shape in the image and repaints a non-standard pillar in its **original**
 colour, so the network keeps seeing the situation it was trained for.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 **Vehicle at a glance**
 
 | | |
@@ -94,11 +90,8 @@ colour, so the network keeps seeing the situation it was trained for.
 | Distance | 6 × ToF (1 × VL53L4CX, 5 × VL53L4CD) |
 | Heading | BNO085 (UART-RVC), unwrapped continuous yaw |
 | Floor colour | TCS34725 with LED |
-| Power | 2 × 7.4 V LiPo (2S) → 2 × adjustable CC/CV buck converter → 5 V |
-| Size / mass | **TODO** measure (limits: 300 × 200 × 300 mm, 1.5 kg) |
-
-</td>
-<td width="50%" valign="top">
+| Power | 3 × 18650 Li-ion in series (Molicel P30B, 10.8 V nominal) → 2 × adjustable CC/CV buck converter → 5 V |
+| Size / mass | ≈ 230 × 120 × 200 mm, ≈ 0.9 kg (**est.** from the photos, §4.4; limits 300 × 200 × 300 mm, 1.5 kg) |
 
 **What is new in 2026** (compared with our [2025 World Finals car](#10-engineering-journal))
 
@@ -113,23 +106,41 @@ colour, so the network keeps seeing the situation it was trained for.
 | ~200k frames | **265,305 frames** in 85 tubs, separate CW/CCW models |
 | colour = colour | **height-aware colour processing** (Surprise Rule) |
 
-</td>
-</tr>
+<p align="center"><img src="docs/assets/figures/system_topology.png" width="900" alt="System hardware topology"></p>
+
+**The blocks above on the real car.** Each photo is labelled with the name of its block in the
+diagram. All photos were taken on 2026-12-06 with the parts installed.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><b>Raspberry Pi 5</b> + <b>Sense HAT</b><br><img src="docs/assets/photos/sense_hat_installed.jpg" width="200" alt="Raspberry Pi 5 with Sense HAT"></td>
+    <td align="center" width="25%"><b>Camera (CSI)</b><br>IMX219 175°<br><img src="docs/assets/photos/camera_mount.jpg" width="200" alt="Camera on the front mast"></td>
+    <td align="center" width="25%"><b>6 × ToF distance</b><br>(L1 shown, VL53L4CD)<br><img src="docs/assets/photos/tof_installed.jpg" width="200" alt="Side ToF sensor"></td>
+    <td align="center" width="25%"><b>Power distribution</b><br>3 × 18650 battery holder<br><img src="docs/assets/photos/battery.jpg" width="200" alt="Battery holder"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Power distribution</b><br>2 × buck converter<br><img src="docs/assets/photos/power.jpg" width="200" alt="Buck converters"></td>
+    <td align="center"><b>XL330-M288-T ID 2</b><br>steering<br><img src="docs/assets/photos/steering.jpg" width="200" alt="Steering servo and linkage"></td>
+    <td align="center"><b>XL330-M288-T ID 1</b><br>drive, rear differential<br><img src="docs/assets/photos/drivetrain.jpg" width="200" alt="Rear drive axle"></td>
+    <td align="center"><b>TCS34725 colour</b><br><br><img src="docs/assets/photos/color_sensor.jpg" width="200" alt="Colour sensor"></td>
+  </tr>
 </table>
 
-<p align="center"><img src="docs/assets/figures/system_topology.png" width="900" alt="System hardware topology"></p>
+What the camera actually sees is shown in §6.7 (real 160 × 120 training frames), and the car
+driving is in the two videos in §3. Close-ups of the Pico 2, the BNO085 and the U2D2 are still to
+be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
 ## 2. Team
 
-<p align="center"><img src="t-photos/official.jpg" width="620" alt="Team photo at the WRO 2025 International Final, Singapore"><br>
-<sub>Our team at the WRO 2025 International Final, Singapore (26 Nov 2025).</sub></p>
+<p align="center"><img src="t-photos/zhengyi.jpg" width="300" alt="Zhengyi Jin with the 2026 car"><br>
+<sub>Zhengyi Jin with the 2026 car (December 2026).</sub></p>
 
 | Member | School | Focus in the project |
 |---|---|---|
 | **Zhengyi Jin** | Chino Hills High School | AI pilot, autonomous-driving algorithms, Python |
-| **Zhenshen Yi** | Ruben S. Ayala High School | OpenCV vision, Raspberry Pi control, Python / C++ |
+| **Hanyu Liu** | Fairmont Preparatory Academy | overall rules analysis and planning, data collection and analysis |
 | **Ruling Liu** | Mt. San Antonio College | programming, testing and calibration, strategy |
 | **Fei Guo** (coach) | | robotics coach (WRO Robot Mission and Future Engineers) |
 
@@ -138,8 +149,8 @@ the 2025 season we won the **US National Championship (July 2025)** and competed
 International Final in Singapore (November 2025)**. In 2026 we competed at the **Chicago
 Affiliate Cup (August 2026)**, which is where the `AFI_CUP_*` file names come from, and
 qualified as part of the USA delegation (US Engineering League) for the **WRO International
-Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**. The fun photo required by the rules
-is [`t-photos/funny.jpg`](t-photos/funny.jpg) (**TODO**).
+Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**. The team photos required by the
+rules are in [`t-photos/`](t-photos); the 2026 team photo and the fun photo are **TODO**.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -154,7 +165,14 @@ is [`t-photos/funny.jpg`](t-photos/funny.jpg) (**TODO**).
   <tr>
     <td align="center"><b>Left</b><br><img src="v-photos/left.jpg" width="280"></td>
     <td align="center"><b>Right</b><br><img src="v-photos/right.jpg" width="280"></td>
-    <td align="center"><b>Bottom</b> (<b>TODO</b>)<br><img src="v-photos/bottom.jpg" width="280"></td>
+    <td align="center"><b>Bottom</b> (car on its rear bumper, front at the top)<br><img src="v-photos/bottom.jpg" width="280"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><b>Front-left</b><br><img src="docs/assets/photos/overview_front_left.jpg" width="420"></td>
+    <td align="center"><b>Front-right</b><br><img src="docs/assets/photos/overview_front_right.jpg" width="420"></td>
   </tr>
 </table>
 
@@ -221,9 +239,9 @@ gives three wheel revolutions.
 
 <p align="center"><img src="docs/assets/figures/gear_ratio_tradeoff.png" width="900" alt="Gear ratio trade-off"></p>
 
-The calculation uses the datasheet values at 5 V and a rear-wheel diameter of
-**D ≈ 62 mm (est.)**. We obtained D by scaling v-photos/left.jpg with the 25.4 mm VL53L4CD
-breakout boards as a ruler; the caliper value is **TODO** (H2).
+The calculation uses the datasheet values at 5 V and a rear-wheel diameter of **D = 62.4 mm**:
+the rear tyres are LEGO 62.4 × 20 tyres, and the size is moulded on the tyre wall (readable in
+v-photos/left.jpg).
 
 ```math
 n_\text{wheel} = G\,n_\text{motor},\qquad
@@ -234,10 +252,10 @@ F = \frac{2\,T_\text{wheel}}{D}
 
 | Gear-up $G$ | $v$ at the Obstacle AI limit (35 rpm motor) | $v$ at the software cap (100 rpm) | stall force $F$ |
 |---|---|---|---|
-| 1 : 1 | 0.11 m/s too slow (below 0.16 m/s) | 0.32 m/s | 16.8 N |
-| 1 : 2 | 0.23 m/s | 0.65 m/s | 8.4 N |
-| **1 : 3 (ours)** | **0.34 m/s** | **0.97 m/s** | **5.6 N** |
-| 1 : 4 | 0.45 m/s | 1.30 m/s | 4.2 N |
+| 1 : 1 | 0.11 m/s too slow (below 0.16 m/s) | 0.33 m/s | 16.7 N |
+| 1 : 2 | 0.23 m/s | 0.65 m/s | 8.3 N |
+| **1 : 3 (ours)** | **0.34 m/s** | **0.98 m/s** | **5.6 N** |
+| 1 : 4 | 0.46 m/s | 1.31 m/s | 4.2 N |
 
 - **Speed requirement.** Three laps on the narrow-corridor centre line are 3 × 9.6 m = 28.8 m.
   In 180 s that needs **≥ 0.16 m/s on average**, before unparking, parking and slow corners. The
@@ -248,7 +266,13 @@ F = \frac{2\,T_\text{wheel}}{D}
   in total. At 1 : 3 the stall force is 5.6 N, so even this worst case uses only about 35 % of
   stall torque (≈ 2.9× margin). 1 : 4 would leave a 2.2× margin and push the continuous load
   towards 50 % of stall, where small servos heat up quickly. **1 : 3 doubles the speed margin while
-  keeping almost a 3× force margin**, the best balance of the two.
+  keeping almost a 3× force margin**, the best balance of the two. Our real car (≈ 0.9 kg,
+  est.) needs only about 1.2 N, a 4.8× margin.
+- **Differential.** The drive shaft from ID 1 ends in a LEGO differential on the rear axle
+  (photo in §4.3). In the tight corners of the narrow corridor the inner and outer rear wheels
+  travel different distances; a solid axle would scrub one tyre and push the car wide. The
+  odometry in §4.5 therefore measures the **average** of the two rear wheels, which is the
+  distance travelled by the centre of the axle.
 - **Speed cap.** The software caps the motor at 100 rpm (below the 103 rpm no-load speed). In
   velocity mode the motor can then still hold its target speed under load.
 
@@ -265,9 +289,20 @@ p_\text{goal} = 2016 + \delta\cdot\frac{4096}{360^\circ}
 
 `2016` is the calibrated straight-ahead position (`DXL_STEER_CENTER_POS`, §5.7) and `1.1` is the
 global steering gain `ANGLE_OFFSET`. A goal position is only re-sent when it changes, which keeps
-the shared bus free for odometry reads. The linkage type and the measured wheel angle at full
-command are **TODO** (H4). For a bicycle model with wheelbase $L$ the turning radius is
-$R = L/\tan\delta_\text{wheel}$.
+the shared bus free for odometry reads.
+
+**Linkage (from the underside photo).** The servo horn drives a short drop link, which moves one
+transverse tie rod that connects both front wheel hubs. Both wheels therefore turn by the same
+angle (parallel steering, no Ackermann geometry). With the small 30.4 mm front wheels and low
+speeds the resulting tyre scrub in corners is small. For a bicycle model with wheelbase
+$L \approx 110$ mm (est., §4.4) the turning radius is
+
+```math
+R = \frac{L}{\tan\delta_\text{wheel}} \approx \frac{0.11\ \text{m}}{\tan 40^\circ} \approx 0.13\ \text{m}
+```
+
+if the linkage passes the full 40° to the wheels. That is far tighter than the 600 mm narrow
+corridor needs. The measured wheel angle at full command is still **TODO** (H4).
 
 **Why a position-mode servo for steering?** A position servo holds the commanded angle against
 the self-centring force of the tyres without any software loop. Our 2025 LEGO steering needed
@@ -276,8 +311,8 @@ quantised the angle to 10° steps. The XL330 resolves 0.088° per count.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/photos/steering.jpg" width="420" alt="Steered front axle"></td>
-    <td align="center"><img src="docs/assets/photos/drivetrain.jpg" width="320" alt="Rear drive wheel"></td>
+    <td align="center"><img src="docs/assets/photos/steering.jpg" width="440" alt="Steering servo and linkage"></td>
+    <td align="center"><img src="docs/assets/photos/drivetrain.jpg" width="400" alt="Rear drive axle with differential"></td>
   </tr>
 </table>
 
@@ -288,16 +323,36 @@ move a sensor mount or the battery in minutes during testing. It is less rigid t
 or cut plate, so we brace the frame with cross beams under the electronics deck and mount every
 ToF directly on a beam rather than on a cantilever.
 
-| Dimension | Value |
+| Dimension | Value | How we got it |
+|---|---|---|
+| Length × width × height | **≈ 230 × 120 × 200 mm** (est.) | photo scale, see below |
+| Wheelbase | ≈ 110 mm (est.) | v-photos/left.jpg |
+| Track, rear / front (wheel centres) | ≈ 95 mm / ≈ 90 mm (est.) | v-photos/back.jpg, front.jpg |
+| Rear (drive) wheels | LEGO tyre **62.4 × 20 mm** | size moulded on the tyre |
+| Front (steered) wheels | LEGO tyre **30.4 × 14 mm** | size moulded on the tyre |
+| Mass | **≈ 0.9 kg** (est.) | sum of the parts, table below |
+| Construction | LEGO Technic; parts list / Studio file **TODO** in [`models/`](models) | |
+
+**How we estimated the size.** We could not measure the car before this update, so we used
+parts of known size in the photos as rulers: the 25.4 mm wide Adafruit ToF boards and the
+62.4 mm rear tyres. Both give the same scale (about 5.7 px/mm in v-photos/left.jpg), and the
+two side ToF boards come out 14.5 cm apart, within 3 mm of the 14.8 cm in the code. The
+estimates are accurate to about ±10 mm; all of them are well inside the 300 × 200 × 300 mm limit.
+Calliper and scale values replace them as soon as we have them (H2).
+
+| Part | Mass (est.) |
 |---|---|
-| Length × width × height | **TODO** |
-| Wheelbase / track | **TODO** |
-| Rear (drive) wheel diameter | ≈ 62 mm (**est.**, see §4.2) |
-| Mass | **TODO** |
-| Construction | LEGO Technic; parts list / Studio file **TODO** in [`models/`](models) |
+| LEGO Technic frame, wheels and gears | ≈ 400 g |
+| 3 × Molicel P30B 18650 cells + holder | ≈ 160 g |
+| Raspberry Pi 5 + Sense HAT + camera | ≈ 90 g |
+| 2 × buck converter with display | ≈ 70 g |
+| 2 × XL330-M288-T + U2D2 | ≈ 45 g |
+| Pico 2 + carrier, 6 ToF, BNO085, TCS34725 | ≈ 45 g |
+| Cables | ≈ 60 g |
+| **Total** | **≈ 0.87 kg** |
 
 **Layout (left photo, front on the left).** Small front wheels steered by ID 2. Large rear
-wheels driven by ID 1. Raspberry Pi 5 and the Pico 2 in the middle deck, the two buck converters
+wheels driven by ID 1 through a differential. Raspberry Pi 5 and the Pico 2 in the middle deck, the two buck converters
 on the top deck, the camera on a mast above the front, side ToF pairs on the lowest beam row and
 the front ToF centred on the bumper.
 
@@ -323,8 +378,8 @@ the distance unit used by every motion primitive:
 \qquad |\Delta p_k| < 10^5 \ \text{(glitch rejection)}
 ```
 
-so `run_distance = 3000` means 3000° of wheel rotation, or $\tfrac{3000}{360}\pi D \approx 1.6$ m
-of travel with the estimated D.
+so `run_distance = 3000` means 3000° of wheel rotation, or $\tfrac{3000}{360}\pi D \approx 1.63$ m
+of travel with D = 62.4 mm.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -340,9 +395,9 @@ for the thread model.
 
 <table>
   <tr>
-    <td align="center"><b>Raspberry Pi 5</b><br><img src="docs/assets/components/raspberry_pi_5.jpg" width="260"></td>
-    <td align="center"><b>Camera mount</b><br><img src="docs/assets/photos/camera_mount.jpg" width="260"></td>
-    <td align="center"><b>Sense HAT (start-up UI)</b><br><img src="docs/assets/components/sense_hat.jpg" width="260"></td>
+    <td align="center"><b>Raspberry Pi 5 + Sense HAT</b> (installed)<br><img src="docs/assets/photos/sense_hat_installed.jpg" width="260"></td>
+    <td align="center"><b>Camera mount</b> (IMX219 175°, front mast)<br><img src="docs/assets/photos/camera_mount.jpg" width="260"></td>
+    <td align="center"><b>Side ToF</b> (VL53L4CD, installed)<br><img src="docs/assets/photos/tof_installed.jpg" width="260"></td>
   </tr>
 </table>
 
@@ -354,7 +409,7 @@ for the thread model.
 
 <table>
 <tr>
-<td width="44%"><img src="docs/assets/photos/power.jpg" alt="Power stage"></td>
+<td width="44%"><img src="docs/assets/photos/battery.jpg" alt="Battery holder"><br><img src="docs/assets/photos/power.jpg" alt="Power stage"></td>
 <td>
 
 **Why two regulated rails.** Both XL330s, the Pi 5 and its peripherals all run at 5 V. A
@@ -362,13 +417,16 @@ stalled or reversing motor draws a current step of up to 1.47 A per servo. Feedi
 the same converter would let that step pull the Pi's rail down and reboot the computer
 mid-run. Two adjustable CC/CV buck converters separate the motor rail from the computer rail.
 Their displays let us check the set voltage and the actual current before every run without a
-multimeter. The energy comes from **2 × 7.4 V LiPo packs (2S)**, the same packs as on the 2025
-car, which then also needed a separate USB power bank for the Pi. In 2026 the buck converters
-step the 7.4 V (8.4 V full, about 6.6 V near empty) down to 5 V, so one battery type powers
-everything and the Pi no longer depends on a power bank. A buck converter needs some input
-headroom above its output; 2S stays above 5 V over the whole useful discharge range, a single
-cell (3.0–4.2 V) would not. Capacity, switch, fuse and the assignment of converters to loads
-are **TODO** (H5).
+multimeter.
+
+**Battery.** Three **Molicel INR18650-P30B** Li-ion cells (3.6 V, 2.85 Ah each, printed on the
+cells) in a 3-cell holder on the left side of the car, wired in series (3S): 12.6 V full,
+10.8 V nominal, about 9 V near empty, **≈ 31 Wh**. The 2025 car needed a separate USB power bank
+for the Pi. In 2026 the two buck converters step the pack down to 5 V, so one battery powers
+everything. A buck converter needs input headroom above its output; 3S stays far above 5 V over
+the whole discharge range, a single cell (3.0–4.2 V) would not. The P30B is a high-drain cell,
+so the 3 A motor worst case below is a small load for it. Switch, fuse and the assignment of the
+converters to the loads are **TODO** (H5).
 
 </td>
 </tr>
@@ -384,12 +442,18 @@ are **TODO** (H5).
 | XL330 ID 2 (steering) | 5 V | 1.47 A stall | e-Manual | **TODO** |
 | **Motor rail, worst case** | 5 V | **2.94 A → 14.7 W** | both servos stalled | converter current limit must exceed this |
 
-Once the battery data and measured currents are in, the runtime follows from the capacity
-$C$, voltage $V_\text{bat}$ and converter efficiency $\eta$:
+The runtime follows from the capacity $C$, voltage $V_\text{bat}$ and converter efficiency
+$\eta$:
 
 ```math
 t_\text{run} = \frac{C\cdot V_\text{bat}\cdot\eta}{\sum_i V_i I_i}
+\approx \frac{2.85\ \text{Ah}\cdot 10.8\ \text{V}\cdot 0.9}{\approx 10\ \text{W}} \approx 2.8\ \text{h}
 ```
+
+The 10 W load is an estimate (Pi 5 under CNN load 6–8 W, sensors and Sense HAT about 1 W,
+servos about 1.5 W on average). Even at the 25 W + 14.7 W worst case the pack lasts about
+40 minutes, more than ten 3-minute rounds, so one charge covers a whole competition day of
+practice runs plus rounds.
 
 How we will measure (M1): the motor currents come from the XL330 `Present Current` register,
 which reads in 1 mA steps without extra hardware. The Pi rail current comes from the
@@ -441,10 +505,13 @@ converter display during a full Obstacle run.
 - **Front and rear on the centre line.** The parking approach reverses until B < 45 cm and
   B < 15 cm, and the final manoeuvre until B < 6 cm. Centred sensors read nearly the same whether
   the car is slightly turned left or right.
-- **Height.** All ToFs sit on the lowest beam row, below the 100 mm wall top, so the 18° cone
-  stays on the wall and does not look over it. Exact mount heights: **TODO** (H7).
-- **Camera on a mast above the front axle**, tilted down, so the wide-angle lens sees both walls
-  and pillars 2–3 sections ahead while the car body stays out of the image.
+- **Height.** All ToFs sit low, well below the 100 mm wall top, so the 18° cone stays on the
+  wall and does not look over it. Estimated from the photos: side pairs ≈ 68 mm, front ≈ 50 mm,
+  rear ≈ 60 mm above the floor (est., H7). At the 32 cm wall target the cone is
+  2 · 320 · tan 9° ≈ 10 cm wide, so its centre and most of its area stay on the 100 mm wall.
+- **Camera on a mast above the front axle**, lens about 160 mm above the floor and tilted down by
+  roughly 30° (est. from v-photos/left.jpg), so the wide-angle lens sees both walls and pillars
+  2–3 sections ahead while the car body stays out of the image.
 
 <table>
   <tr>
@@ -980,7 +1047,7 @@ The full decision log (problem → options → decision → evidence) is in
 | 9 | IMX219 8 MP 175° wide-angle camera module (CSI) | 1 | vision |
 | 10 | Raspberry Pi Sense HAT | 1 | joystick and LED user interface |
 | 11 | Adjustable CC/CV buck converter with V/A display | 2 | 5 V rails |
-| 12 | 7.4 V LiPo battery (2S) | 2 | energy (capacity **TODO**) |
+| 12 | Molicel INR18650-P30B Li-ion cell (3.6 V, 2.85 Ah) + 3-cell holder | 3 | energy, 3S = 10.8 V, ≈ 31 Wh |
 | 13 | Main switch, fuse | **TODO** | protection |
 | 14 | LEGO Technic beams, pins, axles, gears, wheels | **TODO** list | chassis, see [`models/`](models) |
 

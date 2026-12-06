@@ -1,7 +1,7 @@
 """Photo-based figures, all on the dark GitHub surface (no white frames).
 
 1. detail_crops()  - engineering detail views cut from the six real vehicle photos in
-                     v-photos/ (no new photos needed). Each crop gets a dark caption bar
+                     v-photos/ (taken 2026-12-06). Each crop gets a dark caption bar
                      and labels that point at the real parts.
 2. camera_views()  - real 160 x 120 frames that the CNN was trained on.        (*)
 3. swap_examples() - original vs. colour-processed pillar frames (Surprise Rule). (*)
@@ -59,19 +59,21 @@ def _save(img, path):
 
 
 def detail_crops():
-    # side ToF pair (right side; the car's front is on the right of this photo)
-    box = (250, 470, 1330, 900)
-    im, k = _crop("v-photos/right.jpg", box)
+    """Detail views cut from the 2026-12-06 vehicle photos in v-photos/ (front of the car:
+    left in left.jpg, right in top.jpg, top of the image in bottom.jpg)."""
+    # side ToF pair (left side; the car's front is on the left of this photo)
+    box = (300, 690, 1370, 900)
+    im, k = _crop("v-photos/left.jpg", box)
     d = ImageDraw.Draw(im)
-    for name, (x, y), left in (("R2  right-rear", (392, 722), False), ("R1  right-front", (1190, 716), True)):
+    for name, (x, y), left in (("L1  left-front", (418, 805), False), ("L2  left-rear", (1240, 800), True)):
         _label(d, ((x - box[0]) * k, (y - box[1]) * k), name, left=left)
-    _save(_caption(im, "Side ToF pair R1 / R2 (VL53L4CD), right side",
-                   "front of the car is on the right · spacing in code: d = 14.8 cm · from v-photos/right.jpg"),
+    _save(_caption(im, "Side ToF pair L1 / L2 (VL53L4CD), left side",
+                   "front of the car is on the left · spacing in code: d = 14.8 cm · from v-photos/left.jpg"),
           PHOTO_DIR / "tof_side_pair.jpg")
 
     # front + rear ToF side by side
-    f, _ = _crop("v-photos/front.jpg", (660, 700, 970, 930), 600)
-    b, _ = _crop("v-photos/back.jpg", (520, 400, 760, 580), 600)
+    f, _ = _crop("v-photos/front.jpg", (300, 820, 660, 1060), 600)
+    b, _ = _crop("v-photos/back.jpg", (370, 760, 730, 1000), 600)
     h = max(f.height, b.height)
     pair = Image.new("RGB", (1220, h), BG)
     pair.paste(f, (0, 0))
@@ -83,21 +85,37 @@ def detail_crops():
     _save(_caption(pair, "Front and rear ToF sensors", "centred on the vehicle axis · from v-photos/front.jpg and back.jpg"),
           PHOTO_DIR / "tof_front_back.jpg")
 
-    im, _ = _crop("v-photos/front.jpg", (560, 10, 1100, 430), 1000)
-    _save(_caption(im, "Camera mount (front mast)", "IMX219 175° wide-angle module, tilted down at the track · from v-photos/front.jpg"),
-          PHOTO_DIR / "camera_mount.jpg")
-
-    im, _ = _crop("v-photos/front.jpg", (480, 820, 1200, 1215), 1200)
-    _save(_caption(im, "Steered front axle", "small front wheels, steered by DYNAMIXEL ID 2 · from v-photos/front.jpg"),
+    # steering: car standing on its rear bumper, front wheels at the top of bottom.jpg
+    box = (60, 200, 920, 640)
+    im, k = _crop("v-photos/bottom.jpg", box)
+    d = ImageDraw.Draw(im)
+    for name, (x, y), left, c in (("XL330 ID 2 (steering)", (470, 500), False, ORANGE),
+                                  ("servo horn + drop link", (430, 345), True, BLUE),
+                                  ("tie rod", (300, 385), True, BLUE)):
+        _label(d, ((x - box[0]) * k, (y - box[1]) * k), name, colour=c, left=left)
+    _save(_caption(im, "Steering (underside, front axle at the top)",
+                   "XL330 ID 2 turns a horn; one transverse tie rod moves both wheel hubs · from v-photos/bottom.jpg"),
           PHOTO_DIR / "steering.jpg")
 
-    im, _ = _crop("v-photos/left.jpg", (960, 640, 1450, 1210), 900)
-    _save(_caption(im, "Rear drive wheel", "large rear wheels driven by DYNAMIXEL ID 1 through the 1 : 3 gear-up · from v-photos/left.jpg"),
+    # drive: rear axle with the LEGO differential
+    box = (40, 780, 860, 1340)
+    im, k = _crop("v-photos/bottom.jpg", box)
+    d = ImageDraw.Draw(im)
+    for name, (x, y), left, c in (("differential", (420, 1030), False, AQUA),
+                                  ("drive shaft from ID 1", (420, 860), False, ORANGE),
+                                  ("LEGO tyre 62.4 × 20", (160, 900), False, BLUE)):
+        _label(d, ((x - box[0]) * k, (y - box[1]) * k), name, colour=c, left=left)
+    _save(_caption(im, "Rear drive axle (underside)",
+                   "DYNAMIXEL ID 1 → 1 : 3 gear-up → open differential → both rear wheels · from v-photos/bottom.jpg"),
           PHOTO_DIR / "drivetrain.jpg")
 
-    im, _ = _crop("v-photos/top.jpg", (180, 320, 630, 870), 800)
+    im, _ = _crop("v-photos/top.jpg", (40, 130, 470, 600), 800)
     _save(_caption(im, "Power stage: 2 × adjustable buck converter", "CC/CV, set-voltage and current display · top deck · from v-photos/top.jpg"),
           PHOTO_DIR / "power.jpg")
+
+    im, _ = _crop("v-photos/top.jpg", (690, 370, 960, 625), 600)
+    _save(_caption(im, "TCS34725 colour sensor", "module seen from above · from v-photos/top.jpg"),
+          PHOTO_DIR / "color_sensor.jpg")
 
 
 # --------------------------------------------------------------------------
