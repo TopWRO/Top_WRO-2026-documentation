@@ -124,11 +124,16 @@ diagram. All photos were taken on 2026-12-06 with the parts installed.
     <td align="center"><b>XL330-M288-T ID 1</b><br>drive, rear differential<br><img src="docs/assets/photos/drivetrain.jpg" width="200" alt="Rear drive axle"></td>
     <td align="center"><b>TCS34725 colour</b><br><br><img src="docs/assets/photos/color_sensor.jpg" width="200" alt="Colour sensor"></td>
   </tr>
+  <tr>
+    <td align="center"><b>Raspberry Pi Pico 2</b><br>product photo<br><img src="docs/assets/components/raspberry_pi_pico.jpg" width="200" alt="Raspberry Pi Pico"></td>
+    <td colspan="3"></td>
+  </tr>
 </table>
 
 What the camera actually sees is shown in §6.7 (real 160 × 120 training frames), and the car
-driving is in the two videos in §3. Close-ups of the Pico 2, the BNO085 and the U2D2 are still to
-be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
+driving is in the two videos in §3. The Pico is shown as a product photo (the board pictured is
+a Pico H; the Pico 2 has the same shape and pinout). Close-ups of the installed Pico 2, the
+BNO085 and the U2D2 are still to be taken ([`docs/photo-checklist.md`](docs/photo-checklist.md)).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -543,6 +548,9 @@ converter display during a full Obstacle run.
 </table>
 
 ### 5.5 Pico 2 sensor hub
+
+<p align="center"><img src="docs/assets/components/raspberry_pi_pico.jpg" width="300" alt="Raspberry Pi Pico"><br>
+<sub>Raspberry Pi Pico board family (product photo; the Pico 2 uses the same 51 × 21 mm board and pinout).</sub></p>
 
 <p align="center"><img src="docs/assets/figures/pico_tof_timing.png" width="820" alt="ToF timing"></p>
 

@@ -16,10 +16,11 @@ from PIL import Image
 from style import REPO, SURFACE
 
 DIR = REPO / "docs" / "assets" / "components"
-FILES = {  # file -> lighten near-black ink?
+FILES = {  # file -> lighten near-black ink? (or (lighten, white threshold))
     "dynamixel_xl330.jpg": False,
     "raspberry_pi_5.jpg": False,
     "sense_hat.jpg": False,
+    "raspberry_pi_pico.jpg": (False, 214, (515, 110, 645, 230)),   # box protects the silver USB socket
     "donkeycar_logo.png": True,
     "tensorflow_logo.png": False,
 }
@@ -27,7 +28,7 @@ WHITE_MIN = 222        # min(R, G, B) above this counts as "background-white"
 INK = np.array([230, 237, 243], float)   # #e6edf3
 
 
-def darken(path, lighten_ink):
+def darken(path, lighten_ink, white_min=WHITE_MIN, keep=None):
     im = Image.open(path).convert("RGBA")
     a = np.asarray(im).astype(float)
     rgb, alpha_in = a[..., :3], a[..., 3] / 255.0
@@ -37,13 +38,16 @@ def darken(path, lighten_ink):
         print("  already dark:", path.name)
         return
     lo = rgb.min(axis=2)
-    mask = (lo >= WHITE_MIN).astype(np.uint8)
+    mask = (lo >= white_min).astype(np.uint8)
+    if keep:                       # x0, y0, x1, y1: bright object part that touches the background
+        x0, y0, x1, y1 = keep
+        mask[y0:y1, x0:x1] = lo[y0:y1, x0:x1] >= 250   # only near-pure white counts there
     n, lab = cv2.connectedComponents(mask, connectivity=8)
     border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
     bg = np.isin(lab, list(border))
     # grow the background by 2 px so the anti-aliased rim also gets the ramp
     grown = cv2.dilate(bg.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
-    ramp = np.clip((255 - lo) / (255 - WHITE_MIN + 8), 0, 1)       # 0 = pure white -> transparent
+    ramp = np.clip((255 - lo) / (255 - white_min + 8), 0, 1)       # 0 = pure white -> transparent
     obj_alpha = np.where(grown, ramp, 1.0)
     obj_alpha[bg] = 0.0
     if lighten_ink:
@@ -60,8 +64,8 @@ def darken(path, lighten_ink):
 
 
 def main():
-    for name, ink in FILES.items():
-        darken(DIR / name, ink)
+    for name, opt in FILES.items():
+        darken(DIR / name, *(opt if isinstance(opt, tuple) else (opt,)))
 
 
 if __name__ == "__main__":
