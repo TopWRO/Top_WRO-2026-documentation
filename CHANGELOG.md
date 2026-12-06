@@ -45,6 +45,7 @@ Pi 4, RC motor + ESC, RC servo via PCA9685, WT901 gyroscope, DonkeyCar CNN.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Coach photo added to the team section |
 | 2026-12-06 | Official team photo (2026) and team fun photo (one per member) added |
 | 2026-12-06 | Team section: member photos of Hanyu Liu and Ruling Liu added; team photo and fun photo removed |
 | 2026-12-06 | New vehicle photos (six views, underside, two overviews, installed parts); labelled part photos under the hardware diagram; team update (Hanyu Liu replaces Zhenshen Yi); battery corrected to 3 × 18650 Li-ion (3S); wheel sizes from the tyre markings; size, mass and sensor heights estimated from the photos; differential and steering linkage documented |
