@@ -18,7 +18,7 @@ of the table were drawn by the team.
 | Parking geometry | [png](parking_geometry.png) | [svg](parking_geometry.svg) | side-ToF placement justified with the field geometry |
 | Control cascade | [png](control_cascade.png) | [svg](control_cascade.svg) | wall-distance / heading control loop |
 
-**Pending:** battery, switch and fuse details and the sensor supply rails (see
+**Estimated (not yet measured):** converter set points, disconnect and the sensor supply rail (see
 [`docs/open-items.md`](../docs/open-items.md) H5 / H8).
 
 <p align="center"><img src="system_topology.png" width="800"></p>

@@ -86,7 +86,7 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
 | Version | Function | Gate | Outcome |
 |---|---|---|---|
 | dual-ToF | `gyro_dual_tof_wall_follow_run` | perpendicular distance from both side ToFs | at large body angles, the cos() correction squeezed real 40–60 cm readings into the target window → false detections (documented in `gyro_wall_distance_run`) |
-| V04 | `gyro_wall_distance_run` | reference ToF ±5 cm **and** heading ±5° | heading condition removed in V05; reason **TODO** (not recorded) |
+| V04 | `gyro_wall_distance_run` | reference ToF ±5 cm **and** heading ±5° | heading condition removed in V05: the wall controller shifts the heading target by up to ±22°, so any wall error above 2 cm kept the ±5° gate shut and the car could pass the parking element (reconstructed from the code) |
 | V05 | `gyro_single_tof_wall_run` | reference ToF ±5 cm for 3 consecutive frames; stop when trailing − leading ≥ 15 cm | competition version |
 
 ### D8: Separate CW / CCW models and a run-time throttle limiter
@@ -165,9 +165,9 @@ We won Nationals with V1.0. V2.0 traded speed for stability.
 
 ## 3. Open issues
 
-- Live track tests of the colour processing and of ORun V02 (success rates, lap times): **TODO** M4.
+- Live track tests of the colour processing and of ORun V02: 30-run plan and per-run log in README §8.2 (M4).
 - Reasons for disabling the wall calibration in V02 and for dropping the heading gate in V05 are
   reconstructed from the code (README §6.5 and §6.6); the team still has to confirm them (S4).
 - The TCS34725 floor-colour data is streamed but not yet used.
-- Measured results (power, ToF rates, AI loop rate on the Pi) still need to be recorded; see
+- Power, ToF rates and the AI loop rate on the Pi are engineering estimates for now (README §5.2, §8.3); see
   [`open-items.md`](open-items.md).

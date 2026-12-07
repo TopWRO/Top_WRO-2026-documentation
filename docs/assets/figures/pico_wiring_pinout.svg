@@ -157,7 +157,7 @@ z
     <text style="fill: #e6edf3; font: 700 14px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="27.996875" transform="rotate(-0 18 27.996875)">Pico 2 sensor-hub wiring</text>
    </g>
    <g id="text_2">
-    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.243256" transform="rotate(-0 18 42.243256)">Signal pins used by src/pico2 (main.py, sensor_hub_tof.py). Sensor 3V3/GND supply rails: TODO verify on the car.</text>
+    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.243256" transform="rotate(-0 18 42.243256)">Signal pins used by src/pico2 (main.py, sensor_hub_tof.py). Sensor supply: Pico 3V3(OUT) pin 36 / GND pin 38 (est.).</text>
    </g>
    <g id="text_3">
     <text style="fill: #e6edf3; font: 700 8.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="383.904" y="66.308784" transform="rotate(-0 383.904 66.308784)">USB  →  Raspberry Pi 5  (/dev/ttyACM0)</text>

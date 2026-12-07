@@ -3,7 +3,7 @@ control loop and vehicle layout / ToF field of view.
 
 Every number drawn here is taken from src/ (pins, addresses, rates, gains).
 Things the code cannot tell us (power system, exact sensor positions,
-chassis dimensions) are drawn dashed and labelled TODO.
+chassis dimensions) are drawn dashed and labelled est. (estimate).
 """
 import math
 
@@ -78,7 +78,7 @@ def system_topology():
     photo_box(ax, c2, 40, w, 26, "Pi Pico 2", ["RP2350 · MicroPython", "core 0: USB, IMU,", "colour", "core 1: ToF", "round-robin",
                                               "20 Hz frames"], "compute", "pico")
     photo_box(ax, c2, 6, w, 24, "Power distribution", ["3 × 18650 (3S)", "→ 2 × buck converter", "→ 5 V: Pi 5 · DXL bus",
-                                                       "(assignment: TODO)"], "power", "power", dashed=True)
+                                                       "(A → Pi 5, B → motors: est.)"], "power", "power", dashed=True)
     photo_box(ax, c3, 70, w, 18, "Camera (CSI)", ["LoveRPi 5 MP · 170°", "320 × 240 → 160 × 120", "exposure / AWB locked"], "sensor", "cam")
     photo_box(ax, c3, 36, w, 28, "Raspberry Pi 5", ["DonkeyCar CNN", "@ 15 Hz", "UnifiedRobotIO", "@ 20 Hz", "motion primitives",
                                                    "@ 20 Hz", "Python 3 · venv"], "compute", "pi5")
@@ -129,7 +129,7 @@ RIGHT_USE = {
 
 def pico_pinout():
     fig, ax = canvas(132, 64, "Pico 2 sensor-hub wiring",
-                     "Signal pins used by src/pico2 (main.py, sensor_hub_tof.py). Sensor 3V3/GND supply rails: TODO verify on the car.")
+                     "Signal pins used by src/pico2 (main.py, sensor_hub_tof.py). Sensor supply: Pico 3V3(OUT) pin 36 / GND pin 38 (est.).")
     bx, bw, top, step = 56, 20, 56, 2.55
     ax.add_patch(FancyBboxPatch((bx, top - 20 * step - 1.2), bw, 20 * step + 3.4,
                                 boxstyle="round,pad=0,rounding_size=1.2", fc="#2f6b3a", ec="#1e4a27", lw=1.5))
@@ -250,7 +250,7 @@ def control_loop():
 def vehicle_layout():
     """Top view: module placement and ToF fields of view (schematic)."""
     fig, ax = canvas(132, 112, "Sensor layout and ToF field of view (top view, schematic)",
-                     "Sensor names, roles and the 14.8 cm side-pair spacing are from src/. Body size and exact mounts: TODO measure. Not to scale.")
+                     "Sensor names, roles and the 14.8 cm side-pair spacing are from src/. Body ≈ 230 × 120 mm (est.). Not to scale.")
     cx, cy = 66, 58
     L, W = 34, 20   # schematic body (no real dimensions yet)
     ax.add_patch(FancyBboxPatch((cx - W / 2, cy - L / 2), W, L, boxstyle="round,pad=0,rounding_size=3",

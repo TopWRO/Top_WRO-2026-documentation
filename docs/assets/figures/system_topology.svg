@@ -505,7 +505,7 @@ z
     <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="451.866363" y="463.473611" transform="rotate(-0 451.866363 463.473611)">→ 5 V: Pi 5 · DXL bus</text>
    </g>
    <g id="text_34">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="451.866363" y="472.551457" transform="rotate(-0 451.866363 472.551457)">(assignment: TODO)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="451.866363" y="472.551457" transform="rotate(-0 451.866363 472.551457)">(A → Pi 5, B → motors: est.)</text>
    </g>
    <g id="patch_33">
     <path d="M 632.228017 161.385021 

@@ -206,7 +206,7 @@ z
     <text style="fill: #e6edf3; font: 700 14px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="28.233125" transform="rotate(-0 18 28.233125)">Power distribution (as built)</text>
    </g>
    <g id="text_2">
-    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.425366" transform="rotate(-0 18 42.425366)">Solid = visible on the car / in the code. Dashed = still to be confirmed (see docs/open-items.md H5).</text>
+    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.425366" transform="rotate(-0 18 42.425366)">Solid = visible on the car / in the code. Dashed = estimated (see docs/open-items.md H5).</text>
    </g>
    <g id="text_3">
     <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="192.978537" transform="rotate(-0 90.072 192.978537)">3 × 18650 Li-ion (3S)</text>
@@ -221,7 +221,7 @@ z
     <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="223.108425" transform="rotate(-0 90.072 223.108425)">2.85 Ah ≈ 31 Wh</text>
    </g>
    <g id="text_7">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="232.810425" transform="rotate(-0 90.072 232.810425)">switch / fuse: TODO</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="90.072" y="232.9353" transform="rotate(-0 90.072 232.9353)">DC plug as disconnect (est.)</text>
    </g>
    <g id="text_8">
     <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="138.894387" transform="rotate(-0 289.656 138.894387)">Buck converter A</text>
@@ -233,7 +233,7 @@ z
     <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="159.6159" transform="rotate(-0 289.656 159.6159)">V/A display</text>
    </g>
    <g id="text_11">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="169.3179" transform="rotate(-0 289.656 169.3179)">set to 5.0 V (TODO confirm)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="169.3179" transform="rotate(-0 289.656 169.3179)">→ Pi 5 · 5.1 V / 5 A (est.)</text>
    </g>
    <g id="text_12">
     <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="266.406388" transform="rotate(-0 289.656 266.406388)">Buck converter B</text>
@@ -245,7 +245,7 @@ z
     <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="287.1279" transform="rotate(-0 289.656 287.1279)">V/A display</text>
    </g>
    <g id="text_15">
-    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="296.8299" transform="rotate(-0 289.656 296.8299)">set to 5.0 V (TODO confirm)</text>
+    <text style="fill: #9da7b3; font: 7.4px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="289.656" y="296.8299" transform="rotate(-0 289.656 296.8299)">→ motors · 5.0 V / 3 A (est.)</text>
    </g>
    <g id="text_16">
     <text style="fill: #e6edf3; font: 700 10px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="500.328" y="129.330987" transform="rotate(-0 500.328 129.330987)">Raspberry Pi 5</text>
@@ -300,7 +300,7 @@ z
    </g>
    <g id="text_33">
     <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 349.352463)">Why two converters: motor current steps (stall, reversing) must not pull the Pi 5 rail down;</text>
-    <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 357.607488)">a separate rail keeps a brown-out on the motor side from rebooting the computer. Assignment of A/B to loads: TODO confirm.</text>
+    <text style="fill: #9da7b3; font: 7.6px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(18 357.607488)">a separate rail keeps a brown-out on the motor side from rebooting the computer. Set points and A/B assignment are estimates (README 5.2).</text>
    </g>
    <g id="text_34">
     <g id="patch_17">

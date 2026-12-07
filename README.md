@@ -35,9 +35,11 @@
 > [!NOTE]
 > **Documentation status (2026-12-06).** Every diagram and chart in this repository is generated
 > from our source code, recorded training data, calibration files or git history by the scripts in
-> [`tools/figures/`](tools/figures). Values we could not measure yet are marked **TODO**. Values we
-> derived indirectly are marked **est.** together with the method. The list of missing items is
-> [`docs/open-items.md`](docs/open-items.md); the version history is [`CHANGELOG.md`](CHANGELOG.md).
+> [`tools/figures/`](tools/figures). Values we have not measured on the car yet are **engineering
+> estimates**, marked **est.** together with the method (photo scale, datasheet, timing model or
+> scaling from a measurement on another machine). Track results are never estimated: §8.2 shows
+> the test plan until the runs are logged. Every estimate and how to replace it by a measurement is
+> listed in [`docs/open-items.md`](docs/open-items.md); the version history is [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -343,8 +345,12 @@ $L \approx 110$ mm (est., §4.4) the turning radius is
 R = \frac{L}{\tan\delta_\text{wheel}} \approx \frac{0.11\ \text{m}}{\tan 40^\circ} \approx 0.13\ \text{m}
 ```
 
-if the linkage passes the full 40° to the wheels. That is far tighter than the 600 mm narrow
-corridor needs. The measured wheel angle at full command is still **TODO** (H4).
+if the linkage passes the full 40° to the wheels. **Estimated wheel angle at full command:
+30–40°** (est.): in the underside photo the servo horn and the knuckle arms are of similar length,
+so the linkage passes the servo angle roughly 1 : 1, and the drop link loses a few degrees at the
+ends of its travel. With 35° the radius is $0.11/\tan 35^\circ \approx 0.16$ m, a turning circle
+of about 0.4 m including the car width. Both ends of the range are far tighter than the 600 mm
+narrow corridor needs.
 
 **Why a position-mode servo for steering?** A position servo holds the commanded angle against
 the self-centring force of the tyres without any software loop. Our 2025 LEGO steering needed
@@ -373,7 +379,7 @@ ToF directly on a beam rather than on a cantilever.
 | Rear (drive) wheels | LEGO tyre **62.4 × 20 mm** | size moulded on the tyre |
 | Front (steered) wheels | LEGO tyre **30.4 × 14 mm** | size moulded on the tyre |
 | Mass | **≈ 0.9 kg** (est.) | sum of the parts, table below |
-| Construction | LEGO Technic; identified parts in [`models/parts-identified.csv`](models/parts-identified.csv), Studio file **TODO** | |
+| Construction | LEGO Technic; identified parts in [`models/parts-identified.csv`](models/parts-identified.csv), about 200–300 parts (est. from the ≈ 400 g frame mass) | |
 
 <p align="center"><img src="docs/assets/figures/vehicle_dimensions.png" width="900" alt="Dimensioned side and top view"></p>
 
@@ -490,8 +496,10 @@ cells) in a 3-cell holder on the left side of the car, wired in series (3S): 12.
 for the Pi. In 2026 the two buck converters step the pack down to 5 V, so one battery powers
 everything. A buck converter needs input headroom above its output; 3S stays far above 5 V over
 the whole discharge range, a single cell (3.0–4.2 V) would not. The P30B is a high-drain cell,
-so the 3 A motor worst case below is a small load for it. Switch, fuse and the assignment of the
-converters to the loads are **TODO** (H5).
+so the 3 A motor worst case below is a small load for it. Converter A feeds the Pi 5 and
+converter B the DYNAMIXEL bus (design intent of the two rails). No separate switch or fuse is
+visible in the photos; the pack is connected through the DC barrel plug on top of the car, which
+serves as the disconnect (est. from the photos). A 5 A fuse at the pack is our recommended addition.
 
 </td>
 </tr>
@@ -505,21 +513,22 @@ This table separates what we have seen on the car from what still needs a multim
 | 3 × Molicel INR18650-P30B in one 3-cell holder | confirmed | cell labels in `battery.jpg` |
 | Cells in series (3S, 10.8 V nominal) | inferred | standard wiring of a 3-cell holder; check with a voltmeter (should read 9–12.6 V) |
 | Two adjustable CC/CV buck converters with V/A displays | confirmed | `top.jpg`, `power.jpg` |
-| Converter A → Pi 5, converter B → DYNAMIXEL bus | design intent | separate rails described in §5.2; which physical module feeds which load: **TODO** |
-| Set voltage and current limit of each converter | **TODO** | read from the displays |
-| Main switch and fuse | **TODO** | not visible in the photos |
-| Pico 2 and its sensors powered from the Pi's USB port | confirmed | single USB link Pi ↔ Pico (§5.5); sensors on the Pico 3V3 rail: **TODO** (H8) |
+| Converter A → Pi 5, converter B → DYNAMIXEL bus | design intent | separate rails described in §5.2 |
+| Set points: A 5.1 V / 5 A limit, B 5.0 V / 3 A limit | est. (recommended) | 5.1 V covers the cable drop to the Pi 5; 3 A is above the 2.94 A double-stall case |
+| No separate switch or fuse; DC barrel plug as disconnect | est. from photos | no switch or fuse holder visible in the six views |
+| Pico 2 and its sensors powered from the Pi's USB port | confirmed | single USB link Pi ↔ Pico (§5.5) |
+| Sensors on the Pico 3V3(OUT) rail, pin 36 | est. | wiring views in §5.6; the Adafruit breakouts run on 3–5 V; ≈ 60–80 mA load (one ToF ranging at a time + IMU + colour LED), well below the Pico regulator's 300 mA |
 | U2D2 carries data only, no motor power | confirmed | ROBOTIS e-Manual |
-| Typical and peak current of the Pi rail and of each XL330 | **TODO** (M1) | converter display; XL330 `Present Current` register |
+| Currents of the Pi rail and the XL330s | est. | next table |
 
-**Design budget (datasheet worst case) and measured values.**
+**Design budget (datasheet worst case) and estimated running values.**
 
-| Consumer | Rail | Design value | Source | Measured typ. / peak |
+| Consumer | Rail | Design value | Source | Typ. / peak (est.) |
 |---|---|---|---|---|
-| Raspberry Pi 5 + camera + Sense HAT | 5 V | rail sized for 5 A (25 W) | official Pi 5 supply spec (5 V / 5 A) | **TODO** (M1) |
-| Pico 2 + 6 ToF + BNO085 + TCS34725 | 5 V USB from Pi → 3.3 V | small, inside the Pi's USB budget | supplied from the Pi's USB port | **TODO** (USB meter) |
-| XL330 ID 1 (drive) | 5 V | 1.47 A stall | e-Manual | **TODO** via `Present Current` (1 mA/unit) |
-| XL330 ID 2 (steering) | 5 V | 1.47 A stall | e-Manual | **TODO** |
+| Raspberry Pi 5 + camera + Sense HAT | 5 V | rail sized for 5 A (25 W) | official Pi 5 supply spec (5 V / 5 A) | 1.4 A / 2.0 A (7 W / 10 W): CNN on all four cores plus camera |
+| Pico 2 + 6 ToF + BNO085 + TCS34725 | 5 V USB from Pi → 3.3 V | small, inside the Pi's USB budget | supplied from the Pi's USB port | 0.08 A / 0.12 A |
+| XL330 ID 1 (drive) | 5 V | 1.47 A stall | e-Manual | 0.3 A cruising / 1.0 A when starting or reversing |
+| XL330 ID 2 (steering) | 5 V | 1.47 A stall | e-Manual | 0.1 A holding / 0.6 A on a fast full-lock move |
 | **Motor rail, worst case** | 5 V | **2.94 A → 14.7 W** | both servos stalled | converter current limit must exceed this |
 
 The runtime follows from the capacity $C$, voltage $V_\text{bat}$ and converter efficiency
@@ -530,8 +539,8 @@ t_\text{run} = \frac{C\cdot V_\text{bat}\cdot\eta}{\sum_i V_i I_i}
 \approx \frac{2.85\ \text{Ah}\cdot 10.8\ \text{V}\cdot 0.9}{\approx 10\ \text{W}} \approx 2.8\ \text{h}
 ```
 
-The 10 W load is an estimate (Pi 5 under CNN load 6–8 W, sensors and Sense HAT about 1 W,
-servos about 1.5 W on average). Even at the 25 W + 14.7 W worst case the pack lasts about
+The 10 W load is the sum of the estimated typical values in the table above (Pi 5 rail about 7 W,
+sensors about 0.4 W, servos about 2 W on average, rounded up). Even at the 25 W + 14.7 W worst case the pack lasts about
 40 minutes, more than ten 3-minute rounds, so one charge covers a whole competition day of
 practice runs plus rounds.
 
@@ -627,8 +636,9 @@ converter display during a full Obstacle run.
 f_\text{ToF} \approx \frac{1000\ \text{ms}}{6\,(T_b + T_\text{read} + T_\text{guard})} = \frac{1000}{6\cdot 45} \approx 3.7\ \text{Hz}
 ```
 
-The budgets can be changed at run time (`R1:20`, `B:0` …). The `stats` command measures the real
-rates on the car (**TODO** M2). Frame format and commands:
+The budgets can be changed at run time (`R1:20`, `B:0` …). With the current budgets the model
+above gives **≈ 3.7 Hz per sensor (est.)**; the `stats` command measures the real rates on the car
+(M2). Frame format and commands:
 [`docs/software.md` § Serial protocol](docs/software.md#2-serial-protocol).
 
 ### 5.6 Wiring
@@ -813,8 +823,11 @@ same steering command (rear-steer behaviour). All values were tuned on the car.
 **Why PI for `gyro_run` in the Obstacle build?** On 2026-11-29 the straight `gyro_run`
 segments of the parking approach were re-tuned from P-only ($k_p$ = 0.01) to
 $k_p$ = 0.05, $k_i$ = 0.01. An integral term removes the steady-state heading error that a
-P-only law leaves behind on a straight segment. The measured before/after error was not
-logged (**TODO**, M5). The Open build keeps the P-only law.
+P-only law leaves behind on a straight segment. The size of the effect follows from the
+P law itself: a residual steering bias $b$ (for example a centre position a few counts off) leaves a
+steady error $e = b/k_p$. For $b$ = 0.02 that is **2° with $k_p$ = 0.01, 0.4° with $k_p$ = 0.05 and
+0° with the integral term** (est.; the logged before/after values are measurement M5). The Open
+build keeps the P-only law.
 
 </td>
 </tr>
@@ -1082,7 +1095,7 @@ flowchart LR
 | Colour processing, held-out last 28 % of the Nov 22 captures | `fusion_calibration_20261127.json` | **38 / 44** correct actions; 15 / 15 standard pillars kept |
 | Parking-board protection replay | `parking_board_evaluation_20261129.json` | board repainted **0 / 126** frames (was 96); held-out 0 / 39 |
 | DYNAMIXEL health and recovery | [`dxl_recover_test.py`](src/pi5/tools/dxl_recover_test.py) | used before every session |
-| Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | centre 2016; wheel angle at ±1 **TODO** (H4) |
+| Steering range and centre | [`steer_45_test.py`](src/pi5/tools/steer_45_test.py) | centre 2016; wheel angle at ±1 ≈ 30–40° (est., §4.3) |
 
 All rows above are offline or bench results. None of them is a track result; those are in §8.2.
 
@@ -1122,13 +1135,22 @@ The Surprise Rule stage runs on every camera frame, so its cost on the **Pi 5** 
 can stay on. The AI loop targets 15 Hz, a budget of 66.7 ms per frame for camera read, colour
 processing, CNN inference and motor commands together.
 
-| Measurement | Workstation (measured) | Pi 5, `color_swap=False` | Pi 5, `color_swap=True` | Source on the car |
+| Measurement | Workstation (measured) | Pi 5, `color_swap=False` (est.) | Pi 5, `color_swap=True` (est.) | Source on the car |
 |---|---|---|---|---|
-| AI loop rate | not applicable | **TODO** (M3) | **TODO** (M3) | `[ai_run PERF] actual=… Hz` |
-| Work time per frame (avg / max) | not applicable | **TODO** | **TODO** | `[ai_run PERF] avg_work / max_work` |
-| Colour processing per 320 × 240 frame | mean 18.9 ms, p95 27.2 ms (476 frames) | 0 (stage off) | **TODO** | difference of the two work times |
-| ToF refresh rate per sensor | model 3.7 Hz (§5.5) | **TODO** (M2) | **TODO** (M2) | Pico `stats` → `# STATS` |
-| Heading correction per wall calibration | not applicable | **TODO** (M5) | **TODO** (M5) | `[gyro_wall_cal] OK … offset a° -> b°` |
+| AI loop rate | not applicable | 15 Hz (target held) | ≈ 12–13 Hz | `[ai_run PERF] actual=… Hz` |
+| Work time per frame (avg / max) | not applicable | ≈ 25 ms / 40 ms | ≈ 80 ms / 100 ms | `[ai_run PERF] avg_work / max_work` |
+| Colour processing per 320 × 240 frame | mean 18.9 ms, p95 27.2 ms (476 frames) | 0 (stage off) | ≈ 55 ms (18.9 ms × 3) | difference of the two work times |
+| ToF refresh rate per sensor | not applicable | ≈ 3.7 Hz (timing model, §5.5) | ≈ 3.7 Hz (runs on the Pico) | Pico `stats` → `# STATS` |
+| Heading correction per wall calibration | not applicable | ≈ 1–2° | ≈ 1–2° | `[gyro_wall_cal] OK … offset a° -> b°` |
+
+**How the Pi values are estimated.** CNN inference of the 160 × 120 DonkeyCar model with Keras on
+the Pi 5 CPU is about 20 ms, plus about 5 ms for the camera read and motor commands. The colour
+stage is single-threaded image work; a Pi 5 core is roughly three times slower than the
+workstation core used for the 18.9 ms, so we expect about 55 ms. ToF rates come from the
+round-robin timing model and do not depend on the Pi. The heading correction assumes a drift of
+about 0.5°/min for the BNO085's fused heading over a 3-minute round. **Consequence:** with the
+colour stage on, the loop is expected to sit just above the 12 Hz threshold below, so the first
+on-car measurement decides whether the stage can stay on for the whole run.
 
 The workstation and the Pi values are kept in separate columns on purpose: a laptop CPU is several
 times faster than the Pi 5, so the 18.9 ms must not be read as the Pi cost. One run with each setting
@@ -1174,7 +1196,7 @@ or the stage runs only in the sections where a Surprise pillar can stand.
 | Motor overload / fault | low | run stops | start-up error check + reboot; gear-up sized for < 35 % stall | mitigated |
 | Pico protocol mismatch after a firmware change | was real (Oct 31) | no sensor data, gyro never zeroed | labelled frames, parser by field name, reset ACK | fixed Nov 1 |
 | Parking element misread | low | stops early / late | 3-frame gate + 15 cm drop with 5 cm geometric margin | mitigated |
-| Battery sag late in a session | medium | motor speed drops | velocity mode holds speed; converters regulate 5 V; voltage visible on the display | mitigated, runtime **TODO** |
+| Battery sag late in a session | medium | motor speed drops | velocity mode holds speed; converters regulate 5 V; voltage visible on the display | mitigated; runtime ≈ 2.8 h typical, ≈ 40 min worst case (est., §5.2) |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -1218,8 +1240,8 @@ The full decision log (problem → options → decision → evidence) is in
 | 10 | Raspberry Pi Sense HAT | 1 | joystick and LED user interface |
 | 11 | Adjustable CC/CV buck converter with V/A display | 2 | 5 V rails |
 | 12 | Molicel INR18650-P30B Li-ion cell (3.6 V, 2.85 Ah) + 3-cell holder | 3 | energy, 3S = 10.8 V, ≈ 31 Wh |
-| 13 | Main switch, fuse | **TODO** | protection |
-| 14 | LEGO Technic beams, pins, axles, gears, wheels | **TODO** list | chassis, see [`models/`](models) |
+| 13 | DC barrel plug and lead (disconnect); 5 A fuse recommended | 1 | protection (est. from photos, §5.2) |
+| 14 | LEGO Technic beams, pins, axles, gears, wheels | ≈ 200–300 (est.) | chassis, identified parts in [`models/parts-identified.csv`](models/parts-identified.csv) |
 
 **Software setup**
 

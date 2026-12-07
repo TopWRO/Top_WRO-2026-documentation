@@ -4,7 +4,7 @@
   pillar_classifier     Surprise Rule height classifier: data + deployed decision regions
   parking_board_eval    effect of the 2026-11-29 parking-board protection (replay counts)
   parking_geometry      side-ToF placement justified with the field geometry
-  power_tree            power distribution as built (what is known, what is TODO)
+  power_tree            power distribution as built (confirmed vs estimated)
 
 Inputs: datasheet constants written below with their source, constants copied from
 src/, and docs/data/pillar_*.json (real calibration and replay results).
@@ -250,12 +250,12 @@ def parking_geometry():
 # --------------------------------------------------------------------------
 def power_tree():
     fig, ax = canvas(132, 58, "Power distribution (as built)",
-                     "Solid = visible on the car / in the code. Dashed = still to be confirmed (see docs/open-items.md H5).")
+                     "Solid = visible on the car / in the code. Dashed = estimated (see docs/open-items.md H5).")
     box(ax, 0, 20, 26, 20, "3 × 18650 Li-ion (3S)", ["Molicel INR18650-P30B", "12.6 V full · 10.8 V nom.",
-        "2.85 Ah ≈ 31 Wh", "switch / fuse: TODO"], "power", line_size=7.4)
-    box(ax, 34, 33, 30, 15, "Buck converter A", ["adjustable CC/CV", "V/A display", "set to 5.0 V (TODO confirm)"],
+        "2.85 Ah ≈ 31 Wh", "DC plug as disconnect (est.)"], "power", line_size=7.4)
+    box(ax, 34, 33, 30, 15, "Buck converter A", ["adjustable CC/CV", "V/A display", "→ Pi 5 · 5.1 V / 5 A (est.)"],
         "power", line_size=7.4)
-    box(ax, 34, 10, 30, 15, "Buck converter B", ["adjustable CC/CV", "V/A display", "set to 5.0 V (TODO confirm)"],
+    box(ax, 34, 10, 30, 15, "Buck converter B", ["adjustable CC/CV", "V/A display", "→ motors · 5.0 V / 3 A (est.)"],
         "power", line_size=7.4)
     box(ax, 74, 36, 26, 14, "Raspberry Pi 5", ["5 V, sized for 5 A", "(official 27 W supply spec)"], "compute", line_size=7.4)
     box(ax, 106, 44, 26, 10, "Pico 2 + sensors", ["5 V via USB from Pi 5", "3V3 rail → ToF/IMU/colour"], "sensor", line_size=7.0)
@@ -273,7 +273,7 @@ def power_tree():
     arrow(ax, (100, 17), (106, 17), color=MUTED, dashed=True)
     ax.text(0, 2, "Why two converters: motor current steps (stall, reversing) must not pull the Pi 5 rail down;\n"
                   "a separate rail keeps a brown-out on the motor side from rebooting the computer. "
-                  "Assignment of A/B to loads: TODO confirm.",
+                  "Set points and A/B assignment are estimates (README 5.2).",
             fontsize=7.6, color=INK2, va="bottom")
     save(fig, "power_tree")
 

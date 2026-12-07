@@ -125,7 +125,7 @@ z
     <text style="fill: #e6edf3; font: 700 14px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="28.233125" transform="rotate(-0 18 28.233125)">Sensor layout and ToF field of view (top view, schematic)</text>
    </g>
    <g id="text_2">
-    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.451069" transform="rotate(-0 18 42.451069)">Sensor names, roles and the 14.8 cm side-pair spacing are from src/. Body size and exact mounts: TODO measure. Not to scale.</text>
+    <text style="fill: #9da7b3; font: 9.5px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'; text-anchor: start" x="18" y="42.451069" transform="rotate(-0 18 42.451069)">Sensor names, roles and the 14.8 cm side-pair spacing are from src/. Body ≈ 230 × 120 mm (est.). Not to scale.</text>
    </g>
    <g id="text_3">
     <text style="fill: #9da7b3; font: 6.8px 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'" transform="translate(371.752187 275.350031)">steering</text>
