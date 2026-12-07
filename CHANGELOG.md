@@ -45,6 +45,7 @@ Pi 4, RC motor + ESC, RC servo via PCA9685, WT901 gyroscope, DonkeyCar CNN.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Team diagrams added: hardware functional interconnect (§5.1), wiring and pin assignments and wiring views (§5.6), all in `schemes/` |
 | 2026-12-06 | Improvement list: product pictures inside the hardware topology; models release `models-v3.2` (Open CW attached); all 42 tests run in this repository; per-run test log and plan (§8.2); Pi-side cost table (§8.3); power confirmation table; dimensioned drawing and identified parts; reasons for the V02 / V05 changes |
 | 2026-12-06 | Review 02: every image row has at most two pictures; product photos next to their descriptions (BNO085, camera module, XL330 front and side, U2D2, Pico); camera corrected to LoveRPi 5 MP 170° |
 | 2026-12-06 | Pico product photo (dark background) in the hardware gallery and §5.5 |

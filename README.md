@@ -459,6 +459,13 @@ for the thread model.
   </tr>
 </table>
 
+**Hardware functional interconnect.** The same parts grouped by function: vision and sensors on
+the left, computing and the user interface in the middle, motion control on the right and the
+power distribution below. Line colours mark the kind of link (host and video, soldered sensor
+signals, motor bus, power).
+
+<p align="center"><img src="schemes/hardware_interconnect.png" width="900" alt="Hardware functional interconnect"></p>
+
 <p align="center"><img src="docs/assets/figures/software_architecture.png" width="880" alt="Software architecture"></p>
 
 ### 5.2 Power distribution and budget
@@ -626,7 +633,22 @@ rates on the car (**TODO** M2). Frame format and commands:
 
 ### 5.6 Wiring
 
-<p align="center"><img src="docs/assets/figures/pico_wiring_pinout.png" width="900" alt="Pico 2 wiring"></p>
+**Pin assignments at a glance.** Panel A lists every ToF breakout with its Pico 2 XSHUT pin
+(GPIO and physical pin) and its I²C address on the shared I²C1 bus. Panel B shows the two USB links
+of the Pi 5 and the other Pico signals (BNO085 UART-RVC, TCS34725 and its LED). Panel C shows the
+three-wire DYNAMIXEL bus.
+
+<p align="center"><img src="schemes/wiring_pin_assignments.png" width="900" alt="Wiring and pin assignments"></p>
+
+**Wiring views, wire by wire.** The same connections drawn at pin level: (A) Pico 2 to the six
+ToF sensors, the BNO085 and the TCS34725, with one colour per XSHUT line; (B) U2D2 to the two
+XL330s in a daisy chain, pin 1 GND, 2 VDD, 3 DATA; (C) the Pi 5 USB ports to the U2D2 and the
+Pico 2. Dashed lines are supply connections we still have to confirm on the car (H5, H8).
+
+<p align="center"><img src="schemes/wiring_views.png" width="900" alt="Wiring views"></p>
+
+The pin-by-pin list of every used Pico pin is also in
+[`schemes/pico_wiring_pinout.png`](schemes/pico_wiring_pinout.png).
 
 | Link | From → to | Physical layer |
 |---|---|---|
