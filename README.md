@@ -185,7 +185,7 @@ Final 2026 in San Juan, Puerto Rico (December 8–10, 2026)**.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="t-photos/funny_zhengyi.jpg" height="360" alt="Team fun photo: Zhengyi Jin in the same pose as Jensen Huang"><br><sub><b>Team fun photo</b>: Zhengyi Jin, same pose as Jensen Huang</sub></td>
+    <td align="center" width="50%"><img src="t-photos/funny_zhengyi.jpg" height="360" alt="Team fun photo: Zhengyi Jin"><br><sub><b>Team fun photo</b>: Zhengyi Jin</sub></td>
     <td align="center" width="50%"><img src="t-photos/funny_hanyu.jpg" height="360" alt="Team fun photo: Hanyu Liu"><br><sub><b>Team fun photo</b>: Hanyu Liu</sub></td>
   </tr>
   <tr>
