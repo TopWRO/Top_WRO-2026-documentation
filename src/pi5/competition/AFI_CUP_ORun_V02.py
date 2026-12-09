@@ -15,8 +15,10 @@
 # Sequence (CCW; CW is the exact mirror):
 #   unpark -> ai_run laps -> reverse until B < 45 cm -> reverse-turn to
 #   -(PARK_ANGLE+90) -> reverse until B < 15 cm -> forward, turn to
-#   -(PARK_ANGLE+25) -> gyro_single_tof_wall_run (right wall, 32 cm) ->
-#   gyro_run_tof until R2 < 15 cm -> reverse-turn 78 deg -> motor_run wiggle.
+#   -(PARK_ANGLE+25) -> gyro_single_tof_wall_run (right wall, 33 cm) ->
+#   gyro_run_tof until R2 < 15 cm -> reverse-turn 78 deg -> motor_run wiggle ->
+#   final_nudge(): short forward move, wheels right (CCW) / left (CW), so the
+#   car ends straighter (FINAL_NUDGE_DISTANCE = 0 disables it).
 # Run on the car:  python3 AFI_CUP_ORun_V02.py   (MOTORS WILL MOVE)
 # Migration note: verbatim copy, comments added only.
 # ==========================================================================
@@ -52,7 +54,32 @@ import AFI_CUP_V05 as R
 #   CCW 用 -PARK_ANGLE，例如原来的 -1095 = -PARK_ANGLE - 15
 #   AI Run 之前的出库动作和 ai_run 的 stop_delta_deg 不受影响。
 # ============================================================
-PARK_ANGLE = 1080
+PARK_ANGLE =1080
+
+# ============================================================
+# 停车最后的小幅前进摆正（让车停得更平）
+#   CCW：轮子打右往前；CW：轮子打左往前。
+#   FINAL_NUDGE_DISTANCE 是驱动轮转角（度），和 motor_run 的 run_distance 同单位；
+#   设为 0 即关闭这一步。前方 ToF 小于 FINAL_NUDGE_FRONT_STOP_CM 时提前停。
+# ============================================================
+FINAL_NUDGE_DISTANCE = 60
+FINAL_NUDGE_SPEED = 0.08
+FINAL_NUDGE_FRONT_STOP_CM = 5
+
+
+def final_nudge(car, steer_cmd):
+    """停车完成后轮子打向 steer_cmd（1=右，-1=左）往前走一点点。"""
+    if FINAL_NUDGE_DISTANCE <= 0:
+        return
+    car.motor_run(
+        target_steering=steer_cmd,
+        speed=FINAL_NUDGE_SPEED,
+        run_time=3,
+        stop_dist_cm=FINAL_NUDGE_FRONT_STOP_CM,
+        direction="front",
+        run_distance=FINAL_NUDGE_DISTANCE
+    )
+    car.steering.run(0)
 
 
 def build_robot():
@@ -223,7 +250,7 @@ def run_program(car, sense, run_clockwise):
             target_angle_deg=-PARK_ANGLE ,
             speed=0.15,
             wall_side="right",
-            wall_target_cm=32,
+            wall_target_cm=33,
             run_time=20,
             run_distance=20000
         )
@@ -244,7 +271,8 @@ def run_program(car, sense, run_clockwise):
             direction="R2"
         )
 
-        car.gyro_turn(
+        car.gyro_turn( #
+            
             steer_cmd=1,
             speed=-0.1,
             target_angle_deg=(-PARK_ANGLE - 78),
@@ -291,10 +319,13 @@ def run_program(car, sense, run_clockwise):
             target_steering=-1,
             speed=-0.08,
             run_time=10,
-            stop_dist_cm=7,
+            stop_dist_cm=6,
             direction="back",
             run_distance=160
         )
+
+        # 最后轮子打右往前一点点，停得更平
+        final_nudge(car, steer_cmd=1)
 
     else:
         #Start from parkinglot
@@ -447,21 +478,23 @@ def run_program(car, sense, run_clockwise):
             target_steering=-1,
             speed=0.08,
             run_time=10,
-            stop_dist_cm=7,
+            stop_dist_cm=6,
             direction="front",
             run_distance=155
         )
 
-        car.motor_run(
+        car.motor_run( #hui zheng 
             target_steering=1,
             speed=-0.08,
             run_time=10,
-            stop_dist_cm=7,
+            stop_dist_cm=5.5,#5.7 6
             direction="back",
             run_distance=160
         )
 
-    time.sleep(60)
+        # 最后轮子打左往前一点点，停得更平
+        final_nudge(car, steer_cmd=-1)
+
 
 
 
@@ -496,5 +529,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
