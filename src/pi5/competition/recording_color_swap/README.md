@@ -52,3 +52,9 @@ python -B -m unittest discover -s recording_color_swap/tests      # 42 tests, no
 implementation `Temp_test_01/bidirectional_area_model/green_red_live_area_model_320x240.py`,
 copied unchanged from the development repository (commit `807a0ea`). All 42 tests passed in this
 repository on 2026-12-06 (Python 3.9.6, NumPy 2.0.2, OpenCV 5.1.0, macOS).
+
+## Floor-line exclusion (2026-12-09)
+
+The orange course line has a hue close to the red pillars, so a thick line near the camera could be detected as a short red pillar and repainted green, something the driving model never saw in training. `floor_line_tool.py` calibrates HSV ranges for the orange and blue lines from venue photos (`floor_line_photos/orange*/`, `floor_line_photos/blue*/`, captured with `pillar_color_processor.py --no-floor-lines --output-dir ...` and the S key) and writes `floor_lines.json`. When that file is present and enabled, the processor drops any red or green region made mostly (≥50%) of line color, without reshaping pillar regions. Without the file the behaviour is unchanged.
+
+Offline check: on a sequential replay of the 11-22 training tubs, frames where the floor orange line was repainted went from 870 to 4, and the labeled pillar photos stayed at 541/602 correct.
